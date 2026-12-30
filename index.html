@@ -6183,6 +6183,23 @@
         `;
       }
 
+      // Auto-reconcile earned milestone achievements for existing accounts
+      if (!Array.isArray(currentUser.achievements)) currentUser.achievements = [];
+      let _achBackfilled = false;
+      if (wCnt >= 1 && !currentUser.achievements.includes('first_win')) {
+        currentUser.achievements.push('first_win'); _achBackfilled = true;
+      }
+      if ((currentUser.winStreak >= 3 || (wCnt >= 3 && lCnt === 0 && dCnt === 0)) && !currentUser.achievements.includes('streak_3')) {
+        currentUser.achievements.push('streak_3'); _achBackfilled = true;
+      }
+      if (ger >= 1500 && !currentUser.achievements.includes('master_1500')) {
+        currentUser.achievements.push('master_1500'); _achBackfilled = true;
+      }
+      if (_achBackfilled) {
+        saveUserProfile();
+        syncUserToFirebase();
+      }
+
       // Octagonal Honors & Trophies Grid
       const achBox = document.getElementById('profileAchievements');
       const achSec = document.getElementById('achievementsSection');
