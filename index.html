@@ -306,6 +306,91 @@
       color: #f3d78a;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
     }
+
+    /* === Module 5: Yharez Signature (Matchmaking, Private Room, Time Control) === */
+    .yh-chamfer-dark-btn {
+      position: relative;
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
+      background: linear-gradient(180deg, rgba(226,184,87,0.72) 0%, rgba(160,118,40,0.46) 100%);
+      padding: 1.5px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.52);
+    }
+    .yh-chamfer-dark-btn-inner {
+      clip-path: polygon(9px 0%, calc(100% - 9px) 0%, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0% calc(100% - 9px), 0% 9px);
+      background: linear-gradient(180deg, rgba(20,30,52,0.96) 0%, rgba(10,16,30,0.99) 100%);
+      border: 1px solid rgba(226,184,87,0.18);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .yh-chamfer-dark-btn:hover .yh-chamfer-dark-btn-inner {
+      background: linear-gradient(180deg, rgba(28,41,70,0.98) 0%, rgba(14,22,40,0.99) 100%);
+    }
+    .yh-ornate-card-emerald {
+      position: relative;
+      background: linear-gradient(180deg, rgba(10,36,34,0.95), rgba(7,20,24,0.98));
+      border: 1px solid rgba(52,211,153,0.52);
+      border-radius: 16px;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.6), 0 0 28px rgba(16,185,129,0.16), inset 0 1px 0 rgba(110,231,183,0.14);
+    }
+    .yh-ornate-card-emerald::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(52,211,153,0.22);
+      pointer-events: none;
+    }
+    .yh-corner-dot-emerald {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #6ee7b7;
+      box-shadow: 0 0 7px rgba(52,211,153,0.85);
+      pointer-events: none;
+    }
+    .yh-tc-card {
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+    .yh-tc-card:hover {
+      border-color: rgba(226,184,87,0.65);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.58), 0 0 18px rgba(226,184,87,0.14);
+    }
+    .yh-tc-card.yh-tc-active {
+      background: linear-gradient(180deg, rgba(226,184,87,0.22) 0%, rgba(22,30,48,0.96) 55%, rgba(12,18,32,0.98) 100%);
+      border-color: rgba(242,210,122,0.95);
+      box-shadow: 0 0 28px rgba(226,184,87,0.34), 0 16px 38px rgba(0,0,0,0.6), inset 0 0 22px rgba(226,184,87,0.15);
+    }
+    .yh-tc-card.yh-tc-active::before {
+      border-color: rgba(242,210,122,0.42);
+    }
+    .yh-tc-card.yh-tc-active .yh-corner-dot {
+      background: #fde68a;
+      box-shadow: 0 0 10px rgba(253,230,138,0.95);
+    }
+    @keyframes yhRadarSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes yhOctPulse {
+      0% { transform: scale(0.88); opacity: 0.65; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .yh-radar-sweep {
+      background: conic-gradient(from 0deg, rgba(226,184,87,0.46) 0deg, rgba(226,184,87,0.14) 46deg, transparent 86deg, transparent 360deg);
+      animation: yhRadarSweep 3.2s linear infinite;
+    }
+    .yh-radar-oct-clip {
+      clip-path: polygon(29.29% 0%, 70.71% 0%, 100% 29.29%, 100% 70.71%, 70.71% 100%, 29.29% 100%, 0% 70.71%, 0% 29.29%);
+    }
+    .yh-radar-pulse-1 {
+      animation: yhOctPulse 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    }
+    .yh-radar-pulse-2 {
+      animation: yhOctPulse 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) 1.2s infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center select-none bg-[#070b14]">
@@ -758,60 +843,157 @@
   </div>
 
   <!-- Live Auto-Matchmaking Modal ("Searching for Opponent...") -->
-  <div id="matchmakingModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
-      <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
-        <span class="radar-ring absolute inset-0 rounded-full border-2 border-amber-400/60"></span>
-        <span class="radar-ring-2 absolute inset-0 rounded-full border-2 border-amber-300/40"></span>
-        <div class="relative w-14 h-14 rounded-full bg-amber-500/15 border border-amber-400/60 text-amber-300 flex items-center justify-center shadow-lg">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 19L19 5"/><path d="M14.5 5H19v4.5"/><path d="M19 19L5 5"/><path d="M9.5 5H5v4.5"/>
+  <div id="matchmakingModal" style="padding-top: max(1.25rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));" class="hidden fixed inset-0 yh-geo-full z-50 overflow-y-auto flex flex-col items-center px-5">
+    <div class="w-full max-w-sm mx-auto flex flex-col items-center space-y-6 my-auto">
+      <!-- Top Emblem & Title -->
+      <div class="text-center space-y-1.5">
+        <div class="flex justify-center">
+          <svg class="w-14 h-14 drop-shadow-[0_0_16px_rgba(226,184,87,0.38)]" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <rect x="19" y="19" width="42" height="42" stroke="#e2b857" stroke-width="2.1"/>
+            <rect x="19" y="19" width="42" height="42" transform="rotate(45 40 40)" stroke="#e2b857" stroke-width="2.1"/>
+            <path d="M40 22 L44.5 35.5 L58 40 L44.5 44.5 L40 58 L35.5 44.5 L22 40 L35.5 35.5 Z" stroke="#f0d78c" stroke-width="1.4" fill="rgba(226,184,87,0.12)"/>
+            <circle cx="40" cy="40" r="3" fill="#f0d78c"/>
+          </svg>
+        </div>
+        <div class="yharez-title-gold text-2xl font-black tracking-[0.22em] uppercase" dir="ltr">YHAREZ</div>
+        <div data-i18n="mmScreenSub" class="text-[11px] font-extrabold tracking-[0.24em] text-amber-300/85 uppercase">MATCHMAKING</div>
+      </div>
+
+      <!-- Interlocking Double-Octagon Radar Centerpiece -->
+      <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
+        <!-- Pulsing outer octagonal rings -->
+        <svg class="yh-radar-pulse-1 absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <polygon points="56,10 124,10 170,56 170,124 124,170 56,170 10,124 10,56" stroke="rgba(226,184,87,0.55)" stroke-width="1.3"/>
+        </svg>
+        <svg class="yh-radar-pulse-2 absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <polygon points="56,10 124,10 170,56 170,124 124,170 56,170 10,124 10,56" stroke="rgba(226,184,87,0.4)" stroke-width="1.1"/>
+        </svg>
+        <!-- Clipped rotating golden radar sweep -->
+        <div style="inset: 7.78%;" class="absolute yh-radar-oct-clip overflow-hidden bg-[#0a1122]/80">
+          <div class="yh-radar-sweep w-full h-full"></div>
+        </div>
+        <!-- Glowing interlocking double-octagon SVG geometry -->
+        <svg class="absolute inset-0 w-full h-full drop-shadow-[0_0_16px_rgba(226,184,87,0.45)] pointer-events-none" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <polygon points="58.5,14 121.5,14 166,58.5 166,121.5 121.5,166 58.5,166 14,121.5 14,58.5" stroke="#e2b857" stroke-width="2.2"/>
+          <polygon points="58.5,14 121.5,14 166,58.5 166,121.5 121.5,166 58.5,166 14,121.5 14,58.5" transform="rotate(22.5 90 90)" stroke="rgba(240,215,140,0.68)" stroke-width="1.4"/>
+          <polygon points="66,34 114,34 146,66 146,114 114,146 66,146 34,114 34,66" stroke="rgba(226,184,87,0.42)" stroke-width="1.1"/>
+          <circle cx="90" cy="90" r="36" stroke="rgba(226,184,87,0.28)" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="90" y1="22" x2="90" y2="158" stroke="rgba(226,184,87,0.16)" stroke-width="1"/>
+          <line x1="22" y1="90" x2="158" y2="90" stroke="rgba(226,184,87,0.16)" stroke-width="1"/>
+        </svg>
+        <!-- Crossed Gold Swords directly centered on radar with soft golden halo -->
+        <div class="relative z-10 w-16 h-16 flex items-center justify-center" style="background: radial-gradient(circle, rgba(226,184,87,0.22) 0%, transparent 72%);">
+          <svg class="w-11 h-11 text-amber-200 drop-shadow-[0_0_14px_rgba(226,184,87,0.85)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
+            <path d="M13 19l6-6"/>
+            <path d="M16 16l4 4"/>
+            <path d="M19 21l2-2"/>
+            <path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/>
+            <path d="M11 19l-6-6"/>
+            <path d="M8 16l-4 4"/>
+            <path d="M5 21l-2-2"/>
           </svg>
         </div>
       </div>
 
-      <div class="space-y-1">
-        <h2 id="matchmakingTitle" data-i18n="mmSearchingTitle" class="text-lg font-black text-amber-300">جاري البحث عن خصم...</h2>
-        <p id="matchmakingStatus" data-i18n="mmSearchingSub" class="text-xs text-slate-300 leading-relaxed">كنقلبو ليك على لاعب متصل دابا، أو صيفط كود الغرفة لصاحبك باش يدخل مباشرة.</p>
+      <!-- Ornate Status Bento Card -->
+      <div class="yh-ornate-card w-full p-5 text-center space-y-3.5">
+        <span class="yh-corner-dot top-2 left-2"></span>
+        <span class="yh-corner-dot top-2 right-2"></span>
+        <span class="yh-corner-dot bottom-2 left-2"></span>
+        <span class="yh-corner-dot bottom-2 right-2"></span>
+        <div class="space-y-1.5 relative z-10">
+          <h2 id="matchmakingTitle" data-i18n="mmSearchingTitle" class="text-base font-black text-amber-200 tracking-wide">جاري البحث عن خصم...</h2>
+          <p id="matchmakingStatus" data-i18n="mmSearchingSub" class="text-xs text-slate-300/85 leading-relaxed">كنقلبو ليك على لاعب متصل دابا، أو صيفط كود الغرفة لصاحبك باش يدخل مباشرة.</p>
+        </div>
+        <div class="relative z-10 pt-0.5">
+          <div class="inline-flex items-center gap-2.5 bg-[#060a12]/95 border border-amber-400/35 rounded-full px-4 py-1.5 text-xs font-mono font-bold text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]" dir="ltr">
+            <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#e2b857] animate-pulse"></span>
+            <span id="matchmakingTimer">00:00</span>
+            <span class="text-amber-400/40">|</span>
+            <span id="matchmakingTcBadge" class="text-amber-300">5+0</span>
+          </div>
+        </div>
       </div>
 
-      <div class="inline-flex items-center gap-2 bg-slate-950/90 border border-slate-800 rounded-full px-3.5 py-1 text-xs font-mono font-bold text-amber-200/90">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span id="matchmakingTimer">00:00</span>
+      <!-- Chamfered Cancel Search Button -->
+      <div class="yh-chamfer-dark-btn w-full">
+        <button id="btnCancelMatchmaking" type="button" data-i18n="mmCancel" class="yh-chamfer-dark-btn-inner py-3 text-xs font-extrabold tracking-wide text-amber-100 transition active:scale-[0.98]">إلغاء البحث</button>
       </div>
-
-      <button id="btnCancelMatchmaking" type="button" data-i18n="mmCancel" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition active:scale-95">إلغاء البحث</button>
     </div>
   </div>
 
   <!-- Online / Room Code Modal -->
-  <div id="onlineModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
-      <div class="w-12 h-12 mx-auto rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 flex items-center justify-center">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 19L19 5"/><path d="M14.5 5H19v4.5"/><path d="M19 19L5 5"/><path d="M9.5 5H5v4.5"/>
-        </svg>
+  <div id="onlineModal" style="padding-top: max(1.25rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));" class="hidden fixed inset-0 yh-geo-full z-50 overflow-y-auto flex flex-col items-center px-5">
+    <div class="w-full max-w-sm mx-auto flex flex-col items-center space-y-4 my-auto">
+      <!-- Minimal Top Back Button (matches Module 4) -->
+      <div class="w-full flex items-center justify-start -mb-4">
+        <button type="button" onclick="document.getElementById('onlineModalClose').click()" aria-label="Back" class="w-9 h-9 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-amber-400/25 text-amber-200 flex items-center justify-center transition active:scale-95">
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
       </div>
-      <h2 id="onlineModalTitle" class="text-lg font-black text-amber-300">اللعب أونلاين</h2>
-      <p id="onlineModalDesc" class="text-xs text-slate-300 leading-relaxed"></p>
-      <div id="roomCodeBox" class="hidden space-y-2.5 pt-1">
-        <input id="roomCodeInput" type="text" maxlength="8" placeholder="مثلاً: YH-4821" class="w-full bg-slate-950 border border-amber-400/35 rounded-xl px-3 py-2 text-center text-sm font-bold tracking-widest text-amber-200 focus:outline-none focus:border-amber-300" />
-        <p id="roomCodeFeedback" class="hidden text-[11px] text-amber-300/90 font-bold"></p>
-        <div class="border-t border-slate-800 pt-2.5 space-y-2">
-          <button id="btnCreatePrivateRoom" type="button" data-i18n="createPrivateBtn" class="w-full py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-extrabold text-xs transition active:scale-95">إنشاء غرفة خاصة ونسخ الرابط</button>
-          <div id="privateRoomCreatedBox" class="hidden bg-slate-950/90 border border-emerald-400/40 rounded-xl p-2.5 space-y-1.5">
-            <div class="flex items-center justify-center gap-2">
-              <span id="privateRoomCodeText" class="text-sm font-mono font-black tracking-widest text-amber-300">YH-0000</span>
-              <button id="btnCopyInviteLink" type="button" data-i18n="copyLinkBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-extrabold">نسخ الرابط</button>
+      <!-- Top Emblem & Title -->
+      <div class="text-center space-y-1.5">
+        <div class="flex justify-center">
+          <svg class="w-14 h-14 drop-shadow-[0_0_16px_rgba(226,184,87,0.38)]" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <rect x="19" y="19" width="42" height="42" stroke="#e2b857" stroke-width="2.1"/>
+            <rect x="19" y="19" width="42" height="42" transform="rotate(45 40 40)" stroke="#e2b857" stroke-width="2.1"/>
+            <path d="M40 22 L44.5 35.5 L58 40 L44.5 44.5 L40 58 L35.5 44.5 L22 40 L35.5 35.5 Z" stroke="#f0d78c" stroke-width="1.4" fill="rgba(226,184,87,0.12)"/>
+            <circle cx="40" cy="40" r="3" fill="#f0d78c"/>
+          </svg>
+        </div>
+        <div class="yharez-title-gold text-2xl font-black tracking-[0.22em] uppercase" dir="ltr">YHAREZ</div>
+        <h2 id="onlineModalTitle" class="text-[11px] font-extrabold tracking-[0.24em] text-amber-300/90 uppercase">غرفة خاصة</h2>
+        <p id="onlineModalDesc" class="text-[11px] text-slate-300/80 leading-relaxed max-w-xs mx-auto"></p>
+      </div>
+
+      <!-- Ornate Join Room Card -->
+      <div class="yh-ornate-card w-full p-5 space-y-3.5 text-center">
+        <span class="yh-corner-dot top-2 left-2"></span>
+        <span class="yh-corner-dot top-2 right-2"></span>
+        <span class="yh-corner-dot bottom-2 left-2"></span>
+        <span class="yh-corner-dot bottom-2 right-2"></span>
+        <div id="roomCodeBox" class="hidden relative z-10 space-y-2.5">
+          <label for="roomCodeInput" data-i18n="roomCodeLabel" class="block text-[11px] font-bold uppercase tracking-[0.18em] text-amber-200/80">كود الغرفة</label>
+          <input id="roomCodeInput" type="text" maxlength="8" dir="ltr" placeholder="YH-4821" class="w-full bg-[#060a12]/95 border border-amber-400/35 rounded-xl px-4 py-3 text-center text-base font-mono font-black tracking-[0.22em] text-amber-200 placeholder:text-slate-600 focus:outline-none focus:border-amber-300 focus:shadow-[0_0_18px_rgba(226,184,87,0.2)] uppercase transition" />
+          <p id="roomCodeFeedback" class="hidden text-[11px] text-amber-300 font-bold"></p>
+        </div>
+        <div class="relative z-10 yh-chamfer-gold-btn w-full">
+          <button type="button" id="onlineModalPrimary" class="yh-chamfer-gold-btn-inner py-3 text-sm font-black tracking-wide text-[#070b14] transition active:scale-[0.98]">العب دابا ضد البوت</button>
+        </div>
+      </div>
+
+      <!-- Divider + Create Private Room + Emerald Created Room Card -->
+      <div id="roomCreateSection" class="hidden w-full space-y-4">
+        <div class="flex items-center gap-3 px-3">
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-amber-400/35 to-amber-400/45"></div>
+          <span data-i18n="orDivider" class="text-[11px] font-bold uppercase tracking-widest text-amber-200/70">أو</span>
+          <div class="flex-1 h-px bg-gradient-to-l from-transparent via-amber-400/35 to-amber-400/45"></div>
+        </div>
+
+        <div class="yh-chamfer-dark-btn w-full">
+          <button id="btnCreatePrivateRoom" type="button" data-i18n="createPrivateBtn" class="yh-chamfer-dark-btn-inner py-3 text-xs font-extrabold tracking-wide text-amber-100 transition active:scale-[0.98]">إنشاء غرفة خاصة ونسخ الرابط</button>
+        </div>
+
+        <!-- Emerald-Accented Created Room Card -->
+        <div id="privateRoomCreatedBox" class="hidden yh-ornate-card-emerald w-full p-4 text-center space-y-2.5">
+          <span class="yh-corner-dot-emerald top-2 left-2"></span>
+          <span class="yh-corner-dot-emerald top-2 right-2"></span>
+          <span class="yh-corner-dot-emerald bottom-2 left-2"></span>
+          <span class="yh-corner-dot-emerald bottom-2 right-2"></span>
+          <div class="relative z-10 space-y-2">
+            <div data-i18n="roomCodeLabel" class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300/85">كود الغرفة</div>
+            <div id="privateRoomCodeText" dir="ltr" class="text-2xl font-mono font-black tracking-[0.24em] text-amber-300 drop-shadow-[0_0_12px_rgba(226,184,87,0.45)]">YH-0000</div>
+            <div class="pt-0.5">
+              <button id="btnCopyInviteLink" type="button" data-i18n="copyLinkBtn" class="px-5 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-100 text-xs font-extrabold tracking-wide shadow-[0_0_14px_rgba(16,185,129,0.2)] transition active:scale-95">نسخ الرابط</button>
             </div>
-            <p data-i18n="waitingFriendPrivate" class="text-[10px] text-slate-400">صيفط الرابط لصاحبك — غير يبرك عليه يدخل معاك مباشرة!</p>
+            <p data-i18n="waitingFriendPrivate" class="text-[10px] text-emerald-100/70 leading-relaxed">صيفط الرابط لصاحبك — غير يبرك عليه يدخل معاك مباشرة!</p>
           </div>
         </div>
       </div>
-      <div class="flex gap-2 pt-1">
-        <button type="button" id="onlineModalPrimary" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">العب دابا ضد البوت</button>
-        <button type="button" id="onlineModalClose" data-i18n="close" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700 transition">إغلاق</button>
-      </div>
+
+      <!-- Subtle Ghost Close Link -->
+      <button type="button" id="onlineModalClose" data-i18n="close" class="px-4 py-1.5 text-slate-400 hover:text-amber-200 font-bold text-[11px] tracking-widest uppercase transition active:scale-95">إغلاق</button>
     </div>
   </div>
 
@@ -1202,30 +1384,104 @@
   </div>
 
   <!-- Time Control Selector Modal (Before Online Matchmaking) -->
-  <div id="timeControlModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-5 space-y-3.5 shadow-2xl text-center">
-      <h2 data-i18n="tcTitle" class="text-base font-black text-amber-300">اختر وقت المباراة</h2>
-      <p data-i18n="tcSub" class="text-[11px] text-slate-400">السيرفر كيلاقيك مع خصم اختار نفس التوقيت.</p>
-      <div class="grid grid-cols-2 gap-2" dir="ltr">
-        <button type="button" data-tc="1+0" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
-          <span class="text-base font-black text-amber-300">1+0</span>
-          <span data-i18n="tcBullet" class="text-[10px] text-slate-400 font-bold">رصاصة</span>
+  <div id="timeControlModal" style="padding-top: max(1.25rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));" class="hidden fixed inset-0 yh-geo-full z-50 overflow-y-auto flex flex-col items-center px-5">
+    <div class="w-full max-w-sm mx-auto flex flex-col items-center space-y-5 my-auto">
+      <!-- Top Emblem & Title -->
+      <div class="text-center space-y-1.5">
+        <div class="flex justify-center">
+          <svg class="w-14 h-14 drop-shadow-[0_0_16px_rgba(226,184,87,0.38)]" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <rect x="19" y="19" width="42" height="42" stroke="#e2b857" stroke-width="2.1"/>
+            <rect x="19" y="19" width="42" height="42" transform="rotate(45 40 40)" stroke="#e2b857" stroke-width="2.1"/>
+            <path d="M40 22 L44.5 35.5 L58 40 L44.5 44.5 L40 58 L35.5 44.5 L22 40 L35.5 35.5 Z" stroke="#f0d78c" stroke-width="1.4" fill="rgba(226,184,87,0.12)"/>
+            <circle cx="40" cy="40" r="3" fill="#f0d78c"/>
+          </svg>
+        </div>
+        <div class="yharez-title-gold text-2xl font-black tracking-[0.22em] uppercase" dir="ltr">YHAREZ</div>
+        <h2 data-i18n="tcTitle" class="text-[11px] font-extrabold tracking-[0.24em] text-amber-300/90 uppercase">اختر وقت المباراة</h2>
+        <p data-i18n="tcSub" class="text-[11px] text-slate-300/75 leading-relaxed">السيرفر كيلاقيك مع خصم اختار نفس التوقيت.</p>
+      </div>
+
+      <!-- 2x2 Ornate Time Control Grid -->
+      <div class="grid grid-cols-2 gap-3.5 w-full" dir="ltr">
+        <!-- 1+0 Bullet -->
+        <button type="button" data-tc="1+0" class="tc-choice yh-ornate-card yh-tc-card py-5 px-3 flex flex-col items-center justify-center gap-1.5 active:scale-[0.97]">
+          <span class="yh-corner-dot top-2 left-2"></span>
+        <span class="yh-corner-dot top-2 right-2"></span>
+        <span class="yh-corner-dot bottom-2 left-2"></span>
+        <span class="yh-corner-dot bottom-2 right-2"></span>
+          <svg class="w-7 h-7 text-amber-300 relative z-10 drop-shadow-[0_0_8px_rgba(226,184,87,0.45)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/>
+          </svg>
+          <span class="yharez-title-gold text-2xl font-black tracking-wide relative z-10 leading-none">1+0</span>
+          <span data-i18n="tcBullet" class="text-[11px] text-slate-300/85 font-bold relative z-10">رصاصة</span>
         </button>
-        <button type="button" data-tc="3+2" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
-          <span class="text-base font-black text-amber-300">3+2</span>
-          <span data-i18n="tcBlitz" class="text-[10px] text-slate-400 font-bold">سريع</span>
+
+        <!-- 3+2 Blitz -->
+        <button type="button" data-tc="3+2" class="tc-choice yh-ornate-card yh-tc-card py-5 px-3 flex flex-col items-center justify-center gap-1.5 active:scale-[0.97]">
+          <span class="yh-corner-dot top-2 left-2"></span>
+        <span class="yh-corner-dot top-2 right-2"></span>
+        <span class="yh-corner-dot bottom-2 left-2"></span>
+        <span class="yh-corner-dot bottom-2 right-2"></span>
+          <svg class="w-7 h-7 text-amber-300 relative z-10 drop-shadow-[0_0_8px_rgba(226,184,87,0.45)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"/>
+            <path d="M12 9v4l2.5 1.5"/>
+            <path d="M9.5 2h5"/>
+            <path d="M12 2v3"/>
+            <path d="M18.5 6.5l1.5-1.5"/>
+          </svg>
+          <span class="yharez-title-gold text-2xl font-black tracking-wide relative z-10 leading-none">3+2</span>
+          <span data-i18n="tcBlitz" class="text-[11px] text-slate-300/85 font-bold relative z-10">سريع</span>
         </button>
-        <button type="button" data-tc="5+0" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
-          <span class="text-base font-black text-amber-300">5+0</span>
-          <span data-i18n="tcRapid" class="text-[10px] text-slate-400 font-bold">متوازن</span>
+
+        <!-- 5+0 Rapid -->
+        <button type="button" data-tc="5+0" class="tc-choice yh-ornate-card yh-tc-card py-5 px-3 flex flex-col items-center justify-center gap-1.5 active:scale-[0.97]">
+          <span class="yh-corner-dot top-2 left-2"></span>
+        <span class="yh-corner-dot top-2 right-2"></span>
+        <span class="yh-corner-dot bottom-2 left-2"></span>
+        <span class="yh-corner-dot bottom-2 right-2"></span>
+          <svg class="w-7 h-7 text-amber-300 relative z-10 drop-shadow-[0_0_8px_rgba(226,184,87,0.45)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3.5 2"/>
+            <path d="M12 3v1.5"/>
+            <path d="M12 19.5V21"/>
+            <path d="M3 12h1.5"/>
+            <path d="M19.5 12H21"/>
+          </svg>
+          <span class="yharez-title-gold text-2xl font-black tracking-wide relative z-10 leading-none">5+0</span>
+          <span data-i18n="tcRapid" class="text-[11px] text-slate-300/85 font-bold relative z-10">متوازن</span>
         </button>
-        <button type="button" data-tc="10+0" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
-          <span class="text-base font-black text-amber-300">10+0</span>
-          <span data-i18n="tcClassic" class="text-[10px] text-slate-400 font-bold">كلاسيكي</span>
+
+        <!-- 10+0 Classic -->
+        <button type="button" data-tc="10+0" class="tc-choice yh-ornate-card yh-tc-card py-5 px-3 flex flex-col items-center justify-center gap-1.5 active:scale-[0.97]">
+          <span class="yh-corner-dot top-2 left-2"></span>
+        <span class="yh-corner-dot top-2 right-2"></span>
+        <span class="yh-corner-dot bottom-2 left-2"></span>
+        <span class="yh-corner-dot bottom-2 right-2"></span>
+          <svg class="w-7 h-7 text-amber-300 relative z-10 drop-shadow-[0_0_8px_rgba(226,184,87,0.45)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2h12"/>
+            <path d="M6 22h12"/>
+            <path d="M7 2v4.5a5 5 0 0 0 2.2 4.15L12 12.5l2.8-1.85A5 5 0 0 0 17 6.5V2"/>
+            <path d="M7 22v-4.5a5 5 0 0 1 2.2-4.15L12 11.5l2.8 1.85A5 5 0 0 1 17 17.5V22"/>
+          </svg>
+          <span class="yharez-title-gold text-2xl font-black tracking-wide relative z-10 leading-none">10+0</span>
+          <span data-i18n="tcClassic" class="text-[11px] text-slate-300/85 font-bold relative z-10">كلاسيكي</span>
         </button>
       </div>
-      <button type="button" data-tc="0+0" class="tc-choice w-full royal-card rounded-xl py-2.5 text-xs font-extrabold text-slate-200 hover:border-amber-400 transition active:scale-95">∞ <span data-i18n="tcUntimed">بلا وقت (مفتوح)</span></button>
-      <button id="btnCloseTC" type="button" data-i18n="close" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700">إغلاق</button>
+
+      <!-- Full-Width Untimed Card -->
+      <button type="button" data-tc="0+0" class="tc-choice yh-ornate-card yh-tc-card w-full py-3.5 px-4 flex items-center justify-center gap-2.5 active:scale-[0.98]">
+        <span class="yh-corner-dot top-2 left-2"></span>
+        <span class="yh-corner-dot top-2 right-2"></span>
+        <span class="yh-corner-dot bottom-2 left-2"></span>
+        <span class="yh-corner-dot bottom-2 right-2"></span>
+        <span class="text-xl font-black text-amber-300 relative z-10 leading-none">∞</span>
+        <span data-i18n="tcUntimed" class="text-xs font-extrabold text-amber-100 tracking-wide relative z-10">بلا وقت (مفتوح)</span>
+      </button>
+
+      <!-- Chamfered Close Button -->
+      <div class="yh-chamfer-dark-btn w-full">
+        <button id="btnCloseTC" type="button" data-i18n="close" class="yh-chamfer-dark-btn-inner py-3 text-xs font-extrabold tracking-wide text-amber-100 transition active:scale-[0.98]">إغلاق</button>
+      </div>
     </div>
   </div>
 
@@ -2731,14 +2987,31 @@
       if (currentGameMode === 'online' && !isRemote && fbReady && fbDb && onlineRoomCode && onlineMyColor) {
         const nextSeq = onlineLastSeq + 1;
         onlineLastSeq = nextSeq;
+        const syncRoomCode = onlineRoomCode;
+        const payload = {
+          move,
+          promoAction,
+          byColor: moverColor,
+          seq: nextSeq,
+          wMs: clockWhiteMs,
+          bMs: clockBlackMs,
+          ts: firebase.database.ServerValue.TIMESTAMP
+        };
+        const writeMoveOnce = () => Promise.all([
+          fbDb.ref('rooms/' + syncRoomCode + '/moves/' + nextSeq).set(payload),
+          fbDb.ref('rooms/' + syncRoomCode + '/lastAction').set(payload)
+        ]);
         try {
-          fbDb.ref('rooms/' + onlineRoomCode + '/lastAction').set({
-            move,
-            promoAction,
-            byColor: moverColor,
-            seq: nextSeq,
-            ts: firebase.database.ServerValue.TIMESTAMP
-          }).catch(() => {});
+          writeMoveOnce().catch(() => {
+            setTimeout(() => {
+              if (currentGameMode === 'online' && onlineRoomCode === syncRoomCode && fbDb) {
+                writeMoveOnce().catch(() => {
+                  const tNet = I18N[currentLang] || I18N.ar;
+                  if (typeof showLiveToastMsg === 'function') showLiveToastMsg(tNet.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+                });
+              }
+            }, 1200);
+          });
         } catch (e) {}
       }
 
@@ -4056,14 +4329,16 @@
       mmSeconds = 0;
     }
 
+    let mmOwnedQueueKey = null;
     function clearOwnedQueue() {
       if (!mmQueueOwned || !fbReady || !fbDb) return;
       mmQueueOwned = false;
       const myUid = currentUser ? currentUser.uid : null;
+      const tcKey = mmOwnedQueueKey || (selectedTimeControl || '5+0').replace('+', '_');
+      mmOwnedQueueKey = null;
       try {
-        const tcKey = (selectedTimeControl || '5+0').replace('+', '_');
         const qRef = fbDb.ref('rooms/MATCHMAKING_QUEUE_' + tcKey);
-        qRef.onDisconnect().cancel();
+        qRef.onDisconnect().cancel().catch(() => {});
         qRef.once('value').then((snap) => {
           const val = snap.val();
           if (val && val.hostUid === myUid) qRef.remove().catch(() => {});
@@ -4079,11 +4354,28 @@
       if (mm) mm.classList.add('hidden');
     }
 
+    function detachRoomChildListeners(ref) {
+      if (!ref) return;
+      try {
+        ['players/b', 'lastAction', 'moves', 'chat', 'drawOffer', 'resign', 'presence/w', 'presence/b'].forEach(ch => {
+          try { ref.child(ch).off(); } catch (_) {}
+        });
+        ref.off();
+      } catch (e) {}
+    }
+
     let activeSentChallengeTargetUid = null;
     function detachOnlineRoom() {
       if (typeof activePrivRef !== 'undefined' && activePrivRef && typeof activePrivCb !== 'undefined' && activePrivCb) {
         try { activePrivRef.off('value', activePrivCb); } catch (e) {}
         activePrivRef = null; activePrivCb = null;
+      }
+      if (fbReady && fbDb && onlineRoomRef && onlineMyColor) {
+        try {
+          const pRef = onlineRoomRef.child('presence/' + onlineMyColor);
+          pRef.onDisconnect().cancel().catch(() => {});
+          pRef.set(false).catch(() => {});
+        } catch (e) {}
       }
       if (fbReady && fbDb && onlineRoomCode && onlineMyColor === 'w') {
         try { fbDb.ref('rooms/LIVE_MATCHES/' + onlineRoomCode).remove().catch(() => {}); } catch (e) {}
@@ -4095,12 +4387,7 @@
       clearOwnedQueue();
       closeMatchmakingModal();
       if (onlineRoomRef) {
-        try {
-          ['players/b', 'lastAction', 'chat', 'drawOffer', 'resign', 'presence/w', 'presence/b'].forEach(ch => {
-            try { onlineRoomRef.child(ch).off(); } catch (_) {}
-          });
-          onlineRoomRef.off();
-        } catch (e) {}
+        detachRoomChildListeners(onlineRoomRef);
         onlineRoomRef = null;
       }
       onlineRoomCode = null;
@@ -4121,9 +4408,24 @@
       return out;
     }
 
+    function publishLiveMatchIfReady(code, whiteName, blackName, tc) {
+      if (!fbReady || !fbDb || !code) return;
+      try {
+        const liveRef = fbDb.ref('rooms/LIVE_MATCHES/' + code);
+        liveRef.set({
+          code,
+          white: whiteName || 'White',
+          black: blackName || 'Black',
+          tc: tc || (typeof activeMatchTimeControl === 'string' ? activeMatchTimeControl : selectedTimeControl) || '5+0',
+          ts: firebase.database.ServerValue.TIMESTAMP
+        }).catch(() => {});
+        liveRef.onDisconnect().remove().catch(() => {});
+      } catch (e) {}
+    }
+
     function attachRoomListener(code, myColor) {
       if (!fbReady || !fbDb) return;
-      if (onlineRoomRef) { try { onlineRoomRef.off(); } catch (e) {} }
+      if (onlineRoomRef) detachRoomChildListeners(onlineRoomRef);
       onlineRoomCode = code;
       onlineMyColor = myColor;
       onlineLastSeq = 0;
@@ -4138,6 +4440,11 @@
             if (bData.name) onlineOpponentName = bData.name;
             if (typeof bData.elo === 'number') onlineOpponentElo = bData.elo;
             if (bData.uid) { onlineOpponentUid = bData.uid; fetchOnlineOpponentPhoto(bData.uid); }
+          }
+          if (!wasJoined && myColor === 'w') {
+            const matchTc = (typeof activeMatchTimeControl === 'string' && activeMatchTimeControl) ? activeMatchTimeControl : (selectedTimeControl || '5+0');
+            publishLiveMatchIfReady(code, currentUser ? currentUser.name : 'White', onlineOpponentName || 'Black', matchTc);
+            if (typeof startMatchClock === 'function') startMatchClock(matchTc);
           }
           if (isSearchingMatch && myColor === 'w') {
             clearOwnedQueue();
@@ -4154,6 +4461,9 @@
               closeMatchmakingModal();
               flipped = false;
               openGameScreen('online', false);
+              const matchTc2 = (typeof activeMatchTimeControl === 'string' && activeMatchTimeControl) ? activeMatchTimeControl : (selectedTimeControl || '5+0');
+              if (typeof startMatchClock === 'function') startMatchClock(matchTc2);
+              if (typeof updateMatchHUD === 'function') updateMatchHUD();
             }, 650);
             return;
           }
@@ -4167,6 +4477,8 @@
         if (!act || !act.seq || act.seq <= onlineLastSeq) return;
         onlineLastSeq = act.seq;
         if (act.byColor === onlineMyColor) return;
+        if (typeof act.wMs === 'number' && Number.isFinite(act.wMs)) clockWhiteMs = Math.max(0, act.wMs);
+        if (typeof act.bMs === 'number' && Number.isFinite(act.bMs)) clockBlackMs = Math.max(0, act.bMs);
         if (act.move && currentGameMode === 'online') {
           commitMove(act.move, act.promoAction || 'AUTO', true);
         }
@@ -4250,6 +4562,9 @@
         }
       } else {
         currentUser.winStreak = 0;
+      }
+      if (fbReady && fbDb && onlineRoomCode && onlineMyColor === 'w') {
+        try { fbDb.ref('rooms/LIVE_MATCHES/' + onlineRoomCode).remove().catch(() => {}); } catch (e) {}
       }
       saveUserProfile();
       syncUserToFirebase();
@@ -4383,10 +4698,11 @@
             if (!currentUser) { btn.disabled = false; return; }
             const code = generateRoomCode();
             createdInvCode = code;
+            activeMatchTimeControl = (selectedTimeControl && VALID_TCS.has(selectedTimeControl)) ? selectedTimeControl : '5+0';
             await fbDb.ref('rooms/' + code).set({
               createdAt: firebase.database.ServerValue.TIMESTAMP,
               hostUid: currentUser.uid,
-              timeControl: selectedTimeControl || '5+0',
+              timeControl: activeMatchTimeControl,
               players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } }
             });
             await fbDb.ref('rooms/CHALLENGES/' + fuid).set({
@@ -4553,6 +4869,8 @@
       onlineModalTitle.textContent = title;
       onlineModalDesc.textContent = desc;
       roomCodeBox.classList.toggle('hidden', !isRoomMode);
+      const roomCreateSec = document.getElementById('roomCreateSection');
+      if (roomCreateSec) roomCreateSec.classList.toggle('hidden', !isRoomMode);
       roomCodeFeedback.classList.add('hidden');
       onlineModal.classList.remove('hidden');
     }
@@ -4589,7 +4907,15 @@
       document.getElementById('botLadderModal').classList.remove('hidden');
     });
     document.getElementById('homePlay2P').addEventListener('click', () => openGameScreen('pvp', false));
-    document.getElementById('btnBackHome').addEventListener('click', openHomeScreen);
+    document.getElementById('btnBackHome').addEventListener('click', () => {
+      const inLiveOnline = Boolean(currentGameMode === 'online' && onlineOpponentJoined && !(state && state.gameOver));
+      const rModal = document.getElementById('resignConfirmModal');
+      if (inLiveOnline && rModal) {
+        rModal.classList.remove('hidden');
+        return;
+      }
+      openHomeScreen();
+    });
 
     // Signed-in Friends Modal
     function openFriendsModal() {
@@ -5085,26 +5411,38 @@
       }
     });
 
+    function closeOnlineModal() {
+      onlineModal.classList.add('hidden');
+      const pBox = document.getElementById('privateRoomCreatedBox');
+      if (pBox) pBox.classList.add('hidden');
+      if (typeof activePrivRef !== 'undefined' && activePrivRef) {
+        detachOnlineRoom();
+      }
+    }
+
     // Signed-in Real Firebase Auto-Matchmaking + Room Code Handlers
     async function startAutoMatchmaking() {
       if (!currentUser) { openProfileModal(); return; }
       const t = I18N[currentLang];
-      if (!fbReady || !fbDb) {
+      if (!navigator.onLine || !fbReady || !fbDb) {
         showOnlineInfo(t.mmOfflineTitle, t.mmOfflineDesc, false);
         onlineModalPrimary.textContent = t.playLocalNow;
         return;
       }
       detachOnlineRoom();
       isSearchingMatch = true;
+      activeMatchTimeControl = (selectedTimeControl && VALID_TCS.has(selectedTimeControl)) ? selectedTimeControl : '5+0';
 
       const mmModal = document.getElementById('matchmakingModal');
       const mmTitle = document.getElementById('matchmakingTitle');
       const mmStatus = document.getElementById('matchmakingStatus');
       const mmTimer = document.getElementById('matchmakingTimer');
+      const mmTcBadge = document.getElementById('matchmakingTcBadge');
 
       if (mmTitle) mmTitle.textContent = t.mmSearchingTitle;
       if (mmStatus) mmStatus.textContent = t.mmSearchingSub;
       if (mmTimer) mmTimer.textContent = '00:00';
+      if (mmTcBadge) mmTcBadge.textContent = activeMatchTimeControl === '0+0' ? '∞' : activeMatchTimeControl;
       if (mmModal) mmModal.classList.remove('hidden');
 
       stopMatchmakingTimer();
@@ -5116,61 +5454,75 @@
         if (mmTimer) mmTimer.textContent = `${m}:${s}`;
       }, 1000);
 
-      const myUid = currentUser.uid || ('u_' + Date.now());
+      const myUid = currentUser.uid;
       const myName = currentUser.name || 'Player';
       const myElo = currentUser.elo || 1000;
-      const tcKey = (selectedTimeControl || '5+0').replace('+', '_');
+      const tcKey = activeMatchTimeControl.replace('+', '_');
       const queueRef = fbDb.ref('rooms/MATCHMAKING_QUEUE_' + tcKey);
 
       try {
-        // Step 1: Check if another live player is already waiting in the queue (< 90s fresh)
+        // Step 1: Check if another live non-blocked player is waiting in the queue (< 90s fresh)
         const qSnap = await queueRef.once('value');
         const q = qSnap.val();
         const _mmNow = Date.now() + (typeof fbServerTimeOffset === 'number' ? fbServerTimeOffset : 0);
-        const isFresh = q && q.code && q.hostUid && q.hostUid !== myUid && (_mmNow - (q.ts || 0) < 90000);
+        const hostBlocked = Boolean(q && q.hostUid && typeof window.isUserBlocked === 'function' && window.isUserBlocked(q.hostUid));
+        const isFresh = q && q.code && /^YH-[A-Z0-9]{4}$/.test(String(q.code)) && q.hostUid && q.hostUid !== myUid && !hostBlocked && (_mmNow - (q.ts || 0) < 90000);
 
         if (isFresh) {
-          const roomSnap = await fbDb.ref('rooms/' + q.code).once('value');
-          const roomData = roomSnap.val();
-          if (roomData && roomData.players && roomData.players.w && !roomData.players.b) {
-            await queueRef.remove().catch(() => {});
-            await fbDb.ref('rooms/' + q.code + '/players/b').set({
-              uid: myUid, name: myName, elo: myElo
-            });
-            if (!isSearchingMatch) return;
-            onlineOpponentName = q.hostName || roomData.players.w.name || t.whiteName;
-            onlineOpponentElo = (typeof q.hostElo === 'number') ? q.hostElo : ((roomData.players.w && typeof roomData.players.w.elo === 'number') ? roomData.players.w.elo : 1000);
-            onlineOpponentUid = q.hostUid || (roomData.players.w && roomData.players.w.uid) || '';
-        if (onlineOpponentUid) fetchOnlineOpponentPhoto(onlineOpponentUid);
-            if (mmTitle) mmTitle.textContent = t.mmFoundTitle;
-            if (mmStatus) mmStatus.textContent = t.mmFoundSub(onlineOpponentName);
-            stopMatchmakingTimer();
-            isSearchingMatch = false;
-            onlineOpponentJoined = true;
-            const joinedRoomCode = q.code;
-            if (window._yharezMmLaunchTimer) clearTimeout(window._yharezMmLaunchTimer);
-            window._yharezMmLaunchTimer = setTimeout(() => {
-              window._yharezMmLaunchTimer = null;
-              closeMatchmakingModal();
-              flipped = true;
-              openGameScreen('online', false);
-              attachRoomListener(joinedRoomCode, 'b');
-              onlineOpponentJoined = true;
-              updateMatchHUD();
-            }, 650);
-            return;
+          const blockedByHost = Boolean(typeof window.isBlockedByUser === 'function' && await window.isBlockedByUser(q.hostUid));
+          if (!blockedByHost && isSearchingMatch && currentUser) {
+            const roomSnap = await fbDb.ref('rooms/' + q.code).once('value');
+            const roomData = roomSnap.val();
+            if (roomData && roomData.players && roomData.players.w && !roomData.players.b && (!roomData.presence || roomData.presence.w !== false)) {
+              // Atomic transaction so two challengers can NEVER overwrite players/b
+              const txRes = await fbDb.ref('rooms/' + q.code + '/players/b').transaction((curr) => {
+                if (curr !== null) return;
+                return { uid: myUid, name: myName, elo: myElo };
+              });
+              if (txRes && txRes.committed) {
+                await queueRef.remove().catch(() => {});
+                if (!isSearchingMatch || !currentUser) return;
+                onlineOpponentName = q.hostName || roomData.players.w.name || t.whiteName;
+                onlineOpponentElo = (typeof q.hostElo === 'number') ? q.hostElo : ((roomData.players.w && typeof roomData.players.w.elo === 'number') ? roomData.players.w.elo : 1000);
+                onlineOpponentUid = q.hostUid || (roomData.players.w && roomData.players.w.uid) || '';
+                if (onlineOpponentUid) fetchOnlineOpponentPhoto(onlineOpponentUid);
+                if (mmTitle) mmTitle.textContent = t.mmFoundTitle;
+                if (mmStatus) mmStatus.textContent = t.mmFoundSub(onlineOpponentName);
+                stopMatchmakingTimer();
+                isSearchingMatch = false;
+                onlineOpponentJoined = true;
+                const joinedRoomCode = q.code;
+                if (window._yharezMmLaunchTimer) clearTimeout(window._yharezMmLaunchTimer);
+                window._yharezMmLaunchTimer = setTimeout(() => {
+                  window._yharezMmLaunchTimer = null;
+                  closeMatchmakingModal();
+                  openGameScreen('online', false);
+                  flipped = true;
+                  attachRoomListener(joinedRoomCode, 'b');
+                  onlineOpponentJoined = true;
+                  updateMatchHUD();
+                  drawBoard();
+                }, 650);
+                return;
+              }
+            }
           }
         }
+
+        if (!isSearchingMatch || !currentUser) return;
 
         // Step 2: No waiting opponent yet — create room & register in live queue
         const code = generateRoomCode();
         await fbDb.ref('rooms/' + code).set({
           createdAt: firebase.database.ServerValue.TIMESTAMP,
-          timeControl: selectedTimeControl || '5+0',
+          timeControl: activeMatchTimeControl,
           players: { w: { uid: myUid, name: myName, elo: myElo } },
           lastAction: null
         });
-        if (!isSearchingMatch) return;
+        if (!isSearchingMatch || !currentUser) {
+          fbDb.ref('rooms/' + code).remove().catch(() => {});
+          return;
+        }
 
         await queueRef.set({
           code,
@@ -5181,6 +5533,7 @@
         });
         queueRef.onDisconnect().remove().catch(() => {});
         mmQueueOwned = true;
+        mmOwnedQueueKey = tcKey;
 
         attachRoomListener(code, 'w');
         onlineOpponentJoined = false;
@@ -5196,6 +5549,7 @@
       if (typeof startAutoMatchmaking === 'function') {
         startAutoMatchmaking();
       } else {
+        if (typeof syncHomeTimeControlPills === 'function') syncHomeTimeControlPills();
         document.getElementById('timeControlModal').classList.remove('hidden');
       }
     });
@@ -5204,64 +5558,116 @@
       detachOnlineRoom();
     });
 
-
-
     document.getElementById('homeJoinRoom').addEventListener('click', () => {
       if (!currentUser) { openProfileModal(); return; }
       const t = I18N[currentLang];
       roomCodeInput.value = '';
+      const pBox = document.getElementById('privateRoomCreatedBox');
+      if (pBox) pBox.classList.add('hidden');
       showOnlineInfo(t.roomTitle, t.roomDesc, true);
       onlineModalPrimary.textContent = t.enterRoomBtn;
     });
 
+    if (roomCodeInput) {
+      roomCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (onlineModalMode === 'room' && !onlineModalPrimary.disabled) onlineModalPrimary.click();
+        }
+      });
+    }
+
     onlineModalPrimary.addEventListener('click', async () => {
+      if (onlineModalPrimary.disabled) return;
       const t = I18N[currentLang];
       if (onlineModalMode === 'room') {
-        const code = roomCodeInput.value.trim().toUpperCase();
-        if (!code) {
-          roomCodeFeedback.textContent = t.roomNeedCode;
+        const code = stripEmojis(roomCodeInput.value || '').trim().toUpperCase().replace(/\s+/g, '');
+        const showRoomErr = (msg) => {
+          roomCodeFeedback.textContent = msg;
           roomCodeFeedback.classList.remove('hidden');
+        };
+        if (!code) { showRoomErr(t.roomNeedCode); return; }
+        if (!/^YH-[A-Z0-9]{4}$/.test(code)) {
+          const fmtErr = { ar: 'صيغة الكود غير صحيحة (مثال: YH-4821)', en: 'Invalid room code format (e.g. YH-4821)', fr: 'Format de code invalide (ex. YH-4821)', es: 'Formato de código inválido (ej. YH-4821)' };
+          showRoomErr(fmtErr[currentLang] || fmtErr.ar);
           return;
         }
-        if (!fbReady || !fbDb) {
-          roomCodeFeedback.textContent = (I18N[currentLang] || I18N.en).roomErrNet;
-          roomCodeFeedback.classList.remove('hidden');
+        if (!navigator.onLine || !fbReady || !fbDb || !currentUser) {
+          showRoomErr((I18N[currentLang] || I18N.en).roomErrNet);
           return;
         }
+        onlineModalPrimary.disabled = true;
         try {
           const snap = await fbDb.ref('rooms/' + code).once('value');
           if (!snap.exists()) {
-            roomCodeFeedback.textContent = (I18N[currentLang] || I18N.en).roomErrNotFound;
-            roomCodeFeedback.classList.remove('hidden');
+            showRoomErr((I18N[currentLang] || I18N.en).roomErrNotFound);
             return;
           }
-          await fbDb.ref('rooms/' + code + '/players/b').set({
-            uid: currentUser.uid || 'guest',
-            name: currentUser.name || 'Player',
-            elo: currentUser.elo || 1000
-          });
           const rVal = snap.val();
-          if (rVal && rVal.timeControl) selectedTimeControl = rVal.timeControl;
-          onlineOpponentElo = (rVal && rVal.players && rVal.players.w && typeof rVal.players.w.elo === 'number') ? rVal.players.w.elo : 1000;
-          onlineOpponentName = (rVal && rVal.players && rVal.players.w && rVal.players.w.name) ? rVal.players.w.name : '';
-          onlineOpponentUid = (rVal && rVal.players && rVal.players.w && rVal.players.w.uid) ? rVal.players.w.uid : null;
-          if (onlineOpponentUid && typeof fetchOnlineOpponentPhoto === 'function') fetchOnlineOpponentPhoto(onlineOpponentUid);
+          if (!rVal || !rVal.players || !rVal.players.w) {
+            showRoomErr((I18N[currentLang] || I18N.en).roomErrNotFound);
+            return;
+          }
+          if (rVal.players.w.uid && rVal.players.w.uid === currentUser.uid) {
+            const selfErr = { ar: 'لا يمكنك الانضمام إلى غرفتك الخاصة', en: 'You cannot join your own room', fr: 'Vous ne pouvez pas rejoindre votre propre salon', es: 'No puedes unirte a tu propia sala' };
+            showRoomErr(selfErr[currentLang] || selfErr.ar);
+            return;
+          }
+          if (rVal.players.b) {
+            const fullErr = { ar: 'هذه الغرفة ممتلئة بالفعل', en: 'This room is already full', fr: 'Ce salon est déjà complet', es: 'Esta sala ya está llena' };
+            showRoomErr(fullErr[currentLang] || fullErr.ar);
+            return;
+          }
+          const sNow = Date.now() + (typeof fbServerTimeOffset === 'number' ? fbServerTimeOffset : 0);
+          const roomAge = rVal.createdAt ? Math.max(0, sNow - Number(rVal.createdAt)) : 0;
+          if (roomAge > 1800000 || (rVal.presence && rVal.presence.w === false)) {
+            const expErr = { ar: 'انتهت صلاحية هذه الغرفة', en: 'This room has expired', fr: 'Ce salon a expiré', es: 'Esta sala ha expirado' };
+            showRoomErr(expErr[currentLang] || expErr.ar);
+            return;
+          }
+          const hostUid = rVal.players.w.uid || null;
+          if (hostUid && ((typeof window.isUserBlocked === 'function' && window.isUserBlocked(hostUid)) || (typeof window.isBlockedByUser === 'function' && await window.isBlockedByUser(hostUid)))) {
+            const blkErr = { ar: 'لا يمكنك الانضمام إلى هذه الغرفة', en: 'You cannot join this room', fr: 'Impossible de rejoindre ce salon', es: 'No puedes unirte a esta sala' };
+            showRoomErr(blkErr[currentLang] || blkErr.ar);
+            return;
+          }
+          if (!currentUser) return;
+          const txRes = await fbDb.ref('rooms/' + code + '/players/b').transaction((curr) => {
+            if (curr !== null) return;
+            return { uid: currentUser.uid, name: currentUser.name || 'Player', elo: currentUser.elo || 1000 };
+          });
+          if (!txRes || !txRes.committed) {
+            const fullErr2 = { ar: 'هذه الغرفة ممتلئة بالفعل', en: 'This room is already full', fr: 'Ce salon est déjà complet', es: 'Esta sala ya está llena' };
+            showRoomErr(fullErr2[currentLang] || fullErr2.ar);
+            return;
+          }
+          activeMatchTimeControl = (rVal.timeControl && VALID_TCS.has(rVal.timeControl)) ? rVal.timeControl : '5+0';
           onlineModal.classList.add('hidden');
-          attachRoomListener(code, 'b');
+          const pBox = document.getElementById('privateRoomCreatedBox');
+          if (pBox) pBox.classList.add('hidden');
+          detachOnlineRoom();
+          onlineOpponentElo = (typeof rVal.players.w.elo === 'number') ? rVal.players.w.elo : 1000;
+          onlineOpponentName = rVal.players.w.name || '';
+          onlineOpponentUid = hostUid;
           onlineOpponentJoined = true;
-          flipped = true;
+          if (onlineOpponentUid && typeof fetchOnlineOpponentPhoto === 'function') fetchOnlineOpponentPhoto(onlineOpponentUid);
           openGameScreen('online', false);
+          flipped = true;
+          attachRoomListener(code, 'b');
+          updateMatchHUD();
+          drawBoard();
         } catch (e) {
-          roomCodeFeedback.textContent = (I18N[currentLang] || I18N.en).roomErrJoin + (e.message || '');
-          roomCodeFeedback.classList.remove('hidden');
+          showRoomErr((I18N[currentLang] || I18N.en).roomErrJoin + (e.message || ''));
+        } finally {
+          onlineModalPrimary.disabled = false;
         }
       } else {
-        onlineModal.classList.add('hidden');
+        closeOnlineModal();
         openGameScreen('ai', false);
       }
     });
-    document.getElementById('onlineModalClose').addEventListener('click', () => onlineModal.classList.add('hidden'));
-    onlineModal.addEventListener('click', (e) => { if (e.target === onlineModal) onlineModal.classList.add('hidden'); });
+    document.getElementById('onlineModalClose').addEventListener('click', closeOnlineModal);
+    onlineModal.addEventListener('click', (e) => { if (e.target === onlineModal) closeOnlineModal(); });
 
     // Profile / Auth & Device Gallery Photo Upload Handlers
     function resetAuthFormPrivacy() {
@@ -5896,7 +6302,7 @@
         usernameErrShort: 'كتب على الأقل حرفين.',
         leaderboardBtn: 'لوحة المتصدرين', puzzlesBtn: 'الألغاز اليومية', tutorialBtn: 'التدريب السريع',
         spectateBtn: 'المشاهدة المباشرة', themeLabel: 'ثيم الرقعة', audioLabel: 'الصوت والاهتزاز',
-        createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط', copyLinkBtn: 'نسخ الرابط',
+        createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط', copyLinkBtn: 'نسخ الرابط', mmScreenSub: 'البحث عن خصم', roomCodeLabel: 'كود الغرفة', orDivider: 'أو',
         waitingFriendPrivate: 'صيفط الرابط لصاحبك — غير يبرك عليه يدخل معاك مباشرة!',
         acceptBtn: 'قبول', declineBtn: 'رفض', tcTitle: 'اختر وقت المباراة',
         tcSub: 'السيرفر كيلاقيك مع خصم اختار نفس التوقيت.', tcBullet: 'رصاصة', tcBlitz: 'سريع',
@@ -6013,7 +6419,7 @@
         usernameErrShort: 'Enter at least 2 characters.',
         leaderboardBtn: 'Leaderboard', puzzlesBtn: 'Daily Puzzles', tutorialBtn: 'Quick Tutorial',
         spectateBtn: 'Live Spectate', themeLabel: 'Board Theme', audioLabel: 'Sound & Haptics',
-        createPrivateBtn: 'Create Private Room & Link', copyLinkBtn: 'Copy Link',
+        createPrivateBtn: 'Create Private Room & Link', copyLinkBtn: 'Copy Link', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Room Code', orDivider: 'or',
         waitingFriendPrivate: 'Send this link to your friend — one tap joins directly!',
         acceptBtn: 'Accept', declineBtn: 'Decline', tcTitle: 'Choose Time Control',
         tcSub: 'Matches you with an opponent on the same clock.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
@@ -6130,7 +6536,7 @@
         usernameErrShort: 'Entrez au moins 2 caractères.',
         leaderboardBtn: 'Classement', puzzlesBtn: 'Défis du jour', tutorialBtn: 'Tutoriel rapide',
         spectateBtn: 'Matchs en direct', themeLabel: 'Thème du plateau', audioLabel: 'Son & Vibrations',
-        createPrivateBtn: 'Créer salle privée & lien', copyLinkBtn: 'Copier lien',
+        createPrivateBtn: 'Créer salle privée & lien', copyLinkBtn: 'Copier lien', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Code de salle', orDivider: 'ou',
         waitingFriendPrivate: 'Partagez ce lien — un clic suffit pour rejoindre !',
         acceptBtn: 'Accepter', declineBtn: 'Refuser', tcTitle: 'Choisir la cadence',
         tcSub: 'Vous associe à un adversaire sur la même pendule.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
@@ -6248,7 +6654,7 @@
         usernameErrShort: 'Escribe al menos 2 caracteres.',
         leaderboardBtn: 'Clasificación', puzzlesBtn: 'Retos diarios', tutorialBtn: 'Tutorial rápido',
         spectateBtn: 'Ver en vivo', themeLabel: 'Tema del tablero', audioLabel: 'Sonido y vibración',
-        createPrivateBtn: 'Crear sala privada y enlace', copyLinkBtn: 'Copiar enlace',
+        createPrivateBtn: 'Crear sala privada y enlace', copyLinkBtn: 'Copiar enlace', mmScreenSub: 'EMPAREJAMIENTO', roomCodeLabel: 'Código de sala', orDivider: 'o',
         waitingFriendPrivate: 'Envía este enlace a tu amigo para unirse al instante.',
         acceptBtn: 'Aceptar', declineBtn: 'Rechazar', tcTitle: 'Elegir control de tiempo',
         tcSub: 'Te empareja con un rival en el mismo reloj.', tcBullet: 'Bala', tcBlitz: 'Blitz',
@@ -6749,7 +7155,8 @@
       const savedTc = localStorage.getItem('yharez_tc');
       if (savedTc && VALID_TCS.has(savedTc)) selectedTimeControl = savedTc;
     } catch (e) {}
-    let clockWhiteMs = 0, clockBlackMs = 0, clockIncMs = 0, clockInterval = null;
+    let activeMatchTimeControl = selectedTimeControl;
+    let clockWhiteMs = 0, clockBlackMs = 0, clockIncMs = 0, clockInterval = null, lastClockTickAt = 0;
 
     function formatClock(ms) {
       const s = Math.max(0, Math.ceil(ms / 1000));
@@ -6780,12 +7187,16 @@
       if (oc) oc.classList.remove('hidden');
       if (mc) mc.classList.remove('hidden');
       updateClockDisplays();
+      lastClockTickAt = Date.now();
       clockInterval = setInterval(() => {
+        const nowTick = Date.now();
+        const dt = Math.max(0, nowTick - lastClockTickAt);
+        lastClockTickAt = nowTick;
         if (state.gameOver) { clearInterval(clockInterval); clockInterval = null; return; }
         if (editorMode || replayMode) return;
         if (currentGameMode === 'online' && !onlineOpponentJoined) return;
-        if (state.turn === 'w') clockWhiteMs = Math.max(0, clockWhiteMs - 250);
-        else clockBlackMs = Math.max(0, clockBlackMs - 250);
+        if (state.turn === 'w') clockWhiteMs = Math.max(0, clockWhiteMs - dt);
+        else clockBlackMs = Math.max(0, clockBlackMs - dt);
         updateClockDisplays();
         if (clockWhiteMs <= 0 || clockBlackMs <= 0) {
           stopMatchClock();
@@ -6898,10 +7309,10 @@
     // =========================================================================
     document.querySelectorAll('.tc-choice').forEach(btn => {
       btn.addEventListener('click', () => {
-        selectedTimeControl = btn.getAttribute('data-tc') || '5+0';
+        const picked = btn.getAttribute('data-tc') || '5+0';
+        selectedTimeControl = VALID_TCS.has(picked) ? picked : '5+0';
         try { localStorage.setItem('yharez_tc', selectedTimeControl); } catch (e) {}
         document.getElementById('timeControlModal').classList.add('hidden');
-        startAutoMatchmaking();
       });
     });
     document.getElementById('btnCloseTC').addEventListener('click', () => {
@@ -6955,12 +7366,11 @@
       // Register presence & live spectate index
       onlineRoomRef.child('presence/' + myColor).set(true).catch(() => {});
       onlineRoomRef.child('presence/' + myColor).onDisconnect().set(false).catch(() => {});
-      if (myColor === 'w') {
-        const liveRef = fbDb.ref('rooms/LIVE_MATCHES/' + code);
-        liveRef.set({ code, white: currentUser ? currentUser.name : 'White', tc: selectedTimeControl, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
-        liveRef.onDisconnect().remove().catch(() => {});
+      const matchTc = (typeof activeMatchTimeControl === 'string' && VALID_TCS.has(activeMatchTimeControl)) ? activeMatchTimeControl : (selectedTimeControl || '5+0');
+      if (myColor === 'b' || onlineOpponentJoined) {
+        if (myColor === 'w') publishLiveMatchIfReady(code, currentUser ? currentUser.name : 'White', onlineOpponentName || 'Black', matchTc);
+        startMatchClock(matchTc);
       }
-      startMatchClock(selectedTimeControl);
 
       // Disconnect timer listener
       onlineRoomRef.child('presence/' + oppColor).on('value', (snap) => {
@@ -7399,10 +7809,11 @@
         try {
           const code = generateRoomCode();
           createdChalCode = code;
+          activeMatchTimeControl = (selectedTimeControl && VALID_TCS.has(selectedTimeControl)) ? selectedTimeControl : '5+0';
           await fbDb.ref('rooms/' + code).set({
             createdAt: firebase.database.ServerValue.TIMESTAMP,
             hostUid: currentUser.uid,
-            timeControl: selectedTimeControl || '5+0',
+            timeControl: activeMatchTimeControl,
             players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } }
           });
           await fbDb.ref('rooms/CHALLENGES/' + target.uid).set({
@@ -7489,46 +7900,59 @@
     // =========================================================================
     let createdPrivateCode = null;
     let activePrivRef = null, activePrivCb = null;
-    document.getElementById('btnCreatePrivateRoom').addEventListener('click', async () => {
-      if (!currentUser || !fbReady || !fbDb) return;
-      if (activePrivRef && activePrivCb) {
-        try { activePrivRef.off('value', activePrivCb); } catch (e) {}
-        activePrivRef = null; activePrivCb = null;
-      }
-      const code = generateRoomCode();
-      createdPrivateCode = code;
-      try {
-        await fbDb.ref('rooms/' + code).set({
-          createdAt: firebase.database.ServerValue.TIMESTAMP,
-          timeControl: selectedTimeControl || '5+0',
-          players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } },
-          lastAction: null
-        });
-        document.getElementById('privateRoomCodeText').textContent = code;
-        document.getElementById('privateRoomCreatedBox').classList.remove('hidden');
-        attachRoomListener(code, 'w');
-        onlineOpponentJoined = false;
-        const privRef = onlineRoomRef.child('players/b');
-        const onFriendJoin = (snapB) => {
-          if (snapB.exists()) {
-            privRef.off('value', onFriendJoin);
-            activePrivRef = null; activePrivCb = null;
-            onlineModal.classList.add('hidden');
-            document.getElementById('privateRoomCreatedBox').classList.add('hidden');
-            flipped = false;
-            openGameScreen('online', false);
-          }
-        };
-        activePrivRef = privRef; activePrivCb = onFriendJoin;
-        privRef.on('value', onFriendJoin);
-      } catch (e) {
+    const btnCreatePrivEl = document.getElementById('btnCreatePrivateRoom');
+    if (btnCreatePrivEl) {
+      btnCreatePrivEl.addEventListener('click', async () => {
+        if (btnCreatePrivEl.disabled) return;
         const t = I18N[currentLang] || I18N.ar;
-        if (typeof showLiveToastMsg === 'function') showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
-      }
-    });
+        if (!currentUser) { openProfileModal(); return; }
+        if (!navigator.onLine || !fbReady || !fbDb) {
+          if (typeof showLiveToastMsg === 'function') showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+          return;
+        }
+        btnCreatePrivEl.disabled = true;
+        detachOnlineRoom();
+        activeMatchTimeControl = (selectedTimeControl && VALID_TCS.has(selectedTimeControl)) ? selectedTimeControl : '5+0';
+        const code = generateRoomCode();
+        createdPrivateCode = code;
+        try {
+          await fbDb.ref('rooms/' + code).set({
+            createdAt: firebase.database.ServerValue.TIMESTAMP,
+            timeControl: activeMatchTimeControl,
+            players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } },
+            lastAction: null
+          });
+          if (!currentUser) return;
+          document.getElementById('privateRoomCodeText').textContent = code;
+          document.getElementById('privateRoomCreatedBox').classList.remove('hidden');
+          attachRoomListener(code, 'w');
+          onlineOpponentJoined = false;
+          const privRef = onlineRoomRef.child('players/b');
+          const onFriendJoin = (snapB) => {
+            if (snapB.exists()) {
+              privRef.off('value', onFriendJoin);
+              activePrivRef = null; activePrivCb = null;
+              onlineModal.classList.add('hidden');
+              document.getElementById('privateRoomCreatedBox').classList.add('hidden');
+              openGameScreen('online', false);
+              flipped = false;
+              if (typeof startMatchClock === 'function') startMatchClock(activeMatchTimeControl);
+              if (typeof updateMatchHUD === 'function') updateMatchHUD();
+              drawBoard();
+            }
+          };
+          activePrivRef = privRef; activePrivCb = onFriendJoin;
+          privRef.on('value', onFriendJoin);
+        } catch (e) {
+          if (typeof showLiveToastMsg === 'function') showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+        } finally {
+          btnCreatePrivEl.disabled = false;
+        }
+      });
+    }
     document.getElementById('btnCopyInviteLink').addEventListener('click', () => {
       if (!createdPrivateCode) return;
-      const base = window.location.href.split('?')[0];
+      const base = window.location.href.split('#')[0].split('?')[0];
       const url = `${base}?join=${createdPrivateCode}`;
       const btn = document.getElementById('btnCopyInviteLink');
       const done = () => {
@@ -7540,29 +7964,46 @@
           btn.textContent = t.copyLinkBtn || 'نسخ رابط الدعوة';
         }, 2000);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(done);
-      else {
+      const legacyCopy = () => {
         try {
           const ta = document.createElement('textarea');
           ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
           document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
         } catch (e) {}
         done();
-      }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(legacyCopy);
+      else legacyCopy();
     });
 
-    // Auto-join from ?join=YH-XXXX URL param
+    // Auto-join from ?join=YH-XXXX URL param (persists across guest sign-in & cleans URL)
+    let pendingDeepJoinCode = null;
+    window.consumePendingDeepJoinCode = function() {
+      if (!pendingDeepJoinCode || !currentUser) return;
+      const onbEl = document.getElementById('onboardingScreen');
+      if (onbEl && !onbEl.classList.contains('hidden')) return;
+      const code = pendingDeepJoinCode;
+      pendingDeepJoinCode = null;
+      roomCodeInput.value = code;
+      const pBox = document.getElementById('privateRoomCreatedBox');
+      if (pBox) pBox.classList.add('hidden');
+      const t = I18N[currentLang] || I18N.ar;
+      showOnlineInfo(t.roomTitle, t.roomDesc, true);
+      onlineModalPrimary.textContent = t.enterRoomBtn;
+    };
     (function checkJoinParam() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const jCode = params.get('join');
-        if (jCode) {
+        const rawCode = (params.get('join') || '').trim().toUpperCase();
+        if (/^YH-[A-Z0-9]{4}$/.test(rawCode)) {
+          pendingDeepJoinCode = rawCode;
+          try {
+            const cleanUrl = window.location.pathname + window.location.hash;
+            window.history.replaceState({}, '', cleanUrl);
+          } catch (e) {}
           setTimeout(() => {
             if (!currentUser) { openProfileModal(); return; }
-            roomCodeInput.value = jCode.toUpperCase();
-            const t = I18N[currentLang];
-            showOnlineInfo(t.roomTitle, t.roomDesc, true);
-            onlineModalPrimary.textContent = t.enterRoomBtn;
+            window.consumePendingDeepJoinCode();
           }, 800);
         }
       } catch (e) {}
@@ -7716,11 +8157,13 @@
           list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${I18N[currentLang].noLiveMatches}</p>`;
           return;
         }
-        list.innerHTML = arr.map(m => `
-          <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
-            <div><div class="text-xs font-extrabold text-amber-200">${escapeHtml(m.white || 'Live')}</div><div class="text-[10px] text-slate-400">${escapeHtml(m.tc || '5+0')}</div></div>
-            <button type="button" data-spec-code="${escapeHtml(m.code || '')}" class="spec-watch-btn gold-cta text-slate-950 font-black text-[10px] px-3 py-1 rounded-lg">${I18N[currentLang].watchBtn}</button>
-          </div>`).join('');
+        list.innerHTML = arr.map(m => {
+          const pairing = m.black ? `${escapeHtml(m.white || 'White')} vs ${escapeHtml(m.black)}` : escapeHtml(m.white || 'Live');
+          return `<div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
+            <div class="min-w-0 pe-2"><div class="text-xs font-extrabold text-amber-200 truncate">${pairing}</div><div class="text-[10px] text-slate-400">${escapeHtml(m.tc || '5+0')}</div></div>
+            <button type="button" data-spec-code="${escapeHtml(m.code || '')}" class="spec-watch-btn gold-cta text-slate-950 font-black text-[10px] px-3 py-1 rounded-lg shrink-0">${I18N[currentLang].watchBtn}</button>
+          </div>`;
+        }).join('');
         list.querySelectorAll('.spec-watch-btn').forEach(b => {
           b.addEventListener('click', () => {
             const code = b.getAttribute('data-spec-code');
@@ -7733,11 +8176,11 @@
             openGameScreen('spectate', false);
             onlineLastSeq = 0;
             onlineRoomRef = fbDb.ref('rooms/' + code);
-            onlineRoomRef.child('lastAction').on('value', (s2) => {
+            onlineRoomRef.child('moves').orderByChild('seq').on('child_added', (s2) => {
               const act = s2.val();
               if (!act || !act.seq || act.seq <= onlineLastSeq) return;
               onlineLastSeq = act.seq;
-              if (act.move) commitMove(act.move, act.promoAction || 'AUTO', true);
+              if (act.move && currentGameMode === 'spectate') commitMove(act.move, act.promoAction || 'AUTO', true);
             });
           });
         });
@@ -7975,6 +8418,7 @@
         if (typeof loadSentFriendRequests === 'function') loadSentFriendRequests(u.uid);
         if (typeof window.attachBlockedUsersListener === 'function') window.attachBlockedUsersListener(u.uid);
         if (typeof window.attachDmInboxListener === 'function') window.attachDmInboxListener(u.uid);
+        if (typeof window.consumePendingDeepJoinCode === 'function') setTimeout(window.consumePendingDeepJoinCode, 600);
         try {
           const cachedF = localStorage.getItem('yharez_friends_v3_' + u.uid);
           const parsedF = cachedF ? JSON.parse(cachedF) : [];
@@ -8258,11 +8702,19 @@
             }
             return;
           }
-          if (roomVal.timeControl) selectedTimeControl = roomVal.timeControl;
-          await fbDb.ref('rooms/' + msg.roomCode + '/players/b').set({
-            uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000
+          if (!currentUser) return;
+          const txChal = await fbDb.ref('rooms/' + msg.roomCode + '/players/b').transaction((curr) => {
+            if (curr !== null) return;
+            return { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 };
           });
-          ['friendsModal','playerSearchModal','profileModal','inspectOpponentModal','leaderboardModal','spectateModal','onlineModal','timeControlModal','botLadderModal','homeMenuDrawer','matchmakingModal'].forEach(mid => {
+          if (!txChal || !txChal.committed) {
+            const expMap2 = { ar: 'انتهت صلاحية التحدي', en: 'Challenge expired', fr: 'Défi expiré', es: 'Desafío expirado' };
+            showLiveToastMsg(expMap2[currentLang] || expMap2.ar);
+            return;
+          }
+          activeMatchTimeControl = (roomVal.timeControl && VALID_TCS.has(roomVal.timeControl)) ? roomVal.timeControl : '5+0';
+          if (typeof window.closeDmModal === 'function') window.closeDmModal();
+          ['friendsModal','playerSearchModal','profileModal','inspectOpponentModal','leaderboardModal','spectateModal','onlineModal','timeControlModal','botLadderModal','homeMenuDrawer','matchmakingModal','dmModal'].forEach(mid => {
             const el = document.getElementById(mid);
             if (el) el.classList.add('hidden');
           });
@@ -8469,10 +8921,15 @@
           return;
         }
         // 4. Secondary Modals & Overlays
+        if (isVisible('onlineModal')) {
+          if (typeof closeOnlineModal === 'function') closeOnlineModal();
+          else document.getElementById('onlineModal').classList.add('hidden');
+          pushNavGuard();
+          return;
+        }
         const closeableModals = [
           'gameOverModal', 'leaderboardModal', 'spectateModal',
-          'botLadderModal', 'timeControlModal',
-          'onlineModal', 'friendsModal'
+          'botLadderModal', 'timeControlModal', 'friendsModal'
         ];
         for (const mid of closeableModals) {
           if (isVisible(mid)) {
@@ -8482,7 +8939,8 @@
           }
         }
         if (isVisible('matchmakingModal')) {
-          if (typeof closeMatchmakingModal === 'function') closeMatchmakingModal();
+          if (typeof detachOnlineRoom === 'function') detachOnlineRoom();
+          else if (typeof closeMatchmakingModal === 'function') closeMatchmakingModal();
           else document.getElementById('matchmakingModal').classList.add('hidden');
           pushNavGuard();
           return;
@@ -8542,10 +9000,20 @@
           else document.getElementById('dmModal').classList.add('hidden');
           return;
         }
+        if (isVisible('onlineModal')) {
+          if (typeof closeOnlineModal === 'function') closeOnlineModal();
+          else document.getElementById('onlineModal').classList.add('hidden');
+          return;
+        }
+        if (isVisible('matchmakingModal')) {
+          if (typeof detachOnlineRoom === 'function') detachOnlineRoom();
+          else if (typeof closeMatchmakingModal === 'function') closeMatchmakingModal();
+          return;
+        }
         const escOrder = [
           'resignConfirmModal', 'chatModal', 'playerSearchModal',
           'gameOverModal', 'leaderboardModal', 'spectateModal',
-          'botLadderModal', 'timeControlModal', 'onlineModal', 'friendsModal', 'homeMenuDrawer'
+          'botLadderModal', 'timeControlModal', 'friendsModal', 'homeMenuDrawer'
         ];
         for (const mid of escOrder) {
           if (isVisible(mid)) {
@@ -8747,8 +9215,7 @@
         if (badge) badge.textContent = tc === '0+0' ? '∞' : tc;
         document.querySelectorAll('.tc-choice').forEach(btn => {
           const isSel = btn.getAttribute('data-tc') === tc;
-          btn.classList.toggle('border-amber-400', isSel);
-          btn.classList.toggle('bg-amber-500/15', isSel);
+          btn.classList.toggle('yh-tc-active', isSel);
         });
       }
 
