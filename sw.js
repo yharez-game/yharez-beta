@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yharez-beta-v70';
+const CACHE_NAME = 'yharez-beta-v83';
 const ASSETS = [
   './',
   './index.html',
@@ -40,6 +40,6 @@ self.addEventListener('fetch', (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request))
+      .catch(() => caches.match(e.request).then((r) => r || (e.request.mode === 'navigate' ? caches.match('./index.html') : undefined)))
   );
 });

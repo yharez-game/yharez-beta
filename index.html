@@ -107,16 +107,36 @@
     .yharez-rank-shimmer {
       animation: yharezBarShimmer 2.8s ease-in-out infinite;
     }
+    .yharez-tc-track {
+      background: rgba(12, 17, 30, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
     .yharez-tc-pill {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      color: rgba(226, 232, 240, 0.82);
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(203, 213, 225, 0.78);
     }
     .yharez-tc-pill.active {
-      background: linear-gradient(180deg, rgba(212, 175, 55, 0.24) 0%, rgba(180, 130, 28, 0.14) 100%);
-      border-color: rgba(250, 204, 21, 0.75);
-      color: #fde68a;
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.18);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.22) 0%, rgba(146, 102, 18, 0.14) 100%);
+      border-color: rgba(245, 208, 108, 0.75);
+      color: #fef08a;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 245, 209, 0.25);
+    }
+    .yharez-cta-bloom {
+      background: linear-gradient(180deg, #f3d584 0%, #d4ab48 52%, #a87b22 100%);
+      border: 1px solid rgba(254, 243, 199, 0.65);
+      box-shadow: 0 0 26px rgba(212, 175, 55, 0.32), 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    }
+    .yharez-cta-bloom:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .yharez-pill-btn {
+      background: linear-gradient(180deg, rgba(22, 30, 48, 0.9) 0%, rgba(12, 17, 30, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .yharez-pill-btn:hover { border-color: rgba(245, 208, 108, 0.45); }
+    .yharez-nav-active-glow {
+      background: radial-gradient(circle at 50% 60%, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0) 72%);
     }
     .yharez-glass-card {
       background: linear-gradient(180deg, rgba(20, 28, 48, 0.84) 0%, rgba(11, 16, 30, 0.94) 100%);
@@ -186,123 +206,152 @@
 </head>
 <body class="min-h-screen flex flex-col items-center select-none bg-[#070b14]">
 
-  <!-- AAA Luxury Minimal Home Lobby Screen (Stage 1 Redesign - Beta v1) -->
+  <!-- AAA Luxury Minimal Home Lobby Screen (Stage 1 v2 — Mockup-Matched Luxury Edition) -->
   <section id="homeScreen" class="yharez-home-bg relative w-full min-h-screen flex flex-col items-center px-4 pt-3 pb-24">
-    <!-- Top Bar: Settings Gear + Wordmark | Player Profile + Rank Trophy -->
-    <header class="w-full max-w-md flex items-center justify-between gap-1.5 pt-1 pb-2">
+    <!-- Clean Borderless Luxury Top Bar -->
+    <header class="w-full max-w-md flex items-center justify-between gap-2 pt-0.5 pb-2 border-b border-amber-400/10">
       <div class="flex items-center gap-2 min-w-0">
-        <button id="homeBtnMenu" class="relative royal-pill w-9 h-9 rounded-full text-amber-300 flex items-center justify-center transition active:scale-95 shrink-0" title="الإعدادات والقائمة" aria-label="Settings and Menu">
-          <span id="menuReqDot" class="hidden absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-slate-950"></span>
-          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="homeBtnMenu" class="relative w-9 h-9 rounded-full text-slate-300 hover:text-amber-300 flex items-center justify-center transition active:scale-95 shrink-0" title="الإعدادات والقائمة" aria-label="Settings and Menu">
+          <span id="menuReqDot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-[#070b14]"></span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
         </button>
-        <span class="yharez-title-gold text-[13px] sm:text-base font-black tracking-[0.09em] sm:tracking-[0.14em] inline select-none truncate">YHAREZ</span>
+        <span class="yharez-title-gold text-base sm:text-lg font-black tracking-[0.14em] inline select-none truncate">YHAREZ</span>
       </div>
 
-      <div class="flex items-center gap-1.5 min-w-0">
-        <!-- Quick Leaderboard Rank Pill -->
-        <button id="homeBtnTopRank" type="button" class="royal-pill h-9 px-2 sm:px-2.5 rounded-full text-amber-300 flex items-center gap-1 transition active:scale-95 shrink-0" title="الترتيب العالمي" aria-label="Leaderboard">
-          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- Compact Gold Rank Trophy Pill -->
+        <button id="homeBtnTopRank" type="button" class="h-7 px-2 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-300 flex items-center gap-1 transition active:scale-95 shrink-0" title="الترتيب العالمي" aria-label="Leaderboard">
+          <svg class="w-3 h-3 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
-            <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            <path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
           </svg>
           <span id="homeTopRankLabel" class="text-[11px] font-black text-amber-200 tracking-tight">الترتيب</span>
         </button>
 
-        <!-- Player Profile Pill -->
-        <button id="homeBtnProfile" class="royal-pill h-9 px-2 rounded-full text-amber-300 flex items-center justify-center gap-1.5 transition active:scale-95 shrink-0 max-w-[132px] sm:max-w-[165px]" title="حساب اللاعب" aria-label="Profile">
+        <!-- Clean Player Identity & Avatar -->
+        <button id="homeBtnProfile" class="h-9 flex items-center gap-2 transition active:scale-95 shrink-0 max-w-[140px] sm:max-w-[175px]" title="حساب اللاعب" aria-label="Profile">
           <div id="homeTopProfileTextWrap" class="hidden flex flex-col items-end leading-tight min-w-0">
-            <span id="homeTopProfileLabel" class="text-[11px] font-extrabold text-amber-50 hidden max-w-[66px] sm:max-w-[88px] truncate"></span>
-            <span id="homeTopGerBadge" class="hidden text-[9.5px] font-black text-amber-300/90 leading-none mt-0.5">1000 جير</span>
+            <span id="homeTopProfileLabel" class="text-xs font-extrabold text-slate-100 hidden max-w-[74px] sm:max-w-[96px] truncate"></span>
+            <span id="homeTopGerBadge" class="hidden text-[10px] font-bold text-slate-400 leading-none mt-0.5">1000 جير</span>
           </div>
-          <img id="homeTopAvatarImg" alt="" onerror="this.classList.add('hidden');var s=document.getElementById('homeTopAvatarSvg');if(s)s.classList.remove('hidden');" class="hidden w-7 h-7 rounded-full object-cover border border-amber-400/70 shrink-0" />
-          <svg id="homeTopAvatarSvg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity="0.2"/>
-            <path d="M5 20a7 7 0 0 1 14 0"/>
-          </svg>
+          <div class="w-8 h-8 rounded-full bg-slate-900 border border-amber-400/60 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+            <img id="homeTopAvatarImg" alt="" onerror="this.classList.add('hidden');var s=document.getElementById('homeTopAvatarSvg');if(s)s.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
+            <svg id="homeTopAvatarSvg" class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity="0.2"/>
+              <path d="M5 20a7 7 0 0 1 14 0"/>
+            </svg>
+          </div>
         </button>
       </div>
     </header>
 
-    <!-- Main Scrollable Content Column -->
-    <div class="w-full max-w-md flex flex-col items-center my-auto py-1">
-      <!-- Centerpiece Royal Crest with Concentric Orbital Rings & Periodic Metallic Sheen -->
-      <div class="relative flex items-center justify-center w-44 h-44 sm:w-48 sm:h-48 mb-1">
-        <div class="absolute w-36 h-36 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+    <!-- Main Center Column -->
+    <div class="w-full max-w-md flex flex-col items-center my-auto pt-2 pb-1">
+      <!-- Live Online Counter Pill (Real Firebase rooms/ONLINE_USERS Count) -->
+      <div id="homeLiveOnlinePill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 mb-1.5">
+        <span class="relative flex h-2 w-2 shrink-0">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+        </span>
+        <span id="homeLiveOnlineText" class="text-[11px] font-extrabold text-emerald-300 tracking-wide">متصل الآن</span>
+      </div>
+
+      <!-- Large Commanding Hero Crest + Golden Astrolabe Orbital Rings + Crosshairs -->
+      <div class="relative flex items-center justify-center w-52 h-52 sm:w-56 sm:h-56 my-0.5">
+        <!-- Warm Ambient Golden Bloom -->
+        <div class="absolute w-44 h-44 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+        <!-- Static Hairline Astrolabe Crosshairs -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 220 220" fill="none">
+          <line x1="110" y1="2" x2="110" y2="218" stroke="url(#yharezHairV)" stroke-width="0.6"/>
+          <line x1="2" y1="110" x2="218" y2="110" stroke="url(#yharezHairH)" stroke-width="0.6"/>
+          <defs>
+            <linearGradient id="yharezHairV" x1="110" y1="0" x2="110" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#fde68a" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="yharezHairH" x1="0" y1="110" x2="220" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#fde68a" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
         <!-- Outer Fine Golden Orbital Ring -->
         <svg class="yharez-orbit-outer absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="100" r="94" stroke="url(#yharezOrbitGrad1)" stroke-width="0.9" stroke-dasharray="62 18 14 26"/>
-          <circle cx="100" cy="6" r="2.2" fill="#fde68a" fill-opacity="0.85"/>
+          <circle cx="100" cy="100" r="95" stroke="url(#yharezOrbitGrad1)" stroke-width="0.85" stroke-dasharray="58 14 10 22"/>
+          <circle cx="100" cy="5" r="2.2" fill="#fde68a" fill-opacity="0.9"/>
           <defs>
             <linearGradient id="yharezOrbitGrad1" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.65"/>
-              <stop offset="50%" stop-color="#d4af37" stop-opacity="0.12"/>
-              <stop offset="100%" stop-color="#fde68a" stop-opacity="0.5"/>
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.7"/>
+              <stop offset="50%" stop-color="#d4af37" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#fde68a" stop-opacity="0.55"/>
             </linearGradient>
           </defs>
         </svg>
         <!-- Inner Fine Counter-Rotating Orbital Ring -->
-        <svg class="yharez-orbit-inner absolute inset-3 w-[calc(100%-1.5rem)] h-[calc(100%-1.5rem)] pointer-events-none" viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="100" r="92" stroke="#d4af37" stroke-opacity="0.28" stroke-width="0.8" stroke-dasharray="36 24 8 20"/>
-          <circle cx="192" cy="100" r="1.8" fill="#fbbf24" fill-opacity="0.7"/>
+        <svg class="yharez-orbit-inner absolute inset-3.5 w-[calc(100%-1.75rem)] h-[calc(100%-1.75rem)] pointer-events-none" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="92" stroke="#d4af37" stroke-opacity="0.32" stroke-width="0.8" stroke-dasharray="34 22 6 18"/>
+          <circle cx="192" cy="100" r="1.9" fill="#fbbf24" fill-opacity="0.75"/>
         </svg>
-        <!-- Crest Container with Subtle Sheen -->
-        <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden flex items-center justify-center">
+        <!-- Crest Emblem with Periodic Metallic Sheen -->
+        <div class="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden flex items-center justify-center">
           <img src="crest.webp" alt="شعار Yharez الملكي الذهبي" class="crest-hero-img relative w-full h-full object-contain select-none pointer-events-none" />
           <div class="yharez-crest-sheen pointer-events-none absolute inset-y-0 -left-1/2 w-10 bg-gradient-to-r from-transparent via-amber-100/35 to-transparent blur-[2px]"></div>
         </div>
       </div>
 
-      <h1 class="yharez-title-gold text-3xl sm:text-4xl font-black tracking-[0.14em] leading-none">YHAREZ</h1>
-      <p data-i18n="tagline" class="text-xs sm:text-sm text-amber-100/75 font-bold tracking-wide mt-1 mb-3.5">استراتيجية الملوك</p>
+      <!-- Hidden Tagline Anchor (Preserved for i18n without cluttering the clean Hero) -->
+      <p data-i18n="tagline" class="hidden">استراتيجية الملوك</p>
 
-      <!-- Animated Royal Rank Emblem & Zeigarnik Progress Card -->
-      <div id="homeRankCard" class="w-full yharez-glass-card rounded-2xl px-3.5 py-2.5 mb-3.5">
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <div class="flex items-center gap-2 min-w-0">
-            <div class="w-7 h-7 rounded-lg bg-gradient-to-b from-amber-300/25 to-amber-600/15 border border-amber-400/55 flex items-center justify-center shrink-0">
-              <span id="homeRankNumeral" class="text-[11px] font-black text-amber-200 tracking-tighter">I</span>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span id="homeRankLabel" class="text-xs font-black text-amber-100 truncate">جندي</span>
-                <span class="text-amber-400/50 text-[10px]">•</span>
-                <span id="homeRankGerVal" class="text-xs font-extrabold text-amber-300">1000 جير</span>
-              </div>
-              <button id="homeRankIdBtn" type="button" dir="ltr" class="hidden mt-0.5 inline-flex items-center gap-1 text-[9.5px] font-black text-amber-200/80 hover:text-amber-200 tracking-wider transition active:scale-95" title="نسخ الـ ID">
-                <span class="text-slate-400 font-bold">ID:</span>
-                <span id="homeRankIdVal">YH-000000</span>
-              </button>
-            </div>
+      <!-- Floating Open Luxury Royal Rank & Zeigarnik Progress Bar (No Heavy Box!) -->
+      <div id="homeRankCard" class="w-full max-w-[360px] flex flex-col items-center mb-4">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <div class="w-6 h-6 rounded-md bg-gradient-to-b from-amber-300/30 to-amber-600/15 border border-amber-400/60 flex items-center justify-center shrink-0">
+            <span id="homeRankNumeral" class="text-[10px] font-black text-amber-200 tracking-tighter">I</span>
           </div>
-          <span id="homeRankNextHint" class="text-[10px] font-bold text-slate-300/85 shrink-0">+150 إلى سياف</span>
+          <span id="homeRankLabel" class="text-lg font-black text-amber-200 tracking-wide">جندي</span>
+          <span class="text-amber-400/40 text-xs">•</span>
+          <span id="homeRankGerVal" class="text-sm font-extrabold text-amber-300/90">1000 جير</span>
         </div>
-        <div class="relative w-full h-2 rounded-full bg-slate-950/90 border border-amber-400/20 overflow-hidden">
-          <div id="homeRankBarFill" class="relative h-full rounded-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-200 transition-all duration-700 ease-out overflow-hidden" style="width: 18%;">
-            <div class="yharez-rank-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"></div>
+
+        <!-- Open Sleek Progress Bar with Golden Percentage Pill -->
+        <div class="w-full flex items-center gap-2">
+          <div class="relative flex-1 h-2.5 rounded-full bg-slate-900/90 border border-amber-400/20 overflow-hidden">
+            <div id="homeRankBarFill" class="relative h-full rounded-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-200 transition-all duration-700 ease-out overflow-hidden" style="width: 18%;">
+              <div class="yharez-rank-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"></div>
+            </div>
           </div>
+          <span id="homeRankPctBadge" dir="ltr" class="px-2 py-0.5 rounded-full bg-amber-200 text-slate-950 text-[10px] font-black leading-none shadow shrink-0">18%</span>
+        </div>
+
+        <div class="flex items-center justify-center gap-2.5 mt-1.5">
+          <span id="homeRankNextHint" class="text-[11px] font-bold text-slate-400">+150 إلى سياف</span>
+          <button id="homeRankIdBtn" type="button" dir="ltr" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900/80 border border-amber-400/25 text-[10px] font-black text-amber-200/85 hover:border-amber-400/60 tracking-wider transition active:scale-95" title="نسخ الـ ID">
+            <span class="text-slate-400 font-bold">ID:</span>
+            <span id="homeRankIdVal">YH-000000</span>
+          </button>
         </div>
       </div>
 
       <!-- Thumb-Zone Play Deck -->
       <div class="w-full space-y-2.5">
-        <!-- Quick Time-Control Selector Pills -->
-        <div id="homeTcBar" class="w-full grid grid-cols-4 gap-1.5">
-          <button type="button" data-home-tc="5+0" id="homeTc5" class="yharez-tc-pill active rounded-xl py-1.5 px-2 text-[11px] font-extrabold transition active:scale-95 text-center">5 دقائق</button>
-          <button type="button" data-home-tc="10+0" id="homeTc10" class="yharez-tc-pill rounded-xl py-1.5 px-2 text-[11px] font-extrabold transition active:scale-95 text-center">10 دقائق</button>
-          <button type="button" data-home-tc="0+0" id="homeTcOpen" class="yharez-tc-pill rounded-xl py-1.5 px-2 text-[11px] font-extrabold transition active:scale-95 text-center">مفتوح</button>
-          <button id="homeTcMoreBtn" type="button" class="yharez-tc-pill rounded-xl py-1.5 px-2 text-[11px] font-extrabold transition active:scale-95 flex items-center justify-center gap-1" title="خيارات وقت إضافية">
-            <svg class="w-3.5 h-3.5 text-amber-300/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <!-- Unified Sleek Time-Control Capsule (Like Mockup!) -->
+        <div id="homeTcBar" class="yharez-tc-track w-full rounded-full p-1 grid grid-cols-4 gap-1">
+          <button type="button" data-home-tc="5+0" id="homeTc5" class="yharez-tc-pill active rounded-full py-1.5 px-2 text-xs font-extrabold transition active:scale-95 text-center">5 دقائق</button>
+          <button type="button" data-home-tc="10+0" id="homeTc10" class="yharez-tc-pill rounded-full py-1.5 px-2 text-xs font-extrabold transition active:scale-95 text-center">10 دقائق</button>
+          <button type="button" data-home-tc="0+0" id="homeTcOpen" class="yharez-tc-pill rounded-full py-1.5 px-2 text-xs font-extrabold transition active:scale-95 text-center">مفتوح</button>
+          <button id="homeTcMoreBtn" type="button" class="yharez-tc-pill rounded-full py-1.5 px-2 text-xs font-extrabold transition active:scale-95 flex items-center justify-center gap-1" title="خيارات وقت إضافية">
+            <svg class="w-3.5 h-3.5 text-amber-300/80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <span id="homeTcMoreLabel">المزيد</span>
           </button>
         </div>
 
-        <!-- Primary Dominant Gold CTA: Play Online -->
-        <button id="homePlayOnline" class="gold-cta w-full rounded-2xl py-3.5 px-3.5 text-slate-950 font-black text-base sm:text-lg flex items-center justify-between gap-2 transition active:scale-[0.985]">
+        <!-- Primary Dominant Sculpted Gold CTA with Warm Bloom -->
+        <button id="homePlayOnline" class="yharez-cta-bloom w-full rounded-2xl py-3.5 px-4 text-slate-950 font-black text-base sm:text-lg flex items-center justify-between gap-2 transition active:scale-[0.985]">
           <span class="w-10 shrink-0"></span>
           <span class="flex items-center justify-center gap-2 whitespace-nowrap">
             <svg class="w-5 h-5 text-slate-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -315,28 +364,28 @@
           <span id="homePlayOnlineTcBadge" dir="ltr" class="w-10 shrink-0 text-center text-[11px] font-black px-1.5 py-0.5 rounded-lg bg-slate-950/20 text-slate-950">5+0</span>
         </button>
 
-        <!-- Secondary Mode Cards: vs AI & 2P Local (Preserving Exact Golden Piece Canvases) -->
-        <div class="w-full grid grid-cols-2 gap-2.5">
-          <button id="homePlayAI" class="yharez-glass-card rounded-2xl py-3 px-3 flex flex-col items-center justify-center gap-1 transition active:scale-[0.985]">
-            <canvas id="iconHomeAI" width="84" height="66" class="w-[64px] h-[50px]"></canvas>
-            <span data-i18n="vsAI" class="text-sm font-extrabold text-amber-50">ضد البوت</span>
+        <!-- Compact Sleek Pill Secondary Buttons: vs Bot & 2P Local (Preserving Exact Piece Canvases!) -->
+        <div class="w-full grid grid-cols-2 gap-2">
+          <button id="homePlayAI" class="yharez-pill-btn rounded-full py-2.5 px-3.5 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            <canvas id="iconHomeAI" width="84" height="66" class="w-[30px] h-[24px] shrink-0"></canvas>
+            <span data-i18n="vsAI" class="text-xs sm:text-sm font-extrabold text-slate-100 whitespace-nowrap">ضد البوت</span>
           </button>
-          <button id="homePlay2P" class="yharez-glass-card rounded-2xl py-3 px-3 flex flex-col items-center justify-center gap-1 transition active:scale-[0.985]">
-            <canvas id="iconHome2P" width="120" height="66" class="w-[92px] h-[50px]"></canvas>
-            <span data-i18n="twoPlayers" class="text-sm font-extrabold text-amber-50">لاعبين (2P)</span>
+          <button id="homePlay2P" class="yharez-pill-btn rounded-full py-2.5 px-3.5 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            <canvas id="iconHome2P" width="120" height="66" class="w-[40px] h-[22px] shrink-0"></canvas>
+            <span data-i18n="twoPlayers" class="text-xs sm:text-sm font-extrabold text-slate-100 whitespace-nowrap">لاعبين (2P)</span>
           </button>
         </div>
 
-        <!-- SIGNED-IN ONLY: Room Code + Friends Quick Row -->
-        <div id="signedInOnlineRow" class="hidden w-full grid grid-cols-2 gap-2.5">
-          <button id="homeJoinRoom" class="yharez-glass-card rounded-xl py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-bold text-amber-100/95 transition active:scale-[0.985]">
-            <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- SIGNED-IN ONLY: Compact Room Code + Friends Pills -->
+        <div id="signedInOnlineRow" class="hidden w-full grid grid-cols-2 gap-2">
+          <button id="homeJoinRoom" class="yharez-pill-btn rounded-full py-2 px-3 flex items-center justify-center gap-1.5 text-xs font-bold text-slate-200 transition active:scale-[0.98]">
+            <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="8" cy="15" r="4"/><path d="M10.85 12.15L19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/>
             </svg>
-            <span data-i18n="joinRoom">دخول غرفة بكود</span>
+            <span data-i18n="joinRoom" class="truncate">دخول غرفة بكود</span>
           </button>
-          <button id="homeOpenFriends" class="yharez-glass-card rounded-xl py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-bold text-amber-100/95 transition active:scale-[0.985]">
-            <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button id="homeOpenFriends" class="yharez-pill-btn rounded-full py-2 px-3 flex items-center justify-center gap-1.5 text-xs font-bold text-slate-200 transition active:scale-[0.98]">
+            <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/>
               <circle cx="17" cy="9" r="2.5"/><path d="M15.5 19a4.5 4.5 0 0 1 5.5 0"/>
             </svg>
@@ -354,18 +403,18 @@
                 <span id="homeFriendsOnlinePing" class="hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
               </span>
-              <span id="homeFriendsTitle" class="text-xs font-black text-amber-100 truncate">الأصدقاء المتصلون</span>
+              <span id="homeFriendsTitle" class="text-xs font-black text-slate-100 truncate">الأصدقاء المتصلون</span>
               <span id="homeFriendsOnlineCount" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">0</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button id="homeBtnAddFriendQuick" type="button" data-i18n="addFriendBtn" class="text-[11px] font-black text-amber-300 hover:text-amber-200 px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-400/35 transition">+ إضافة</button>
-              <button id="homeBtnAllFriends" type="button" class="text-[11px] font-bold text-slate-300 hover:text-amber-200 px-1.5 py-0.5 transition">الكل ›</button>
+              <button id="homeBtnAddFriendQuick" type="button" data-i18n="addFriendBtn" class="text-[11px] font-black text-amber-300 hover:text-amber-200 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 transition">+ إضافة</button>
+              <button id="homeBtnAllFriends" type="button" class="text-[11px] font-bold text-slate-400 hover:text-amber-200 px-1 py-0.5 transition">الكل ›</button>
             </div>
           </div>
           <div id="homeFriendsInlineList" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
 
-        <!-- Guest Sign-In Pill (Shown for Guests; Hidden when Signed In to Keep Home Clean) -->
+        <!-- Guest Sign-In Pill -->
         <div class="flex flex-col items-center pt-1">
           <button id="homeBtnAuth" class="royal-pill px-5 py-2.5 rounded-full text-amber-50 text-xs sm:text-sm font-extrabold flex items-center gap-2.5 transition active:scale-[0.985]">
             <span id="homeAuthBadge" class="w-5 h-5 rounded-full bg-slate-950/60 flex items-center justify-center shrink-0 overflow-hidden">
@@ -386,14 +435,15 @@
       </div>
     </div>
 
-    <!-- Fixed 4-Tab Bottom Navigation Bar (Inside #homeScreen so it hides automatically in-game) -->
-    <nav id="homeBottomNav" class="yharez-bottom-nav fixed bottom-0 inset-x-0 z-30 flex justify-center px-3 pt-2" aria-label="التنقل الرئيسي">
+    <!-- Fixed 4-Tab Luxury Bottom Navigation Bar with Golden Active Glow & Indicator Dot -->
+    <nav id="homeBottomNav" class="yharez-bottom-nav fixed bottom-0 inset-x-0 z-30 flex justify-center px-3 pt-1.5" aria-label="التنقل الرئيسي">
       <div class="w-full max-w-md grid grid-cols-4 gap-1">
-        <button id="navTabHome" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-amber-300 transition active:scale-95">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="navTabHome" type="button" class="yharez-nav-active-glow flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-amber-300 transition active:scale-95">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
           </svg>
           <span id="navLblHome" class="text-[10px] font-black">الرئيسية</span>
+          <span class="w-1 h-1 rounded-full bg-amber-300 mt-0.5"></span>
         </button>
 
         <button id="navTabMatches" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-400 hover:text-amber-200 transition active:scale-95">
@@ -402,14 +452,16 @@
             <path d="M19 19L5 5"/><path d="M9.5 5H5v4.5"/>
           </svg>
           <span id="navLblMatches" class="text-[10px] font-bold">المباريات</span>
+          <span class="w-1 h-1 rounded-full bg-transparent mt-0.5"></span>
         </button>
 
         <button id="navTabMessages" type="button" class="relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-400 hover:text-amber-200 transition active:scale-95">
-          <span id="navMsgBadge" class="hidden absolute top-0.5 right-1/4 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-slate-950"></span>
+          <span id="navMsgBadge" class="hidden absolute top-0 right-1/4 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-slate-950 text-[9px] font-black flex items-center justify-center ring-2 ring-slate-950 leading-none">0</span>
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
           </svg>
           <span id="navLblMessages" class="text-[10px] font-bold">الرسائل</span>
+          <span class="w-1 h-1 rounded-full bg-transparent mt-0.5"></span>
         </button>
 
         <button id="navTabProfile" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-400 hover:text-amber-200 transition active:scale-95">
@@ -417,6 +469,7 @@
             <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
           </svg>
           <span id="navLblProfile" class="text-[10px] font-bold">ملفي</span>
+          <span class="w-1 h-1 rounded-full bg-transparent mt-0.5"></span>
         </button>
       </div>
     </nav>
@@ -495,14 +548,20 @@
             <span id="audioToggleState" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-black">ON</span>
           </button>
 
-          <!-- Language Selector Inside Menu Drawer (AR / EN / FR / ES) -->
-          <div class="royal-card rounded-xl p-3 space-y-2">
-            <div data-i18n="langLabel" class="text-[11px] font-extrabold text-amber-200/80">اللغة</div>
-            <div id="homeLangSwitcher" class="grid grid-cols-4 gap-1" dir="ltr" aria-label="Language">
-              <button type="button" data-lang="ar" class="lang-btn py-1.5 rounded-lg text-[11px] font-black transition">AR</button>
-              <button type="button" data-lang="en" class="lang-btn py-1.5 rounded-lg text-[11px] font-black transition">EN</button>
-              <button type="button" data-lang="fr" class="lang-btn py-1.5 rounded-lg text-[11px] font-black transition">FR</button>
-              <button type="button" data-lang="es" class="lang-btn py-1.5 rounded-lg text-[11px] font-black transition">ES</button>
+          <!-- Unified App-Style Language Picker Inside Menu Drawer -->
+          <div id="homeLangSwitcher" class="royal-card rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+            <label for="homeLangSelect" class="flex items-center gap-2.5 text-xs font-extrabold text-amber-100 shrink-0 cursor-pointer">
+              <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-i18n="langLabel">اللغة</span>
+            </label>
+            <div class="relative flex items-center">
+              <select id="homeLangSelect" aria-label="Language" class="appearance-none bg-slate-950/90 border border-amber-400/40 focus:border-amber-300 rounded-xl ps-3 pe-7 py-1.5 text-xs font-black text-amber-200 focus:outline-none cursor-pointer transition">
+                <option value="ar" class="bg-slate-900 text-slate-100">العربية</option>
+                <option value="en" class="bg-slate-900 text-slate-100">English</option>
+                <option value="fr" class="bg-slate-900 text-slate-100">Français</option>
+                <option value="es" class="bg-slate-900 text-slate-100">Español</option>
+              </select>
+              <svg class="w-3.5 h-3.5 text-amber-300/80 absolute end-2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </div>
           </div>
         </div>
@@ -530,7 +589,7 @@
 
       <!-- Add Friend Input -->
       <div class="flex gap-1.5">
-        <input id="addFriendInput" type="text" maxlength="14" placeholder="اسم الصديق أو الـ ID (YH-123456)..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 focus:outline-none" />
+        <input id="addFriendInput" type="text" maxlength="24" placeholder="اسم الصديق أو الـ ID (YH-123456)..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 focus:outline-none" />
         <button id="btnAddFriend" data-i18n="addFriendBtn" class="gold-cta text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl transition shrink-0">إضافة</button>
       </div>
 
@@ -547,6 +606,40 @@
 
       <!-- Friends List Container -->
       <div id="friendsListContainer" class="max-h-60 overflow-y-auto space-y-2 pr-0.5"></div>
+    </div>
+  </div>
+
+  <!-- Dedicated Player Search Overlay (YouTube / Game-Style Friend Search + Profile Inspection) -->
+  <div id="playerSearchModal" class="hidden fixed inset-0 bg-[#070b14]/95 backdrop-blur-md z-[55] flex flex-col">
+    <div style="padding-top: max(0.75rem, env(safe-area-inset-top)); padding-bottom: max(1.25rem, env(safe-area-inset-bottom));" class="w-full max-w-md mx-auto flex flex-col h-full px-4">
+      <!-- Top Header -->
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800/80 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="btnClosePlayerSearch" type="button" aria-label="Close" class="w-9 h-9 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 flex items-center justify-center transition shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+          <div class="min-w-0">
+            <h2 id="playerSearchTitle" class="text-sm sm:text-base font-black text-amber-300 truncate">البحث عن لاعبين</h2>
+            <p id="playerSearchSubtitle" class="text-[10px] font-semibold text-slate-400 truncate">ابحث بالاسم أو الـ ID الدائم وافحص الملف قبل الإضافة</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Input Bar -->
+      <div class="mt-3 flex items-center gap-2 shrink-0">
+        <div class="relative flex-1 flex items-center">
+          <svg class="w-4 h-4 text-slate-400 absolute start-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="playerSearchInput" type="text" inputmode="search" enterkeyhint="search" maxlength="24" autocomplete="off" placeholder="اسم اللاعب أو الـ ID (YH-123456)..." class="w-full bg-slate-900/95 border border-slate-700/90 focus:border-amber-400 rounded-full ps-10 pe-9 py-2.5 text-xs font-bold text-slate-100 placeholder:text-slate-500 focus:outline-none transition" />
+          <button id="btnClearPlayerSearch" type="button" aria-label="Clear" class="hidden absolute end-2.5 w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-black flex items-center justify-center">✕</button>
+        </div>
+        <button id="btnRunPlayerSearch" type="button" class="gold-cta text-slate-950 font-black text-xs px-4 py-2.5 rounded-full transition shrink-0">بحث</button>
+      </div>
+
+      <!-- Feedback / Result Count Bar -->
+      <div id="playerSearchStatus" class="hidden mt-2.5 text-[11px] font-bold text-center rounded-xl py-1.5 px-3"></div>
+
+      <!-- Scrollable Results List -->
+      <div id="playerSearchResults" class="mt-3 flex-1 overflow-y-auto space-y-2.5 pb-4"></div>
     </div>
   </div>
 
@@ -634,13 +727,17 @@
           <p id="onbErrorMsg" class="hidden text-[11px] font-bold text-rose-400"></p>
         </div>
 
-        <div class="space-y-1.5">
-          <div data-i18n="langLabel" class="text-[11px] font-bold text-amber-200/85">اللغة</div>
-          <div id="onbLangSwitcher" class="grid grid-cols-4 gap-1.5" dir="ltr">
-            <button type="button" data-lang="ar" class="lang-btn py-2 rounded-xl text-xs font-black transition">AR</button>
-            <button type="button" data-lang="en" class="lang-btn py-2 rounded-xl text-xs font-black transition">EN</button>
-            <button type="button" data-lang="fr" class="lang-btn py-2 rounded-xl text-xs font-black transition">FR</button>
-            <button type="button" data-lang="es" class="lang-btn py-2 rounded-xl text-xs font-black transition">ES</button>
+        <div id="onbLangSwitcher" class="space-y-1.5">
+          <label for="onbLangSelect" data-i18n="langLabel" class="block text-[11px] font-bold text-amber-200/85">اللغة</label>
+          <div class="relative flex items-center">
+            <svg class="w-4 h-4 text-amber-300 absolute start-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <select id="onbLangSelect" aria-label="Language" class="w-full appearance-none bg-slate-950 border border-amber-400/35 focus:border-amber-300 rounded-xl ps-10 pe-9 py-2.5 text-sm font-bold text-slate-100 focus:outline-none cursor-pointer transition">
+              <option value="ar" class="bg-slate-900 text-slate-100">العربية</option>
+              <option value="en" class="bg-slate-900 text-slate-100">English</option>
+              <option value="fr" class="bg-slate-900 text-slate-100">Français</option>
+              <option value="es" class="bg-slate-900 text-slate-100">Español</option>
+            </select>
+            <svg class="w-4 h-4 text-amber-300/80 absolute end-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </div>
         </div>
       </div>
@@ -820,16 +917,19 @@
   <!-- Android Back-to-Exit Toast -->
   <div id="exitToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-slate-900/95 border border-amber-400/40 text-slate-100 text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap pointer-events-none"></div>
 
-  <!-- Live Incoming Challenge / Friend Request Toast -->
-  <div id="liveChallengeBanner" class="hidden fixed top-3 inset-x-3 z-[60] max-w-sm mx-auto bg-slate-900/95 border border-amber-400/60 rounded-2xl p-3 shadow-2xl backdrop-blur-md">
-    <div class="flex items-center justify-between gap-2">
-      <div class="min-w-0">
-        <div id="liveChallengeTitle" class="text-xs font-black text-amber-300 truncate">تحدي مباشر!</div>
-        <div id="liveChallengeSub" class="text-[11px] text-slate-300 truncate"></div>
-      </div>
+  <!-- Live Incoming Challenge / Friend Request Notification Banner -->
+  <div id="liveChallengeBanner" style="top: max(0.75rem, env(safe-area-inset-top));" class="hidden fixed inset-x-3 z-[70] max-w-sm mx-auto bg-[#0c1324]/95 border border-amber-400/65 rounded-2xl p-3 shadow-[0_14px_40px_rgba(0,0,0,0.65)] backdrop-blur-md">
+    <div class="flex items-center justify-between gap-2.5">
+      <button id="liveChallengeSenderBtn" type="button" class="flex items-center gap-2.5 min-w-0 flex-1 text-start">
+        <div id="liveChallengeAvatar" class="w-10 h-10 rounded-full bg-amber-500/15 border border-amber-400/55 text-amber-300 font-black text-sm flex items-center justify-center shrink-0 overflow-hidden">!</div>
+        <div class="min-w-0 flex-1">
+          <div id="liveChallengeTitle" class="text-xs font-black text-amber-300 truncate">طلب صداقة جديد</div>
+          <div id="liveChallengeSub" class="text-[11px] font-bold text-slate-200 truncate"></div>
+        </div>
+      </button>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnAcceptChallenge" type="button" data-i18n="acceptBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-black text-[11px]">قبول</button>
-        <button id="btnDeclineChallenge" type="button" data-i18n="declineBtn" class="px-2 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-bold text-[11px]">رفض</button>
+        <button id="btnAcceptChallenge" type="button" data-i18n="acceptBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] transition active:scale-95">قبول</button>
+        <button id="btnDeclineChallenge" type="button" data-i18n="declineBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[11px] transition active:scale-95">رفض</button>
       </div>
     </div>
   </div>
@@ -891,7 +991,7 @@
   </div>
 
   <!-- Inspect Opponent Modal -->
-  <div id="inspectOpponentModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div id="inspectOpponentModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[75] flex items-center justify-center p-4">
     <div class="w-full max-w-xs bg-slate-900 border border-amber-400/45 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
       <div class="w-16 h-16 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-400/60 text-amber-300 font-black text-xl flex items-center justify-center overflow-hidden" id="inspOppAvatar">?</div>
       <div>
@@ -3267,16 +3367,19 @@
     }
 
     document.getElementById('btnRestart').addEventListener('click', () => {
-      if (currentGameMode === 'online') return;
+      if (currentGameMode === 'online' || currentGameMode === 'spectate') return;
+      if (typeof replayMode !== 'undefined' && replayMode) return;
+      ['promoModal', 'swapDropModal', 'gameOverModal'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
       resetGame();
     });
     document.getElementById('btnPlayAgain').addEventListener('click', () => {
-      if (currentGameMode === 'online') { openHomeScreen(); return; }
+      if (currentGameMode === 'online' || currentGameMode === 'spectate') { openHomeScreen(); return; }
       resetGame();
     });
 
     document.getElementById('btnUndo').addEventListener('click', () => {
-      if (currentGameMode === 'online') return;
+      if (currentGameMode === 'online' || currentGameMode === 'spectate') return;
+      if (typeof replayMode !== 'undefined' && replayMode) return;
       clearTimeout(aiTimeout);
       if (historyStack.length === 0) return;
       if (currentGameMode === 'ai' && state.turn === 'w' && historyStack.length >= 2) {
@@ -3487,6 +3590,7 @@
     }
 
     function closeMatchmakingModal() {
+      if (window._yharezMmLaunchTimer) { clearTimeout(window._yharezMmLaunchTimer); window._yharezMmLaunchTimer = null; }
       isSearchingMatch = false;
       stopMatchmakingTimer();
       const mm = document.getElementById('matchmakingModal');
@@ -3494,6 +3598,13 @@
     }
 
     function detachOnlineRoom() {
+      if (typeof activePrivRef !== 'undefined' && activePrivRef && typeof activePrivCb !== 'undefined' && activePrivCb) {
+        try { activePrivRef.off('value', activePrivCb); } catch (e) {}
+        activePrivRef = null; activePrivCb = null;
+      }
+      if (fbReady && fbDb && onlineRoomCode && onlineMyColor === 'w') {
+        try { fbDb.ref('rooms/LIVE_MATCHES/' + onlineRoomCode).remove().catch(() => {}); } catch (e) {}
+      }
       clearOwnedQueue();
       closeMatchmakingModal();
       if (onlineRoomRef) {
@@ -3550,7 +3661,9 @@
             if (statusEl) statusEl.textContent = t.mmFoundSub(onlineOpponentName || t.blackName);
             stopMatchmakingTimer();
             isSearchingMatch = false;
-            setTimeout(() => {
+            if (window._yharezMmLaunchTimer) clearTimeout(window._yharezMmLaunchTimer);
+            window._yharezMmLaunchTimer = setTimeout(() => {
+              window._yharezMmLaunchTimer = null;
               closeMatchmakingModal();
               flipped = false;
               openGameScreen('online', false);
@@ -3709,37 +3822,49 @@
 
       const emptyHtml = `<p class="text-[11px] text-slate-400 text-center py-2">${t ? t.noFriendsYet : 'ما عندك حتى صديق دبا — ضيف صاحبك بسميتو.'}</p>`;
 
-      const buildRows = () => friendsList.map(f => {
-        const safeName = (f.name || 'Player').replace(/</g, '&lt;');
+      const buildRows = () => friendsList.map((f, idx) => {
+        const safeName = (f.name || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+        const initCh = (f.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
         const avHtml = f.photo
-          ? `<img src="${f.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${(f.name||'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g,'').charAt(0).toUpperCase()||'P'}'}))" class="w-full h-full object-cover" />`
-          : safeName.charAt(0).toUpperCase();
-        return `<div class="flex items-center justify-between bg-slate-950/75 border border-slate-800 rounded-xl px-2.5 py-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <div class="w-8 h-8 rounded-full bg-slate-800 border border-amber-400/35 text-amber-200 font-black text-[11px] flex items-center justify-center shrink-0 overflow-hidden">
-              ${avHtml}
+          ? `<img src="${f.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+          : initCh;
+        return `<div class="flex items-center justify-between gap-2 bg-slate-950/75 border border-slate-800 rounded-xl px-2.5 py-2">
+          <button type="button" data-friend-inspect-idx="${idx}" class="friend-row-inspect-btn flex items-center gap-2 min-w-0 flex-1 text-start">
+            <div class="relative w-8 h-8 shrink-0">
+              <div class="w-full h-full rounded-full bg-slate-800 border border-amber-400/35 text-amber-200 font-black text-[11px] flex items-center justify-center overflow-hidden">${avHtml}</div>
+              <span class="absolute bottom-0 end-0 w-2.5 h-2.5 rounded-full ${f.online ? 'bg-emerald-400' : 'bg-slate-600'} ring-2 ring-slate-950"></span>
             </div>
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-slate-100 truncate">${safeName}</div>
               <div class="text-[10px] text-slate-400">${f.elo || 1000} ${t ? t.ratingUnit : "جير"}</div>
             </div>
-          </div>
+          </button>
           <button type="button" data-invite-uid="${f.uid || ''}" data-invite="${safeName}" class="invite-friend-btn gold-cta text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-lg transition shrink-0">${t ? t.inviteBtn : 'دعوة'}</button>
         </div>`;
       }).join('');
 
       const rowsHtml = friendsList.length === 0 ? emptyHtml : buildRows();
-      if (container) container.innerHTML = rowsHtml;
+      if (container) {
+        container.innerHTML = rowsHtml;
+        container.querySelectorAll('.friend-row-inspect-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const f = friendsList[Number(btn.getAttribute('data-friend-inspect-idx'))];
+            if (f) openInspectPlayer({ uid: f.uid, name: f.name, elo: f.elo || 1000, photo: f.photo || null });
+          });
+        });
+      }
       if (inlineList) inlineList.innerHTML = rowsHtml;
 
       document.querySelectorAll('.invite-friend-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
+          if (btn.disabled) return;
           const fname = btn.getAttribute('data-invite');
           const fuid = btn.getAttribute('data-invite-uid');
           if (!navigator.onLine || !fbReady || !fbDb || !currentUser || !fuid) {
             showFriendsFeedback(t ? t.noInternetErr : 'لا يوجد اتصال بالإنترنت', true);
             return;
           }
+          btn.disabled = true;
           try {
             const code = generateRoomCode();
             await fbDb.ref('rooms/' + code).set({
@@ -3753,6 +3878,7 @@
               fromUid: currentUser.uid,
               fromName: currentUser.name || 'Player',
               fromElo: currentUser.elo || 1000,
+              fromPhoto: currentUser.photo || null,
               roomCode: code,
               ts: Date.now()
             });
@@ -3760,16 +3886,19 @@
             setTimeout(() => {
               friendsModal.classList.add('hidden');
               detachOnlineRoom();
+              const fObj = (friendsList || []).find(x => x.uid === fuid);
               onlineOpponentName = fname;
               onlineOpponentUid = fuid;
-              onlineOpponentElo = 1000;
+              onlineOpponentElo = (fObj && typeof fObj.elo === 'number') ? fObj.elo : 1000;
               onlineOpponentJoined = false;
               fetchOnlineOpponentPhoto(fuid);
               openGameScreen('online', false);
               attachRoomListener(code, 'w');
               updateMatchHUD();
+              btn.disabled = false;
             }, 600);
           } catch (e) {
+            btn.disabled = false;
             showFriendsFeedback(t ? t.noInternetErr : 'لا يوجد اتصال بالإنترنت', true);
           }
         });
@@ -3801,7 +3930,8 @@
           document.getElementById('profileAvatarImg').src = currentUser.photo;
           document.getElementById('profileAvatarImg').classList.remove('hidden');
           document.getElementById('profileAvatarSvg').classList.add('hidden');
-          homeAuthBadge.innerHTML = `<img src="${currentUser.photo}" alt="" class="w-full h-full object-cover"/>`;
+          const _habInit = (currentUser.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
+          homeAuthBadge.innerHTML = `<img src="${currentUser.photo}" alt="" onerror="this.parentElement.textContent='${_habInit}'" class="w-full h-full object-cover"/>`;
         } else {
           homeTopAvatarImg.classList.add('hidden');
           homeTopAvatarSvg.classList.remove('hidden');
@@ -3860,7 +3990,7 @@
 
     function openHomeScreen() {
       clearTimeout(aiTimeout);
-      ['chatModal','inspectOpponentModal','resignConfirmModal','drawOfferBanner','disconnectBanner'].forEach(id => {
+      ['chatModal','inspectOpponentModal','resignConfirmModal','drawOfferBanner','disconnectBanner','promoModal','swapDropModal','gameOverModal','replayDock'].forEach(id => {
         const el = document.getElementById(id); if (el) el.classList.add('hidden');
       });
       if (typeof replayMode !== 'undefined') replayMode = false;
@@ -3922,7 +4052,7 @@
       friendsModal.classList.remove('hidden');
     }
     document.getElementById('homeOpenFriends').addEventListener('click', openFriendsModal);
-    document.getElementById('homeBtnAddFriendQuick').addEventListener('click', openFriendsModal);
+    document.getElementById('homeBtnAddFriendQuick').addEventListener('click', () => { if (typeof openPlayerSearchModal === 'function') openPlayerSearchModal(''); else openFriendsModal(); });
     document.getElementById('btnCloseFriends').addEventListener('click', () => friendsModal.classList.add('hidden'));
     friendsModal.addEventListener('click', (e) => { if (e.target === friendsModal) friendsModal.classList.add('hidden'); });
     function showFriendsFeedback(text, isError) {
@@ -3933,7 +4063,8 @@
         ? 'text-[11px] font-bold text-rose-300 text-center bg-rose-500/10 border border-rose-400/30 rounded-lg py-1.5 px-2'
         : 'text-[11px] font-bold text-emerald-300 text-center bg-emerald-500/10 border border-emerald-400/30 rounded-lg py-1.5 px-2';
       fb.classList.remove('hidden');
-      setTimeout(() => { fb.classList.add('hidden'); }, 3500);
+      if (window._yharezFriendsFbTimer) clearTimeout(window._yharezFriendsFbTimer);
+      window._yharezFriendsFbTimer = setTimeout(() => { fb.classList.add('hidden'); }, 3500);
       if (friendsModal && friendsModal.classList.contains('hidden')) {
         const toast = document.getElementById('exitToast');
         if (toast) {
@@ -3956,67 +4087,392 @@
       if (friendsList.some(f => f.uid === targetUid)) {
         return { ok: false, msg: t.alreadyFriendsErr || 'موجود أصلاً فـ قائمة الأصدقاء' };
       }
-      await fbDb.ref('rooms/FRIEND_REQUESTS/' + targetUid + '/' + currentUser.uid).set({
-        fromUid: currentUser.uid,
-        fromName: currentUser.name || 'Player',
-        fromElo: currentUser.elo || 1000,
-        fromPhoto: currentUser.photo || null,
-        ts: Date.now()
-      });
-      return { ok: true, msg: (t.friendReqSentMsg || 'تم إرسال طلب الصداقة إلى') + ' ' + targetName + ' ✓' };
-    }
-
-    document.getElementById('btnAddFriend').addEventListener('click', async () => {
-      const t = I18N[currentLang];
-      const inp = document.getElementById('addFriendInput');
-      const queryName = sanitizeUsername(inp.value);
-      if (!queryName) return;
-      if (!navigator.onLine || !fbReady || !fbDb || !currentUser) {
-        showFriendsFeedback(t.noInternetErr || 'لا يوجد اتصال بالإنترنت', true);
-        return;
+      const existingIncoming = (typeof incomingFriendReqs !== 'undefined' ? incomingFriendReqs : []).find(r => r.fromUid === targetUid);
+      if (existingIncoming) {
+        await acceptFriendRequest(existingIncoming);
+        const nowFriendsMap = { ar: 'أصبحتما أصدقاء الآن ✓', en: 'You are now friends ✓', fr: 'Vous êtes maintenant amis ✓', es: 'Ya son amigos ✓' };
+        return { ok: true, acceptedIncoming: true, msg: nowFriendsMap[currentLang] || nowFriendsMap.ar };
       }
       try {
-        const snap = await fbDb.ref('rooms/LEADERBOARD').once('value');
-        const raw = snap.val() || {};
-        const lowerQ = queryName.toLowerCase();
-        const upperQ = queryName.replace(/^ID:/i, '').toUpperCase();
-        const normIdQ = /^\d{6}$/.test(upperQ) ? ('YH-' + upperQ) : upperQ;
-        let found = null;
+        await fbDb.ref('rooms/FRIEND_REQUESTS/' + targetUid + '/' + currentUser.uid).set({
+          fromUid: currentUser.uid,
+          fromName: currentUser.name || 'Player',
+          fromElo: currentUser.elo || 1000,
+          fromPhoto: currentUser.photo || null,
+          ts: Date.now()
+        });
+        return { ok: true, msg: (t.friendReqSentMsg || 'تم إرسال طلب الصداقة إلى') + ' ' + targetName + ' ✓' };
+      } catch (e) {
+        return { ok: false, msg: t.noInternetErr || 'لا يوجد اتصال بالإنترنت' };
+      }
+    }
 
-        // 1) Direct permanent ID lookup via rooms/PLAYER_IDS/<id>
+    const sentFriendRequestUids = new Set();
+    let lastPlayerSearchResults = [];
+
+    function getPlayerSearchCopy() {
+      const map = {
+        ar: {
+          title: 'البحث عن لاعبين',
+          sub: 'ابحث بالاسم أو الـ ID الدائم وافحص الملف قبل الإضافة',
+          ph: 'اسم اللاعب أو الـ ID (YH-123456)...',
+          searchBtn: 'بحث',
+          emptyTitle: 'ابحث عن أصدقائك في يهارز',
+          emptyHint: 'اكتب اسم اللاعب أو رقمه الدائم مثل YH-123456 لتفحص ملفه قبل إرسال الطلب.',
+          searching: 'جاري البحث عن اللاعبين...',
+          noMatch: 'لم يتم العثور على أي لاعب بهذا الاسم أو الـ ID',
+          foundFmt: (n) => n === 1 ? 'تم العثور على لاعب واحد — اضغط لفحص الملف' : `تم العثور على ${n} لاعبين — اضغط على أي لاعب لفحص ملفه`,
+          inspectBtn: 'فحص',
+          addBtn: 'إضافة',
+          sentBtn: 'تم الإرسال ✓',
+          alreadyFriend: 'صديقك ✓',
+          online: 'متصل'
+        },
+        en: {
+          title: 'Find Players',
+          sub: 'Search by username or Permanent ID and inspect before adding',
+          ph: 'Player name or ID (YH-123456)...',
+          searchBtn: 'Search',
+          emptyTitle: 'Find your friends on Yharez',
+          emptyHint: 'Type a player name or permanent ID (e.g. YH-123456) to view their profile first.',
+          searching: 'Searching players...',
+          noMatch: 'No player found matching that name or ID',
+          foundFmt: (n) => n === 1 ? '1 player found — tap to inspect profile' : `${n} players found — tap any player to inspect`,
+          inspectBtn: 'Inspect',
+          addBtn: 'Add',
+          sentBtn: 'Sent ✓',
+          alreadyFriend: 'Friend ✓',
+          online: 'Online'
+        },
+        fr: {
+          title: 'Rechercher des joueurs',
+          sub: 'Cherchez par nom ou ID permanent et consultez le profil',
+          ph: 'Nom ou ID (YH-123456)...',
+          searchBtn: 'Chercher',
+          emptyTitle: 'Trouvez vos amis sur Yharez',
+          emptyHint: 'Entrez un pseudo ou ID permanent (ex. YH-123456) pour inspecter le profil.',
+          searching: 'Recherche en cours...',
+          noMatch: 'Aucun joueur trouvé pour ce nom ou cet ID',
+          foundFmt: (n) => n === 1 ? '1 joueur trouvé — touchez pour inspecter' : `${n} joueurs trouvés — touchez pour inspecter`,
+          inspectBtn: 'Profil',
+          addBtn: 'Ajouter',
+          sentBtn: 'Envoyé ✓',
+          alreadyFriend: 'Ami ✓',
+          online: 'En ligne'
+        },
+        es: {
+          title: 'Buscar jugadores',
+          sub: 'Busca por nombre o ID permanente e inspecciona el perfil',
+          ph: 'Nombre o ID (YH-123456)...',
+          searchBtn: 'Buscar',
+          emptyTitle: 'Encuentra amigos en Yharez',
+          emptyHint: 'Escribe un nombre o ID permanente (ej. YH-123456) para ver su perfil primero.',
+          searching: 'Buscando jugadores...',
+          noMatch: 'No se encontró ningún jugador con ese nombre o ID',
+          foundFmt: (n) => n === 1 ? '1 jugador encontrado — toca para ver perfil' : `${n} jugadores encontrados — toca para ver perfil`,
+          inspectBtn: 'Perfil',
+          addBtn: 'Añadir',
+          sentBtn: 'Enviado ✓',
+          alreadyFriend: 'Amigo ✓',
+          online: 'En línea'
+        }
+      };
+      return map[currentLang] || map.ar;
+    }
+
+    function applyPlayerSearchI18n() {
+      const c = getPlayerSearchCopy();
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('playerSearchTitle', c.title);
+      setT('playerSearchSubtitle', c.sub);
+      setT('btnRunPlayerSearch', c.searchBtn);
+      const inp = document.getElementById('playerSearchInput');
+      if (inp) inp.placeholder = c.ph;
+      const modalAddBtn = document.getElementById('btnAddFriend');
+      if (modalAddBtn) modalAddBtn.textContent = c.searchBtn;
+    }
+
+    function setPlayerSearchStatus(msg, isErr) {
+      const el = document.getElementById('playerSearchStatus');
+      if (!el) return;
+      if (!msg) { el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.className = isErr
+        ? 'mt-2.5 text-[11px] font-bold text-center rounded-xl py-1.5 px-3 text-rose-300 bg-rose-500/10 border border-rose-400/30'
+        : 'mt-2.5 text-[11px] font-bold text-center rounded-xl py-1.5 px-3 text-amber-200 bg-amber-500/10 border border-amber-400/25';
+      el.classList.remove('hidden');
+    }
+
+    function renderPlayerSearchEmptyState() {
+      const c = getPlayerSearchCopy();
+      const box = document.getElementById('playerSearchResults');
+      if (!box) return;
+      box.innerHTML = `<div class="flex flex-col items-center justify-center text-center py-12 px-6 space-y-3">
+        <div class="w-14 h-14 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
+        <div class="text-sm font-black text-slate-200">${c.emptyTitle}</div>
+        <p class="text-xs text-slate-400 leading-relaxed max-w-xs">${c.emptyHint}</p>
+      </div>`;
+    }
+
+    function renderPlayerSearchResultsList(list) {
+      const c = getPlayerSearchCopy();
+      const t = I18N[currentLang] || I18N.ar;
+      const box = document.getElementById('playerSearchResults');
+      if (!box) return;
+      if (!list || list.length === 0) {
+        setPlayerSearchStatus(c.noMatch, true);
+        box.innerHTML = `<div class="flex flex-col items-center justify-center text-center py-10 px-6 space-y-2">
+          <div class="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 text-slate-400 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+          </div>
+          <p class="text-xs font-bold text-slate-400">${c.noMatch}</p>
+        </div>`;
+        return;
+      }
+      setPlayerSearchStatus(c.foundFmt(list.length), false);
+      const friendUids = new Set((friendsList || []).map(f => f.uid));
+      box.innerHTML = list.map((p, idx) => {
+        const safeName = String(p.name || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const initCh = (p.name || 'P').replace(/[^a-zA-Z0-9؀-ۿ]/g, '').charAt(0).toUpperCase() || 'P';
+        const rk = getGerRank(p.elo || 1000);
+        const avHtml = p.photo
+          ? `<img src="${p.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+          : `<span class="text-sm font-black text-amber-200">${initCh}</span>`;
+        const isFriend = friendUids.has(p.uid);
+        const isSent = sentFriendRequestUids.has(p.uid);
+        let actionBtnHtml = '';
+        if (isFriend) {
+          actionBtnHtml = `<span class="text-[10px] font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1.5 rounded-xl shrink-0">${c.alreadyFriend}</span>`;
+        } else if (isSent) {
+          actionBtnHtml = `<span class="text-[10px] font-black text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-1.5 rounded-xl shrink-0">${c.sentBtn}</span>`;
+        } else {
+          actionBtnHtml = `<button type="button" data-search-add-idx="${idx}" class="search-add-btn gold-cta text-slate-950 font-black text-[11px] px-3 py-1.5 rounded-xl transition shrink-0">${c.addBtn}</button>`;
+        }
+        return `<div class="flex items-center justify-between gap-2.5 bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-amber-400/40 rounded-2xl p-3 transition">
+          <button type="button" data-search-inspect-idx="${idx}" class="search-inspect-btn flex items-center gap-3 min-w-0 flex-1 text-start">
+            <div class="relative shrink-0">
+              <div class="w-12 h-12 rounded-full bg-slate-800 border-2 ${p.online ? 'border-emerald-400/70' : 'border-amber-400/40'} flex items-center justify-center overflow-hidden">${avHtml}</div>
+              ${p.online ? '<span class="absolute bottom-0 end-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#070b14]"></span>' : ''}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30 shrink-0">${rk.icon}</span>
+                <span class="text-xs sm:text-sm font-black text-slate-100 truncate">${safeName}</span>
+              </div>
+              <div class="text-[11px] font-bold text-slate-400 mt-0.5 truncate">${rk.label} • <span class="text-amber-300">${p.elo || 1000} ${t.ratingUnit}</span></div>
+              <div class="text-[10px] font-mono font-bold text-slate-500 mt-0.5" dir="ltr">${p.playerId || ''}</div>
+            </div>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-search-inspect-idx="${idx}" class="search-inspect-btn text-[10px] font-bold text-slate-300 hover:text-amber-200 bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 px-2.5 py-1.5 rounded-xl transition">${c.inspectBtn}</button>
+            ${actionBtnHtml}
+          </div>
+        </div>`;
+      }).join('');
+
+      box.querySelectorAll('.search-inspect-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = lastPlayerSearchResults[Number(btn.dataset.searchInspectIdx)];
+          if (p) openInspectPlayer(p);
+        });
+      });
+      box.querySelectorAll('.search-add-btn').forEach(btn => {
+        btn.addEventListener('click', async (ev) => {
+          ev.stopPropagation();
+          const p = lastPlayerSearchResults[Number(btn.dataset.searchAddIdx)];
+          if (!p) return;
+          btn.disabled = true;
+          const res = await sendRealFriendRequest(p.uid, p.name);
+          if (res.ok) {
+            sentFriendRequestUids.add(p.uid);
+            renderPlayerSearchResultsList(lastPlayerSearchResults);
+            setPlayerSearchStatus(res.msg, false);
+          } else {
+            btn.disabled = false;
+            setPlayerSearchStatus(res.msg, true);
+          }
+        });
+      });
+    }
+
+    async function runPlayerSearch(rawQuery) {
+      const t = I18N[currentLang] || I18N.ar;
+      const c = getPlayerSearchCopy();
+      const inp = document.getElementById('playerSearchInput');
+      const clearBtn = document.getElementById('btnClearPlayerSearch');
+      const qRaw = typeof rawQuery === 'string' ? rawQuery : (inp ? inp.value : '');
+      const cleanQ = stripEmojis(qRaw || '').trim().replace(/[<>]/g, '').slice(0, 32);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !qRaw.trim());
+      if (!cleanQ) {
+        lastPlayerSearchResults = [];
+        setPlayerSearchStatus('', false);
+        renderPlayerSearchEmptyState();
+        return;
+      }
+      if (!navigator.onLine || !fbReady || !fbDb || !currentUser) {
+        setPlayerSearchStatus(t.noInternetErr || 'لا يوجد اتصال بالإنترنت', true);
+        return;
+      }
+      setPlayerSearchStatus(c.searching, false);
+      const box = document.getElementById('playerSearchResults');
+      if (box) {
+        box.innerHTML = `<div class="space-y-2.5 animate-pulse">
+          <div class="h-20 rounded-2xl bg-slate-900/70 border border-slate-800"></div>
+          <div class="h-20 rounded-2xl bg-slate-900/50 border border-slate-800/70"></div>
+        </div>`;
+      }
+      try {
+        const [lbSnap, onlineSnap] = await Promise.all([
+          fbDb.ref('rooms/LEADERBOARD').once('value'),
+          fbDb.ref('rooms/ONLINE_USERS').once('value').catch(() => null)
+        ]);
+        const raw = lbSnap.val() || {};
+        const onlineMap = (onlineSnap && onlineSnap.val()) || {};
+        const lowerQ = cleanQ.toLowerCase();
+        const upperQ = cleanQ.replace(/^ID:/i, '').trim().toUpperCase();
+        const normIdQ = /^\d{6}$/.test(upperQ) ? ('YH-' + upperQ) : upperQ;
+        const matchedMap = new Map();
+
+        // 1) Direct exact permanent ID lookup via rooms/PLAYER_IDS/<id>
         if (/^YH-\d{6}$/.test(normIdQ)) {
           try {
             const idSnap = await fbDb.ref('rooms/PLAYER_IDS/' + normIdQ).once('value');
             const targetUid = idSnap.val();
-            if (targetUid && targetUid !== currentUser.uid && raw[targetUid]) {
+            if (targetUid && targetUid !== currentUser.uid) {
               const tv = raw[targetUid];
-              found = { uid: targetUid, name: tv.name || 'Player', elo: tv.elo || 1000 };
+              if (tv && tv.name) {
+                matchedMap.set(targetUid, {
+                  uid: targetUid,
+                  name: tv.name,
+                  elo: tv.elo || 1000,
+                  photo: tv.photo || null,
+                  wins: tv.wins,
+                  losses: tv.losses,
+                  draws: tv.draws,
+                  playerId: ensurePermanentPlayerId(targetUid, tv.playerId),
+                  online: Boolean(onlineMap[targetUid] || tv.online),
+                  _score: 100
+                });
+              } else {
+                const uSnap = await fbDb.ref('users/' + targetUid).once('value').catch(() => null);
+                const uv = uSnap && uSnap.val();
+                if (uv && uv.name) {
+                  matchedMap.set(targetUid, {
+                    uid: targetUid,
+                    name: uv.name,
+                    elo: uv.elo || 1000,
+                    photo: uv.photo || null,
+                    wins: uv.wins,
+                    losses: uv.losses,
+                    draws: uv.draws,
+                    playerId: ensurePermanentPlayerId(targetUid, uv.playerId),
+                    online: Boolean(onlineMap[targetUid] || uv.online),
+                    _score: 100
+                  });
+                }
+              }
             }
           } catch (e) {}
         }
 
-        // 2) Scan LEADERBOARD by permanent playerId (stored or computed) OR exact username
-        if (!found) {
-          for (const [uid, val] of Object.entries(raw)) {
-            if (!val || !val.name) continue;
-            const realUid = val.uid || uid;
-            if (realUid === currentUser.uid) continue;
-            const recPid = (val.playerId || (typeof computePermanentPlayerId === 'function' ? computePermanentPlayerId(realUid) : '')).toUpperCase();
-            if (recPid === normIdQ || String(val.name).trim().toLowerCase() === lowerQ) {
-              found = { uid: realUid, name: val.name, elo: val.elo || 1000 };
-              break;
-            }
+        // 2) Scan LEADERBOARD for exact or partial name / permanent ID match
+        for (const [uid, val] of Object.entries(raw)) {
+          if (!val || !val.name) continue;
+          const realUid = val.uid || uid;
+          if (realUid === currentUser.uid || matchedMap.has(realUid)) continue;
+          const recName = String(val.name).trim();
+          const recLower = recName.toLowerCase();
+          const recPid = ensurePermanentPlayerId(realUid, val.playerId).toUpperCase();
+          let score = 0;
+          if (recPid === normIdQ) score = 100;
+          else if (recLower === lowerQ) score = 90;
+          else if (recLower.startsWith(lowerQ)) score = 70;
+          else if (recLower.includes(lowerQ) || (upperQ.length >= 3 && recPid.includes(upperQ))) score = 50;
+          if (score > 0) {
+            const isOnline = Boolean(onlineMap[realUid] || val.online);
+            matchedMap.set(realUid, {
+              uid: realUid,
+              name: recName,
+              elo: val.elo || 1000,
+              photo: val.photo || null,
+              wins: val.wins,
+              losses: val.losses,
+              draws: val.draws,
+              playerId: recPid,
+              online: isOnline,
+              _score: score + (isOnline ? 5 : 0)
+            });
           }
         }
-        if (!found) {
-          showFriendsFeedback(t.playerNotFoundErr || 'اللاعب غير موجود', true);
-          return;
-        }
-        const res = await sendRealFriendRequest(found.uid, found.name);
-        showFriendsFeedback(res.msg, !res.ok);
-        if (res.ok) inp.value = '';
+
+        const results = Array.from(matchedMap.values())
+          .sort((a, b) => (b._score - a._score) || ((b.elo || 1000) - (a.elo || 1000)))
+          .slice(0, 25);
+
+        lastPlayerSearchResults = results;
+        renderPlayerSearchResultsList(results);
       } catch (e) {
-        showFriendsFeedback(t.noInternetErr || 'لا يوجد اتصال بالإنترنت', true);
+        setPlayerSearchStatus(t.noInternetErr || 'لا يوجد اتصال بالإنترنت', true);
+      }
+    }
+
+    function openPlayerSearchModal(initialQuery) {
+      if (!currentUser) { openProfileModal(); return; }
+      applyPlayerSearchI18n();
+      const modal = document.getElementById('playerSearchModal');
+      const inp = document.getElementById('playerSearchInput');
+      const clearBtn = document.getElementById('btnClearPlayerSearch');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      const q = typeof initialQuery === 'string' ? initialQuery.trim() : '';
+      if (inp) {
+        inp.value = q;
+        if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+        setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
+      }
+      if (q) {
+        runPlayerSearch(q);
+      } else {
+        lastPlayerSearchResults = [];
+        setPlayerSearchStatus('', false);
+        renderPlayerSearchEmptyState();
+      }
+    }
+
+    document.getElementById('btnClosePlayerSearch').addEventListener('click', () => {
+      document.getElementById('playerSearchModal').classList.add('hidden');
+    });
+    document.getElementById('btnRunPlayerSearch').addEventListener('click', () => {
+      runPlayerSearch();
+    });
+    document.getElementById('btnClearPlayerSearch').addEventListener('click', () => {
+      const inp = document.getElementById('playerSearchInput');
+      if (inp) { inp.value = ''; inp.focus(); }
+      document.getElementById('btnClearPlayerSearch').classList.add('hidden');
+      lastPlayerSearchResults = [];
+      setPlayerSearchStatus('', false);
+      renderPlayerSearchEmptyState();
+    });
+    document.getElementById('playerSearchInput').addEventListener('input', (e) => {
+      const clearBtn = document.getElementById('btnClearPlayerSearch');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !e.target.value.trim());
+    });
+    document.getElementById('playerSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); runPlayerSearch(); }
+    });
+
+    // Friends modal search bar -> opens dedicated Player Search Overlay instead of blind request
+    document.getElementById('btnAddFriend').addEventListener('click', () => {
+      const inp = document.getElementById('addFriendInput');
+      const q = inp ? inp.value.trim() : '';
+      openPlayerSearchModal(q);
+    });
+    document.getElementById('addFriendInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        openPlayerSearchModal(e.target.value.trim());
       }
     });
 
@@ -4080,12 +4536,17 @@
             if (mmStatus) mmStatus.textContent = t.mmFoundSub(onlineOpponentName);
             stopMatchmakingTimer();
             isSearchingMatch = false;
-            attachRoomListener(q.code, 'b');
             onlineOpponentJoined = true;
-            setTimeout(() => {
+            const joinedRoomCode = q.code;
+            if (window._yharezMmLaunchTimer) clearTimeout(window._yharezMmLaunchTimer);
+            window._yharezMmLaunchTimer = setTimeout(() => {
+              window._yharezMmLaunchTimer = null;
               closeMatchmakingModal();
               flipped = true;
               openGameScreen('online', false);
+              attachRoomListener(joinedRoomCode, 'b');
+              onlineOpponentJoined = true;
+              updateMatchHUD();
             }, 650);
             return;
           }
@@ -4095,6 +4556,7 @@
         const code = generateRoomCode();
         await fbDb.ref('rooms/' + code).set({
           createdAt: firebase.database.ServerValue.TIMESTAMP,
+          timeControl: selectedTimeControl || '5+0',
           players: { w: { uid: myUid, name: myName, elo: myElo } },
           lastAction: null
         });
@@ -4257,6 +4719,22 @@
     }
 
     const btnCompleteOnboarding = document.getElementById('btnCompleteOnboarding');
+    const onbUserInputEl = document.getElementById('onbUsernameInput');
+    if (onbUserInputEl && btnCompleteOnboarding) {
+      onbUserInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); btnCompleteOnboarding.click(); }
+      });
+    }
+    const authPassEl = document.getElementById('authPassInput');
+    if (authPassEl) {
+      authPassEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const submitBtn = document.getElementById('btnDemoEmailLogin');
+          if (submitBtn) submitBtn.click();
+        }
+      });
+    }
     if (btnCompleteOnboarding) {
       btnCompleteOnboarding.addEventListener('click', () => {
         if (!currentUser) return;
@@ -4279,6 +4757,12 @@
     }
 
     const btnSaveUsername = document.getElementById('btnSaveUsername');
+    const editUserInputEl = document.getElementById('editUsernameInput');
+    if (editUserInputEl && btnSaveUsername) {
+      editUserInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); btnSaveUsername.click(); }
+      });
+    }
     if (btnSaveUsername) {
       btnSaveUsername.addEventListener('click', () => {
         if (!currentUser) return;
@@ -4305,7 +4789,8 @@
         if (toast) {
           toast.textContent = t.usernameSaved;
           toast.classList.remove('hidden');
-          setTimeout(() => { toast.classList.add('hidden'); }, 2200);
+          if (window._yharezProfToastTimer) clearTimeout(window._yharezProfToastTimer);
+          window._yharezProfToastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2200);
         }
       });
     }
@@ -4313,7 +4798,7 @@
     photoFileInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       photoFileInput.value = '';
-      if (!file || !currentUser) return;
+      if (!file || !currentUser || (file.type && !file.type.startsWith('image/'))) return;
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -4997,20 +5482,19 @@
       if (state) updateUI();
       if (inspectorText && !selected) inspectorText.textContent = t.inspectorDefault;
 
-      document.querySelectorAll('#homeLangSwitcher .lang-btn').forEach(btn => {
-        const active = btn.dataset.lang === lang;
-        btn.className = active
-          ? 'lang-btn py-1.5 rounded-lg text-[11px] font-black bg-amber-400/25 text-amber-200 border border-amber-400/60 transition'
-          : 'lang-btn py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-amber-100 border border-slate-800 transition';
-      });
+      const homeLangSel = document.getElementById('homeLangSelect');
+      if (homeLangSel) homeLangSel.value = lang;
+      const onbLangSel = document.getElementById('onbLangSelect');
+      if (onbLangSel) onbLangSel.value = lang;
       const btnLangCycle = document.getElementById('btnLangCycle');
       if (btnLangCycle) btnLangCycle.textContent = lang.toUpperCase();
 
       renderProfileUI();
     }
 
-    document.querySelectorAll('#homeLangSwitcher .lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, true));
+    ['homeLangSelect', 'onbLangSelect'].forEach(selId => {
+      const selEl = document.getElementById(selId);
+      if (selEl) selEl.addEventListener('change', (e) => applyLanguage(e.target.value, true));
     });
     const btnLangCycleEl = document.getElementById('btnLangCycle');
     if (btnLangCycleEl) {
@@ -5259,7 +5743,8 @@
       if (mc) mc.classList.remove('hidden');
       updateClockDisplays();
       clockInterval = setInterval(() => {
-        if (state.gameOver || editorMode || replayMode) return;
+        if (state.gameOver) { clearInterval(clockInterval); clockInterval = null; return; }
+        if (editorMode || replayMode) return;
         if (currentGameMode === 'online' && !onlineOpponentJoined) return;
         if (state.turn === 'w') clockWhiteMs = Math.max(0, clockWhiteMs - 250);
         else clockBlackMs = Math.max(0, clockBlackMs - 250);
@@ -5332,7 +5817,8 @@
       if (currentGameMode === 'ai') {
         oppAvEl.innerHTML = botSvg;
       } else if (currentGameMode === 'online' && typeof onlineOpponentPhoto !== 'undefined' && onlineOpponentPhoto) {
-        oppAvEl.innerHTML = `<img src="${onlineOpponentPhoto}" alt="" class="w-full h-full object-cover" />`;
+        const _oppInit = (oppName || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
+        oppAvEl.innerHTML = `<img src="${onlineOpponentPhoto}" alt="" onerror="this.parentElement.textContent='${_oppInit}'" class="w-full h-full object-cover" />`;
       } else {
         oppAvEl.textContent = oppAvatar;
       }
@@ -5340,7 +5826,8 @@
       document.getElementById('oppGerText').textContent = `${oppGer} ${t.ratingUnit}`;
 
       if (currentUser && currentUser.photo) {
-        myAvEl.innerHTML = `<img src="${currentUser.photo}" alt="" class="w-full h-full object-cover" />`;
+        const _myInit = (myName || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
+        myAvEl.innerHTML = `<img src="${currentUser.photo}" alt="" onerror="this.parentElement.textContent='${_myInit}'" class="w-full h-full object-cover" />`;
       } else {
         myAvEl.innerHTML = userSvg;
       }
@@ -5395,7 +5882,7 @@
 
     // Hint Button in Bot Mode
     document.getElementById('btnHint').addEventListener('click', () => {
-      if (currentGameMode !== 'ai' || state.gameOver || state.turn !== 'w') return;
+      if (currentGameMode !== 'ai' || state.gameOver || state.turn !== 'w' || editorMode || (typeof replayMode !== 'undefined' && replayMode)) return;
       const pick = computeBestMoveForSide(state, 'w', 2);
       if (pick && pick.move) {
         hintMove = pick.move;
@@ -5463,7 +5950,7 @@
         const isMe = (m.uid === (currentUser && currentUser.uid));
         const div = document.createElement('div');
         div.className = `flex ${isMe ? 'justify-end' : 'justify-start'}`;
-        div.innerHTML = `<div class="max-w-[82%] px-2.5 py-1.5 rounded-xl ${isMe ? 'bg-amber-500/20 text-amber-100 border border-amber-400/30' : 'bg-slate-800 text-slate-200'}"><span class="text-[9px] font-bold text-slate-400 block">${(m.name || '').replace(/</g, '&lt;')}</span>${(m.text || '').replace(/</g, '&lt;')}</div>`;
+        div.innerHTML = `<div class="max-w-[82%] px-2.5 py-1.5 rounded-xl ${isMe ? 'bg-amber-500/20 text-amber-100 border border-amber-400/30' : 'bg-slate-800 text-slate-200'}"><span class="text-[9px] font-bold text-slate-400 block">${escapeHtml(m.name || '')}</span>${escapeHtml(m.text || '')}</div>`;
         chatList.appendChild(div);
         chatList.scrollTop = chatList.scrollHeight;
         const cm = document.getElementById('chatModal');
@@ -5506,7 +5993,7 @@
     });
     function sendMatchChat(txt) {
       const cleanTxt = stripEmojis(txt).trim().slice(0, 120);
-      if (!cleanTxt || !onlineRoomRef || !currentUser) return;
+      if (!cleanTxt || !onlineRoomRef || !currentUser || currentGameMode !== 'online' || !onlineMyColor) return;
       onlineRoomRef.child('chat').push({ uid: currentUser.uid, name: currentUser.name, text: cleanTxt, ts: Date.now() }).catch(() => {});
     }
     const doSendChat = () => {
@@ -5563,7 +6050,8 @@
       const rk = getGerRank(inspectedPlayer.elo);
       const avEl = document.getElementById('inspOppAvatar');
       if (inspectedPlayer.photo) {
-        avEl.innerHTML = `<img src="${inspectedPlayer.photo}" alt="" class="w-full h-full object-cover" />`;
+        const _inspInit = (inspectedPlayer.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
+        avEl.innerHTML = `<img src="${inspectedPlayer.photo}" alt="" onerror="this.parentElement.textContent='${_inspInit}'" class="w-full h-full object-cover" />`;
       } else {
         avEl.textContent = inspectedPlayer.name.charAt(0).toUpperCase();
       }
@@ -5576,10 +6064,34 @@
       document.getElementById('inspOppL').textContent = typeof player.losses === 'number' ? player.losses : '—';
       document.getElementById('inspOppD').textContent = typeof player.draws === 'number' ? player.draws : '—';
 
-      // Hide Add Friend button if inspecting yourself or guest
+      // Hide or update Add Friend button if inspecting yourself, guest, existing friend, or already sent
       const addBtn = document.getElementById('btnAddOppFriend');
       const isSelf = !!(currentUser && inspectedPlayer.uid && currentUser.uid === inspectedPlayer.uid);
-      if (addBtn) addBtn.classList.toggle('hidden', isSelf || !currentUser);
+      if (addBtn) {
+        addBtn.classList.toggle('hidden', isSelf || !currentUser);
+        const alreadyFriend = Boolean(inspectedPlayer.uid && (friendsList || []).some(f => f.uid === inspectedPlayer.uid));
+        const hasIncomingReq = Boolean(inspectedPlayer.uid && typeof incomingFriendReqs !== 'undefined' && incomingFriendReqs.some(r => r.fromUid === inspectedPlayer.uid));
+        const alreadySent = Boolean(inspectedPlayer.uid && typeof sentFriendRequestUids !== 'undefined' && sentFriendRequestUids.has(inspectedPlayer.uid));
+        const sc = typeof getPlayerSearchCopy === 'function' ? getPlayerSearchCopy() : { alreadyFriend: 'صديقك ✓', sentBtn: 'تم الإرسال ✓' };
+        const acceptReqMap = { ar: 'قبول الصداقة ✓', en: 'Accept Request ✓', fr: 'Accepter la demande ✓', es: 'Aceptar solicitud ✓' };
+        if (alreadyFriend) {
+          addBtn.disabled = true;
+          addBtn.textContent = sc.alreadyFriend;
+          addBtn.className = 'flex-1 bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-black text-xs py-2.5 rounded-xl cursor-default';
+        } else if (hasIncomingReq) {
+          addBtn.disabled = false;
+          addBtn.textContent = acceptReqMap[currentLang] || acceptReqMap.ar;
+          addBtn.className = 'flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs py-2.5 rounded-xl transition';
+        } else if (alreadySent) {
+          addBtn.disabled = true;
+          addBtn.textContent = sc.sentBtn;
+          addBtn.className = 'flex-1 bg-amber-500/15 border border-amber-400/35 text-amber-300 font-black text-xs py-2.5 rounded-xl cursor-default';
+        } else {
+          addBtn.disabled = false;
+          addBtn.textContent = (t && t.addFriendReqBtn) ? t.addFriendReqBtn : 'طلب صداقة';
+          addBtn.className = 'flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition';
+        }
+      }
 
       document.getElementById('inspectOpponentModal').classList.remove('hidden');
 
@@ -5611,32 +6123,69 @@
 
     document.getElementById('btnInspectOpponent').addEventListener('click', () => {
       if (currentGameMode !== 'online' || !onlineOpponentName) return;
-      openInspectPlayer({ uid: onlineOpponentUid, name: onlineOpponentName, elo: onlineOpponentElo || 1000 });
+      openInspectPlayer({ uid: onlineOpponentUid, name: onlineOpponentName, elo: onlineOpponentElo || 1000, photo: onlineOpponentPhoto || null });
     });
     document.getElementById('btnCloseInspectOpp').addEventListener('click', () => {
       document.getElementById('inspectOpponentModal').classList.add('hidden');
     });
+    document.getElementById('inspectOpponentModal').addEventListener('click', (e) => {
+      if (e.target.id === 'inspectOpponentModal') document.getElementById('inspectOpponentModal').classList.add('hidden');
+    });
     document.getElementById('btnAddOppFriend').addEventListener('click', async () => {
       const target = inspectedPlayer || (onlineOpponentName ? { uid: onlineOpponentUid, name: onlineOpponentName, elo: onlineOpponentElo || 1000 } : null);
       if (!target || !target.uid) return;
+      const addBtn = document.getElementById('btnAddOppFriend');
+      if (addBtn) addBtn.disabled = true;
       const res = await sendRealFriendRequest(target.uid, target.name);
       const fb = document.getElementById('inspOppFeedback');
       fb.textContent = res.msg;
       fb.className = res.ok ? 'text-[11px] font-bold text-emerald-300' : 'text-[11px] font-bold text-rose-400';
       fb.classList.remove('hidden');
+      if (res.ok) {
+        const sc = typeof getPlayerSearchCopy === 'function' ? getPlayerSearchCopy() : { alreadyFriend: 'صديقك ✓', sentBtn: 'تم الإرسال ✓' };
+        const becameFriends = Boolean(res.acceptedIncoming);
+        if (becameFriends) {
+          if (addBtn) {
+            addBtn.textContent = sc.alreadyFriend;
+            addBtn.className = 'flex-1 bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-black text-xs py-2.5 rounded-xl cursor-default';
+          }
+          if (pendingInboxMsg && pendingInboxMsg.fromUid === target.uid) {
+            document.getElementById('liveChallengeBanner').classList.add('hidden');
+            pendingInboxMsg = null;
+          }
+        } else {
+          if (typeof sentFriendRequestUids !== 'undefined') sentFriendRequestUids.add(target.uid);
+          if (addBtn) {
+            addBtn.textContent = sc.sentBtn;
+            addBtn.className = 'flex-1 bg-amber-500/15 border border-amber-400/35 text-amber-300 font-black text-xs py-2.5 rounded-xl cursor-default';
+          }
+        }
+        const psModal = document.getElementById('playerSearchModal');
+        if (psModal && !psModal.classList.contains('hidden') && typeof renderPlayerSearchResultsList === 'function') {
+          renderPlayerSearchResultsList(lastPlayerSearchResults);
+        }
+      } else if (addBtn) {
+        addBtn.disabled = false;
+      }
     });
 
     // =========================================================================
     // PRIVATE ROOM CREATE + DEEP INVITE LINK (?join=YH-XXXX)
     // =========================================================================
     let createdPrivateCode = null;
+    let activePrivRef = null, activePrivCb = null;
     document.getElementById('btnCreatePrivateRoom').addEventListener('click', async () => {
       if (!currentUser || !fbReady || !fbDb) return;
+      if (activePrivRef && activePrivCb) {
+        try { activePrivRef.off('value', activePrivCb); } catch (e) {}
+        activePrivRef = null; activePrivCb = null;
+      }
       const code = generateRoomCode();
       createdPrivateCode = code;
       try {
         await fbDb.ref('rooms/' + code).set({
           createdAt: firebase.database.ServerValue.TIMESTAMP,
+          timeControl: selectedTimeControl || '5+0',
           players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } },
           lastAction: null
         });
@@ -5648,23 +6197,41 @@
         const onFriendJoin = (snapB) => {
           if (snapB.exists()) {
             privRef.off('value', onFriendJoin);
+            activePrivRef = null; activePrivCb = null;
             onlineModal.classList.add('hidden');
             document.getElementById('privateRoomCreatedBox').classList.add('hidden');
             flipped = false;
             openGameScreen('online', false);
           }
         };
+        activePrivRef = privRef; activePrivCb = onFriendJoin;
         privRef.on('value', onFriendJoin);
-      } catch (e) {}
+      } catch (e) {
+        const t = I18N[currentLang] || I18N.ar;
+        if (typeof showLiveToastMsg === 'function') showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+      }
     });
     document.getElementById('btnCopyInviteLink').addEventListener('click', () => {
       if (!createdPrivateCode) return;
       const base = window.location.href.split('?')[0];
       const url = `${base}?join=${createdPrivateCode}`;
-      const done = () => { document.getElementById('btnCopyInviteLink').textContent = '✓'; };
+      const btn = document.getElementById('btnCopyInviteLink');
+      const done = () => {
+        if (!btn) return;
+        btn.textContent = '✓';
+        if (window._yharezInviteCopyTimer) clearTimeout(window._yharezInviteCopyTimer);
+        window._yharezInviteCopyTimer = setTimeout(() => {
+          const t = I18N[currentLang] || I18N.ar;
+          btn.textContent = t.copyLinkBtn || 'نسخ رابط الدعوة';
+        }, 2000);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(done);
       else {
-        try { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch (e) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        } catch (e) {}
         done();
       }
     });
@@ -5784,8 +6351,9 @@
         list.innerHTML = arr.map((p, idx) => {
           const rk = getGerRank(p.elo || 1000);
           const safeName = (p.name || 'Player').replace(/</g, '&lt;');
+          const _lbInit = (p.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
           const avHtml = p.photo
-            ? `<img src="${p.photo}" alt="" class="w-7 h-7 rounded-full object-cover border border-amber-400/40 shrink-0" />`
+            ? `<img src="${p.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-black flex items-center justify-center shrink-0',textContent:'${_lbInit}'}))" class="w-7 h-7 rounded-full object-cover border border-amber-400/40 shrink-0" />`
             : `<span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-black flex items-center justify-center shrink-0">${safeName.charAt(0).toUpperCase()}</span>`;
           return `<button type="button" data-lb-idx="${idx}" class="lb-player-row w-full flex items-center justify-between bg-slate-950/80 hover:bg-slate-800/80 border border-slate-800 hover:border-amber-400/40 rounded-xl px-3 py-2 text-start transition active:scale-[0.99]">
             <div class="flex items-center gap-2 min-w-0">
@@ -5829,8 +6397,8 @@
         }
         list.innerHTML = arr.map(m => `
           <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
-            <div><div class="text-xs font-extrabold text-amber-200">${(m.white || 'Live').replace(/</g, '&lt;')}</div><div class="text-[10px] text-slate-400">${m.tc || '5+0'}</div></div>
-            <button type="button" data-spec-code="${m.code}" class="spec-watch-btn gold-cta text-slate-950 font-black text-[10px] px-3 py-1 rounded-lg">${I18N[currentLang].watchBtn}</button>
+            <div><div class="text-xs font-extrabold text-amber-200">${escapeHtml(m.white || 'Live')}</div><div class="text-[10px] text-slate-400">${escapeHtml(m.tc || '5+0')}</div></div>
+            <button type="button" data-spec-code="${escapeHtml(m.code || '')}" class="spec-watch-btn gold-cta text-slate-950 font-black text-[10px] px-3 py-1 rounded-lg">${I18N[currentLang].watchBtn}</button>
           </div>`).join('');
         list.querySelectorAll('.spec-watch-btn').forEach(b => {
           b.addEventListener('click', () => {
@@ -5838,6 +6406,7 @@
             document.getElementById('spectateModal').classList.add('hidden');
             detachOnlineRoom();
             openGameScreen('spectate', false);
+            onlineLastSeq = 0;
             onlineRoomRef = fbDb.ref('rooms/' + code);
             onlineRoomRef.child('lastAction').on('value', (s2) => {
               const act = s2.val();
@@ -5873,7 +6442,10 @@
       }
       if (menuDot) menuDot.classList.toggle('hidden', count === 0);
       const navMsgDot = document.getElementById('navMsgBadge');
-      if (navMsgDot) navMsgDot.classList.toggle('hidden', count === 0);
+      if (navMsgDot) {
+        navMsgDot.textContent = count > 9 ? '9+' : String(count);
+        navMsgDot.classList.toggle('hidden', count === 0);
+      }
       if (drawerBadge) {
         if (count > 0) {
           drawerBadge.textContent = `+${count}`;
@@ -5885,31 +6457,92 @@
       }
       if (!list) return;
       list.innerHTML = incomingFriendReqs.map((req, idx) => {
-        const safeName = (req.fromName || 'Player').replace(/</g, '&lt;');
+        const safeName = (req.fromName || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const initCh = (req.fromName || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
         const avHtml = req.fromPhoto
-          ? `<img src="${req.fromPhoto}" alt="" class="w-full h-full object-cover" />`
-          : safeName.charAt(0).toUpperCase();
+          ? `<img src="${req.fromPhoto}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-[11px] font-black text-amber-300',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+          : initCh;
         return `<div class="flex items-center justify-between gap-2 bg-slate-950/90 border border-amber-400/25 rounded-xl px-2.5 py-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <div class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-black text-[11px] flex items-center justify-center shrink-0 overflow-hidden">${avHtml}</div>
+          <button type="button" data-req-inspect="${idx}" class="req-inspect-btn flex items-center gap-2 min-w-0 flex-1 text-start">
+            <div class="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-black text-[11px] flex items-center justify-center shrink-0 overflow-hidden">${avHtml}</div>
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-slate-100 truncate">${safeName}</div>
               <div class="text-[10px] text-slate-400">${req.fromElo || 1000} ${t.ratingUnit}</div>
             </div>
-          </div>
+          </button>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" data-req-accept="${idx}" class="req-accept-btn px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px]">${t.acceptBtn}</button>
-            <button type="button" data-req-decline="${idx}" class="req-decline-btn px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold text-[10px]">${t.declineBtn}</button>
+            <button type="button" data-req-accept="${idx}" class="req-accept-btn px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[10px]">${t.acceptBtn}</button>
+            <button type="button" data-req-decline="${idx}" class="req-decline-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[10px]">${t.declineBtn}</button>
           </div>
         </div>`;
       }).join('');
 
+      list.querySelectorAll('.req-inspect-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const req = incomingFriendReqs[Number(b.getAttribute('data-req-inspect'))];
+          if (req) openInspectPlayer({ uid: req.fromUid, name: req.fromName, elo: req.fromElo || 1000, photo: req.fromPhoto || null });
+        });
+      });
       list.querySelectorAll('.req-accept-btn').forEach(b => {
-        b.addEventListener('click', () => acceptFriendRequest(incomingFriendReqs[Number(b.getAttribute('data-req-accept'))]));
+        b.addEventListener('click', async () => {
+          if (b.disabled) return;
+          const req = incomingFriendReqs[Number(b.getAttribute('data-req-accept'))];
+          b.disabled = true;
+          try { await acceptFriendRequest(req); } finally { b.disabled = false; }
+        });
       });
       list.querySelectorAll('.req-decline-btn').forEach(b => {
-        b.addEventListener('click', () => declineFriendRequest(incomingFriendReqs[Number(b.getAttribute('data-req-decline'))]));
+        b.addEventListener('click', async () => {
+          if (b.disabled) return;
+          const req = incomingFriendReqs[Number(b.getAttribute('data-req-decline'))];
+          b.disabled = true;
+          try { await declineFriendRequest(req); } finally { b.disabled = false; }
+        });
       });
+    }
+
+    function playNotifyChime() {
+      try {
+        if (typeof audioEnabled !== 'undefined' && !audioEnabled) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!yharezAudioCtx) yharezAudioCtx = new AC();
+        if (yharezAudioCtx.state === 'suspended') yharezAudioCtx.resume().catch(() => {});
+        const ctx = yharezAudioCtx;
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.001, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function showLiveToastMsg(text) {
+      const toast = document.getElementById('exitToast');
+      if (!toast || !text) return;
+      toast.textContent = text;
+      toast.classList.remove('hidden');
+      if (window._yharezToastTimer) clearTimeout(window._yharezToastTimer);
+      window._yharezToastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function setLiveBannerAvatar(name, photo) {
+      const avEl = document.getElementById('liveChallengeAvatar');
+      if (!avEl) return;
+      const initCh = (name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
+      if (photo) {
+        avEl.innerHTML = `<img src="${photo}" alt="" onerror="this.parentElement.textContent='${initCh}'" class="w-full h-full object-cover" />`;
+      } else {
+        avEl.textContent = initCh;
+      }
     }
 
     async function acceptFriendRequest(req) {
@@ -5924,25 +6557,41 @@
           }),
           fbDb.ref('rooms/FRIEND_REQUESTS/' + currentUser.uid + '/' + req.fromUid).remove()
         ]);
-      } catch (e) {}
+        const msgMap = {
+          ar: `تم قبول صداقة ${req.fromName || 'اللاعب'} ✓`,
+          en: `You and ${req.fromName || 'Player'} are now friends ✓`,
+          fr: `Vous et ${req.fromName || 'Joueur'} êtes maintenant amis ✓`,
+          es: `Ahora tú y ${req.fromName || 'Jugador'} son amigos ✓`
+        };
+        showLiveToastMsg(msgMap[currentLang] || msgMap.ar);
+      } catch (e) {
+        const t = I18N[currentLang] || I18N.ar;
+        showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+      }
     }
 
     async function declineFriendRequest(req) {
       if (!req || !req.fromUid || !currentUser || !fbReady || !fbDb) return;
       try {
         await fbDb.ref('rooms/FRIEND_REQUESTS/' + currentUser.uid + '/' + req.fromUid).remove();
-      } catch (e) {}
+      } catch (e) {
+        const t = I18N[currentLang] || I18N.ar;
+        showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+      }
     }
 
     let activeSocialUid = null;
     function detachSocialListeners() {
+      if (typeof sentFriendRequestUids !== 'undefined') sentFriendRequestUids.clear();
+      if (fbReady && fbDb) {
+        try { fbDb.ref('rooms/ONLINE_USERS').off(); } catch (e) {}
+      }
       if (!activeSocialUid || !fbReady || !fbDb) return;
       try {
         fbDb.ref('rooms/FRIENDS/' + activeSocialUid).off();
         fbDb.ref('rooms/FRIEND_REQUESTS/' + activeSocialUid).off();
         fbDb.ref('rooms/CHALLENGES/' + activeSocialUid).off();
         fbDb.ref('rooms/ONLINE_USERS/' + activeSocialUid).remove().catch(() => {});
-        fbDb.ref('rooms/ONLINE_USERS').off();
       } catch (e) {}
       activeSocialUid = null;
     }
@@ -5953,9 +6602,29 @@
         if (!u || !fbDb) {
           incomingFriendReqs = [];
           friendsList = [];
-          document.getElementById('liveChallengeBanner').classList.add('hidden');
+          pendingInboxMsg = null;
+          lastPlayerSearchResults = [];
+          window._yharezOnlineMap = {};
+          ['liveChallengeBanner', 'playerSearchModal', 'friendsModal', 'inspectOpponentModal'].forEach(mid => {
+            const el = document.getElementById(mid);
+            if (el) el.classList.add('hidden');
+          });
           renderFriendRequestsUI();
           renderFriendsList();
+          if (fbDb) {
+            try {
+              fbDb.ref('rooms/ONLINE_USERS').on('value', (osnap) => {
+                window._yharezOnlineMap = osnap.val() || {};
+                const liveTxt = document.getElementById('homeLiveOnlineText');
+                if (liveTxt) {
+                  const totalLive = Object.keys(window._yharezOnlineMap).length;
+                  const liveLabels = { ar: 'متصل الآن', en: 'online now', fr: 'en ligne', es: 'en línea' };
+                  const ll = liveLabels[currentLang] || liveLabels.ar;
+                  liveTxt.textContent = totalLive > 0 ? `${totalLive} ${ll}` : ll;
+                }
+              });
+            } catch (e) {}
+          }
           return;
         }
         activeSocialUid = u.uid;
@@ -5972,14 +6641,25 @@
             window._yharezOnlineMap = osnap.val() || {};
             friendsList.forEach(f => { f.online = !!window._yharezOnlineMap[f.uid]; });
             renderFriendsList();
+            const liveTxt = document.getElementById('homeLiveOnlineText');
+            if (liveTxt) {
+              const totalLive = Object.keys(window._yharezOnlineMap).length;
+              const liveLabels = { ar: 'متصل الآن', en: 'online now', fr: 'en ligne', es: 'en línea' };
+              const ll = liveLabels[currentLang] || liveLabels.ar;
+              liveTxt.textContent = totalLive > 0 ? `${totalLive} ${ll}` : ll;
+            }
           });
         } catch (e) {}
+
+        let friendsInitLoaded = false;
+        const knownFriendUids = new Set();
+        const notifiedReqKeys = new Set();
 
         // 1. REAL mutual friends in Firebase
         fbDb.ref('rooms/FRIENDS/' + u.uid).on('value', (snap) => {
           const raw = snap.val() || {};
           const omap = window._yharezOnlineMap || {};
-          friendsList = Object.entries(raw).map(([fUid, val]) => {
+          const nextList = Object.entries(raw).map(([fUid, val]) => {
             const fid = (val && val.uid) || fUid;
             return {
               uid: fid,
@@ -5989,9 +6669,32 @@
               online: !!omap[fid]
             };
           });
+          if (friendsInitLoaded) {
+            nextList.forEach(f => {
+              if (!knownFriendUids.has(f.uid) && sentFriendRequestUids.has(f.uid)) {
+                sentFriendRequestUids.delete(f.uid);
+                const accMap = {
+                  ar: `وافق ${f.name} على طلب صداقتك ✓`,
+                  en: `${f.name} accepted your friend request ✓`,
+                  fr: `${f.name} a accepté votre demande d'ami ✓`,
+                  es: `${f.name} aceptó tu solicitud de amistad ✓`
+                };
+                playNotifyChime();
+                showLiveToastMsg(accMap[currentLang] || accMap.ar);
+              }
+            });
+          }
+          knownFriendUids.clear();
+          nextList.forEach(f => knownFriendUids.add(f.uid));
+          friendsInitLoaded = true;
+          friendsList = nextList;
           saveFriends();
           renderFriendsList();
           renderFriendRequestsUI();
+          const psModal = document.getElementById('playerSearchModal');
+          if (psModal && !psModal.classList.contains('hidden') && typeof renderPlayerSearchResultsList === 'function') {
+            renderPlayerSearchResultsList(lastPlayerSearchResults);
+          }
         });
 
         // 2. REAL persistent incoming Friend Requests
@@ -6008,11 +6711,27 @@
 
           if (incomingFriendReqs.length > 0) {
             const latest = incomingFriendReqs[0];
-            pendingInboxMsg = latest;
-            const t = I18N[currentLang];
-            document.getElementById('liveChallengeTitle').textContent = t.friendRequestsTitle || 'طلب صداقة جديد';
-            document.getElementById('liveChallengeSub').textContent = `${latest.fromName} (${latest.fromElo} ${t.ratingUnit})`;
-            document.getElementById('liveChallengeBanner').classList.remove('hidden');
+            const reqKey = latest.fromUid + '_' + (latest.ts || 0);
+            if (!notifiedReqKeys.has(reqKey)) {
+              notifiedReqKeys.add(reqKey);
+              playNotifyChime();
+            }
+            const bannerVisible = !document.getElementById('liveChallengeBanner').classList.contains('hidden');
+            const isUrgentChallenge = Boolean(bannerVisible && pendingInboxMsg && pendingInboxMsg.type === 'challenge');
+            if (!isUrgentChallenge) {
+              pendingInboxMsg = latest;
+              const t = I18N[currentLang];
+              const titleMap = {
+                ar: 'طلب صداقة جديد',
+                en: 'New Friend Request',
+                fr: "Nouvelle demande d'ami",
+                es: 'Nueva solicitud de amistad'
+              };
+              setLiveBannerAvatar(latest.fromName, latest.fromPhoto);
+              document.getElementById('liveChallengeTitle').textContent = titleMap[currentLang] || t.friendRequestsTitle || 'طلب صداقة جديد';
+              document.getElementById('liveChallengeSub').textContent = `${latest.fromName} • ${latest.fromElo} ${t.ratingUnit}`;
+              document.getElementById('liveChallengeBanner').classList.remove('hidden');
+            }
           } else if (pendingInboxMsg && pendingInboxMsg.type !== 'challenge') {
             document.getElementById('liveChallengeBanner').classList.add('hidden');
             pendingInboxMsg = null;
@@ -6025,14 +6744,33 @@
           if (!ch || !ch.roomCode || (Date.now() - (ch.ts || 0) > 120000)) return;
           pendingInboxMsg = ch;
           const t = I18N[currentLang];
+          playNotifyChime();
+          setLiveBannerAvatar(ch.fromName, ch.fromPhoto || null);
           document.getElementById('liveChallengeTitle').textContent = t.matchChallengeTitle || 'تحدي مباراة مباشر';
-          document.getElementById('liveChallengeSub').textContent = `${ch.fromName} (${ch.fromElo || 1000} ${t.ratingUnit})`;
+          document.getElementById('liveChallengeSub').textContent = `${ch.fromName} • ${ch.fromElo || 1000} ${t.ratingUnit}`;
           document.getElementById('liveChallengeBanner').classList.remove('hidden');
         });
       });
     }
 
+    const bannerSenderBtn = document.getElementById('liveChallengeSenderBtn');
+    if (bannerSenderBtn) {
+      bannerSenderBtn.addEventListener('click', () => {
+        if (!pendingInboxMsg || !pendingInboxMsg.fromUid) return;
+        openInspectPlayer({
+          uid: pendingInboxMsg.fromUid,
+          name: pendingInboxMsg.fromName || 'Player',
+          elo: pendingInboxMsg.fromElo || 1000,
+          photo: pendingInboxMsg.fromPhoto || null
+        });
+      });
+    }
     document.getElementById('btnAcceptChallenge').addEventListener('click', async () => {
+      if (!navigator.onLine || !fbReady || !fbDb) {
+        const t = I18N[currentLang] || I18N.ar;
+        showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+        return;
+      }
       document.getElementById('liveChallengeBanner').classList.add('hidden');
       const msg = pendingInboxMsg;
       pendingInboxMsg = null;
@@ -6040,10 +6778,14 @@
       if (msg.type === 'challenge' && msg.roomCode && fbReady && fbDb) {
         try {
           await fbDb.ref('rooms/CHALLENGES/' + currentUser.uid).remove();
-          try {
-            const tcSnap = await fbDb.ref('rooms/' + msg.roomCode + '/timeControl').once('value');
-            if (tcSnap.val()) selectedTimeControl = tcSnap.val();
-          } catch (e) {}
+          const roomSnap = await fbDb.ref('rooms/' + msg.roomCode).once('value');
+          const roomVal = roomSnap.val();
+          if (!roomVal || !roomVal.players || !roomVal.players.w || roomVal.players.b) {
+            const expMap = { ar: 'انتهت صلاحية التحدي', en: 'Challenge expired', fr: 'Défi expiré', es: 'Desafío expirado' };
+            showLiveToastMsg(expMap[currentLang] || expMap.ar);
+            return;
+          }
+          if (roomVal.timeControl) selectedTimeControl = roomVal.timeControl;
           await fbDb.ref('rooms/' + msg.roomCode + '/players/b').set({
             uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000
           });
@@ -6064,6 +6806,11 @@
       }
     });
     document.getElementById('btnDeclineChallenge').addEventListener('click', () => {
+      if (!navigator.onLine || !fbReady || !fbDb) {
+        const t = I18N[currentLang] || I18N.ar;
+        showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+        return;
+      }
       document.getElementById('liveChallengeBanner').classList.add('hidden');
       const msg = pendingInboxMsg;
       pendingInboxMsg = null;
@@ -6122,10 +6869,18 @@
         return String(str).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F\u200D]/g, '');
       }
     }
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
     function sanitizeUsername(str) {
       return stripEmojis(str || '').replace(/\s+/g, '').replace(/[<>]/g, '').slice(0, 14);
     }
-    const USERNAME_INPUT_IDS = new Set(['editUsernameInput', 'onbUsernameInput', 'authNameInput', 'addFriendInput']);
+    const USERNAME_INPUT_IDS = new Set(['editUsernameInput', 'onbUsernameInput', 'authNameInput']);
     document.addEventListener('input', (e) => {
       const el = e.target;
       if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return;
@@ -6175,7 +6930,7 @@
         }
         // 3. Modals & Overlays (highest priority first)
         const closeableModals = [
-          'resignConfirmModal', 'chatModal', 'inspectOpponentModal',
+          'resignConfirmModal', 'chatModal', 'inspectOpponentModal', 'playerSearchModal',
           'gameOverModal', 'leaderboardModal', 'spectateModal',
           'botLadderModal', 'timeControlModal',
           'onlineModal', 'friendsModal'
@@ -6224,8 +6979,8 @@
           const t = I18N[currentLang] || I18N.ar;
           toast.textContent = t.pressBackAgain || 'اضغط رجوع مرة أخرى للخروج';
           toast.classList.remove('hidden');
-          if (exitToastTimer) clearTimeout(exitToastTimer);
-          exitToastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2000);
+          if (window._yharezToastTimer) clearTimeout(window._yharezToastTimer);
+          window._yharezToastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2000);
         }
       });
     })();
@@ -6332,6 +7087,7 @@
         setTxt('navLblMatches', s.navMatches);
         setTxt('navLblMessages', s.navMessages);
         setTxt('navLblProfile', s.navProfile);
+        if (typeof applyPlayerSearchI18n === 'function') applyPlayerSearchI18n();
         const afi = document.getElementById('addFriendInput');
         if (afi) afi.placeholder = (PID_COPY_MSG[currentLang] || PID_COPY_MSG.ar).ph;
       }
@@ -6538,9 +7294,11 @@
           if (homePidBtn) homePidBtn.classList.add('hidden');
         }
 
+        const pctEl = document.getElementById('homeRankPctBadge');
         if (!isSignedIn) {
           if (hintEl) hintEl.textContent = getS1T().guestRankHint;
-          if (barEl) barEl.style.width = '18%';
+          if (barEl) barEl.style.width = '0%';
+          if (pctEl) pctEl.classList.add('hidden');
         } else if (rk.next) {
           const baseMin = Math.max(900, rk.min || 0);
           const span = Math.max(1, rk.next - baseMin);
@@ -6548,16 +7306,27 @@
           const rem = Math.max(0, rk.next - ger);
           if (hintEl) hintEl.textContent = getS1T().nextRankFmt(rem, rk.nextLabel);
           if (barEl) barEl.style.width = `${pct.toFixed(1)}%`;
+          if (pctEl) { pctEl.textContent = `${Math.round(pct)}%`; pctEl.classList.remove('hidden'); }
         } else {
           if (hintEl) hintEl.textContent = getS1T().maxRank;
           if (barEl) barEl.style.width = '100%';
+          if (pctEl) { pctEl.textContent = '100%'; pctEl.classList.remove('hidden'); }
+        }
+        const liveTxt = document.getElementById('homeLiveOnlineText');
+        if (liveTxt) {
+          const totalLive = Object.keys(window._yharezOnlineMap || {}).length;
+          const liveLabels = { ar: 'متصل الآن', en: 'online now', fr: 'en ligne', es: 'en línea' };
+          const ll = liveLabels[currentLang] || liveLabels.ar;
+          liveTxt.textContent = totalLive > 0 ? `${totalLive} ${ll}` : ll;
         }
 
         // Sync bottom nav messages badge with friend requests badge
         const reqBadge = document.getElementById('homeFriendsReqBadge');
         const navBadge = document.getElementById('navMsgBadge');
         if (reqBadge && navBadge) {
-          navBadge.classList.toggle('hidden', reqBadge.classList.contains('hidden'));
+          const n = parseInt(reqBadge.textContent || '0', 10) || 0;
+          navBadge.textContent = n > 9 ? '9+' : String(n);
+          navBadge.classList.toggle('hidden', n === 0 || reqBadge.classList.contains('hidden'));
         }
 
         syncHomeTimeControlPills();
@@ -6592,26 +7361,37 @@
 
         // Sort online friends first
         const sorted = [...friendsList].sort((a, b) => (b.online ? 1 : 0) - (a.online ? 1 : 0));
-        inlineList.innerHTML = sorted.map(f => {
-          const safeName = (f.name || 'Player').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+        inlineList.innerHTML = sorted.map((f, idx) => {
+          const safeName = (f.name || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+          const initCh = (f.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
           const avHtml = f.photo
-            ? `<img src="${f.photo}" alt="" class="w-full h-full object-cover" />`
-            : `<span class="text-sm font-black text-amber-200">${safeName.charAt(0).toUpperCase()}</span>`;
+            ? `<img src="${f.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+            : `<span class="text-sm font-black text-amber-200">${initCh}</span>`;
           const dotColor = f.online ? 'bg-emerald-400' : 'bg-slate-500';
           return `<div class="shrink-0 w-[86px] bg-slate-950/75 border border-slate-800/90 hover:border-amber-400/45 rounded-xl p-2 flex flex-col items-center gap-1 transition">
-            <div class="relative w-11 h-11 shrink-0">
-              <div class="w-full h-full rounded-full bg-slate-800 border border-amber-400/45 flex items-center justify-center overflow-hidden">
-                ${avHtml}
+            <button type="button" data-home-friend-idx="${idx}" class="home-friend-inspect-btn flex flex-col items-center gap-1 w-full">
+              <div class="relative w-11 h-11 shrink-0">
+                <div class="w-full h-full rounded-full bg-slate-800 border border-amber-400/45 flex items-center justify-center overflow-hidden">
+                  ${avHtml}
+                </div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full ${dotColor} ring-2 ring-slate-950"></span>
               </div>
-              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full ${dotColor} ring-2 ring-slate-950"></span>
-            </div>
-            <div class="w-full text-center">
-              <div class="text-[11px] font-extrabold text-slate-100 truncate">${safeName}</div>
-              <div class="text-[9.5px] font-bold text-amber-300/85">${f.elo || 1000} ${unit}</div>
-            </div>
+              <div class="w-full text-center">
+                <div class="text-[11px] font-extrabold text-slate-100 truncate">${safeName}</div>
+                <div class="text-[9.5px] font-bold text-amber-300/85">${f.elo || 1000} ${unit}</div>
+              </div>
+            </button>
             <button type="button" data-invite-uid="${f.uid || ''}" data-invite="${safeName}" class="invite-friend-btn-home w-full py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 font-black text-[10px] transition active:scale-95">${getS1T().challenge}</button>
           </div>`;
         }).join('');
+
+        // Wire tapping friend avatar/name to inspect profile
+        inlineList.querySelectorAll('.home-friend-inspect-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const f = sorted[Number(btn.getAttribute('data-home-friend-idx'))];
+            if (f) openInspectPlayer({ uid: f.uid, name: f.name, elo: f.elo || 1000, photo: f.photo || null });
+          });
+        });
 
         // Wire 1-tap challenge buttons on the circular cards using existing modal invite button handler
         inlineList.querySelectorAll('.invite-friend-btn-home').forEach(btn => {
@@ -6630,6 +7410,23 @@
           applyStage1Labels();
           updateHomeStage1UI();
           if (typeof renderFriendsList === 'function') renderFriendsList();
+          if (typeof renderFriendRequestsUI === 'function') renderFriendRequestsUI();
+          const psModal = document.getElementById('playerSearchModal');
+          if (psModal && !psModal.classList.contains('hidden')) {
+            if (lastPlayerSearchResults && lastPlayerSearchResults.length > 0) renderPlayerSearchResultsList(lastPlayerSearchResults);
+            else renderPlayerSearchEmptyState();
+          }
+          const lcb = document.getElementById('liveChallengeBanner');
+          if (lcb && !lcb.classList.contains('hidden') && pendingInboxMsg) {
+            const tt = I18N[currentLang] || I18N.ar;
+            if (pendingInboxMsg.type === 'challenge') {
+              document.getElementById('liveChallengeTitle').textContent = tt.matchChallengeTitle || 'تحدي مباراة مباشر';
+            } else {
+              const titleMap = { ar: 'طلب صداقة جديد', en: 'New Friend Request', fr: "Nouvelle demande d'ami", es: 'Nueva solicitud de amistad' };
+              document.getElementById('liveChallengeTitle').textContent = titleMap[currentLang] || tt.friendRequestsTitle || 'طلب صداقة جديد';
+            }
+            document.getElementById('liveChallengeSub').textContent = `${pendingInboxMsg.fromName || 'Player'} • ${pendingInboxMsg.fromElo || 1000} ${tt.ratingUnit}`;
+          }
         };
       }
 
