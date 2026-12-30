@@ -207,6 +207,44 @@
         animation: none !important;
       }
     }
+
+    /* === MODULE 3: YHAREZ SIGNATURE OCTAGONAL & BENTO PROFILE === */
+    .yh-oct-ring {
+      clip-path: polygon(29% 0%, 71% 0%, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0% 71%, 0% 29%);
+      background: linear-gradient(145deg, rgba(226,184,87,0.88), rgba(146,105,35,0.55));
+      padding: 2px;
+    }
+    .yh-oct-inner {
+      clip-path: polygon(29% 0%, 71% 0%, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0% 71%, 0% 29%);
+      background: #0a1020;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .yh-geo-header {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(226,184,87,0.10), transparent 52%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e2b857' stroke-opacity='0.055' stroke-width='0.8'%3E%3Cpolygon points='32,4 40,24 60,32 40,40 32,60 24,40 4,32 24,24'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat, repeat;
+      background-size: 100% 260px, 64px 64px;
+      background-position: top center, top center;
+    }
+    .yh-bento-card {
+      background: linear-gradient(180deg, rgba(14,22,40,0.92), rgba(9,14,28,0.96));
+      border: 1px solid rgba(148,163,184,0.14);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+    .yh-bento-hero {
+      background: linear-gradient(145deg, rgba(17,26,48,0.95), rgba(9,14,28,0.98));
+      border: 1px solid rgba(226,184,87,0.28);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(226,184,87,0.12);
+    }
+    .yh-oct-tile {
+      clip-path: polygon(24% 0%, 76% 0%, 100% 24%, 100% 76%, 76% 100%, 24% 100%, 0% 76%, 0% 24%);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center select-none bg-[#070b14]">
@@ -718,7 +756,7 @@
 
       <div class="flex flex-col items-center">
         <button id="btnOnbAvatar" type="button" class="relative w-24 h-24 rounded-full bg-slate-900 border-2 border-amber-400/70 overflow-hidden flex items-center justify-center shadow-2xl transition active:scale-95">
-          <img id="onbAvatarImg" alt="" class="hidden w-full h-full object-cover" />
+          <img id="onbAvatarImg" alt="" onerror="this.classList.add('hidden');var os=document.getElementById('onbAvatarSvg');if(os)os.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
           <svg id="onbAvatarSvg" class="w-10 h-10 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span class="absolute bottom-1 end-1 w-7 h-7 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-md">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
@@ -730,6 +768,7 @@
         <div class="space-y-1.5">
           <label for="onbUsernameInput" data-i18n="usernameLabel" class="block text-[11px] font-bold text-amber-200/85">الاسم المستعار</label>
           <input id="onbUsernameInput" type="text" maxlength="14" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="w-full bg-slate-950 border border-amber-400/35 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
+          <p id="onbNameLockHint" class="text-[10.5px] font-bold text-amber-300/80 flex items-center gap-1.5 pt-0.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="onbNameLockHintTxt">تنبيه: الاسم يُختار مرة واحدة فقط ولا يمكن تغييره لاحقاً.</span></p>
           <p id="onbErrorMsg" class="hidden text-[11px] font-bold text-rose-400"></p>
         </div>
 
@@ -795,122 +834,169 @@
       </div>
     </div>
 
-    <!-- Signed-In Full-Screen Player Profile Page -->
-    <div id="authSignedInView" class="hidden min-h-screen w-full max-w-md mx-auto px-4 pt-4 pb-10 flex flex-col gap-4">
+    <!-- Signed-In Full-Screen Player Profile Page (Yharez Signature Octagonal + Bento) -->
+    <div id="authSignedInView" style="padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: max(2rem, env(safe-area-inset-bottom));" class="hidden min-h-screen w-full max-w-md mx-auto px-4 yh-geo-header flex flex-col gap-4">
       <!-- Top Navigation Bar -->
-      <div class="relative flex items-center justify-between">
-        <button id="btnProfileCloseUser" type="button" class="royal-pill h-10 px-3 rounded-xl text-amber-200 flex items-center gap-2 text-xs font-extrabold transition active:scale-95">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          <span data-i18n="backHome">رجوع</span>
+      <div class="relative flex items-center justify-between pt-1">
+        <button id="btnProfileCloseUser" type="button" aria-label="Back" class="w-10 h-10 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 text-amber-200 flex items-center justify-center transition active:scale-95">
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <h2 data-i18n="drawerProfile" class="absolute left-1/2 -translate-x-1/2 pointer-events-none text-sm font-black tracking-wide text-amber-300 whitespace-nowrap">ملفي الشخصي</h2>
-        <button id="btnToggleEditProfile" type="button" class="royal-pill w-10 h-10 rounded-xl text-amber-200 flex items-center justify-center transition active:scale-95" title="Edit">
+        <div class="text-center pointer-events-none">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-black tracking-[0.22em] text-amber-300/90 uppercase">
+            <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg>
+            <span>YHAREZ</span>
+          </div>
+          <h2 data-i18n="drawerProfile" class="text-[11px] font-bold text-slate-400 tracking-wide mt-0.5">ملفي الشخصي</h2>
+        </div>
+        <button id="btnToggleEditProfile" type="button" aria-label="Edit" class="w-10 h-10 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 text-amber-200 flex items-center justify-center transition active:scale-95" title="Edit">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
         </button>
       </div>
 
-      <!-- Hero Avatar + Username + Rank Pill (Pure Display — Editing is in Dedicated Screen) -->
-      <div class="flex flex-col items-center text-center pt-1 space-y-2.5">
-        <div class="relative w-24 h-24 rounded-full bg-slate-900 border-2 border-amber-400/75 overflow-hidden flex items-center justify-center shadow-2xl">
-          <img id="profileAvatarImg" alt="" onerror="this.classList.add('hidden');var s=document.getElementById('profileAvatarSvg');if(s)s.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
-          <svg id="profileAvatarSvg" class="w-10 h-10 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-        </div>
-        <div>
-          <div id="profileDisplayName" class="text-xl font-black text-slate-50 tracking-tight">لاعب Yharez</div>
-          <div id="profileDisplayEmail" class="hidden"></div>
-          <div class="flex flex-wrap items-center justify-center gap-1.5 mt-1.5">
-            <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span id="profileRankTitle">جندي</span>
+      <!-- Horizontal Hero Identity Card (Octagonal Frame + Luxury Rating) -->
+      <div class="yh-bento-hero rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="relative w-16 h-16 shrink-0">
+              <div class="yh-oct-ring w-full h-full">
+                <div class="yh-oct-inner">
+                  <img id="profileAvatarImg" alt="" onerror="this.classList.add('hidden');var ic=document.getElementById('profileAvatarInit');if(ic)ic.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
+                  <span id="profileAvatarInit" class="text-2xl font-black text-amber-200 tracking-tight">Y</span>
+                  <svg id="profileAvatarSvg" class="hidden w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                </div>
+              </div>
+              <span id="profileSelfStatusDot" class="absolute -bottom-0.5 -end-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0b1222]"></span>
             </div>
-            <button id="btnCopyPlayerId" type="button" dir="ltr" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-amber-400/35 text-[11px] font-black text-amber-200 tracking-wider transition active:scale-95" title="نسخ معرف اللاعب الدائم">
-              <span class="text-slate-400 font-bold">ID:</span>
-              <span id="profilePlayerIdVal">YH-000000</span>
-              <svg class="w-3 h-3 text-amber-300/90 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
+            <div class="min-w-0 flex-1 text-start">
+              <div id="profileDisplayName" class="text-base font-black text-slate-50 truncate tracking-tight">لاعب Yharez</div>
+              <div id="profileDisplayEmail" class="hidden"></div>
+              <div id="profileRankTitle" class="text-xs font-extrabold text-amber-300/90 mt-0.5 truncate">جندي</div>
+              <button id="btnCopyPlayerId" type="button" dir="ltr" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-[10px] font-mono font-bold text-slate-300 hover:text-amber-200 transition active:scale-95" title="Copy Player ID">
+                <span id="profilePlayerIdVal">YH-000000</span>
+                <svg class="w-2.5 h-2.5 text-amber-300/85 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="text-end shrink-0 ps-2 border-s border-slate-800/80">
+            <div id="profileElo" class="text-2xl font-black text-slate-50 tabular-nums leading-none">1000</div>
+            <div data-i18n="ratingUnit" class="text-[10px] font-extrabold text-amber-300/80 uppercase tracking-wider mt-1">جير</div>
           </div>
         </div>
-        <p id="profileSavedToast" class="hidden text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 rounded-full px-3.5 py-1"></p>
+        <p id="profileSavedToast" class="hidden mt-2.5 text-[11px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 rounded-xl px-3 py-1 text-center"></p>
       </div>
 
-      <!-- Ger Rating Hero Card + Rank Progress Bar -->
-      <div class="royal-card rounded-2xl p-4 space-y-3">
-        <div class="flex items-end justify-between">
-          <div>
-            <div data-i18n="ratingUnit" class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">جير</div>
-            <div id="profileElo" class="text-3xl font-black text-amber-300 leading-none mt-0.5">1000</div>
+      <!-- Connected Rank Journey Timeline (Zeigarnik Progression) -->
+      <div class="px-1 space-y-2">
+        <div class="relative flex items-center justify-between">
+          <div class="absolute inset-x-3 top-1/2 -translate-y-1/2 h-[2px] bg-slate-800 rounded-full overflow-hidden">
+            <div id="rankProgressBar" class="h-full bg-gradient-to-r rtl:bg-gradient-to-l from-amber-500 to-amber-300 transition-all duration-500" style="width: 50%"></div>
           </div>
-          <div class="text-end">
-            <div id="profileWinRate" class="text-xs font-black text-emerald-300">0%</div>
+          <div class="relative z-10 w-5 h-5 yh-oct-tile bg-slate-900 border border-slate-700 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span></div>
+          <div class="relative z-10 w-8 h-8 yh-oct-ring shadow-[0_0_16px_rgba(226,184,87,0.35)]"><div class="yh-oct-inner"><span class="w-2.5 h-2.5 yh-oct-tile bg-amber-300"></span></div></div>
+          <div class="relative z-10 w-5 h-5 yh-oct-tile bg-slate-950 border border-slate-800 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span></div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] font-bold gap-2">
+          <span id="profileJourneyPrev" class="text-slate-500 truncate max-w-[30%]">—</span>
+          <span id="profileJourneyCurr" class="text-amber-300 font-black truncate">جندي</span>
+          <span id="profileJourneyNext" class="text-slate-400 truncate max-w-[38%] text-end">—</span>
+        </div>
+      </div>
+
+      <!-- Golden-Ratio Asymmetric Bento Grid (Rating Trend 60% + Battle Record 40%) -->
+      <div class="grid grid-cols-12 gap-3">
+        <!-- Rating Trend Card -->
+        <div class="col-span-7 yh-bento-card rounded-2xl p-3.5 flex flex-col justify-between space-y-2">
+          <div class="flex items-center justify-between gap-1">
+            <span data-i18n="gerChartTitle" class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider truncate">تطور تصنيف جير</span>
+            <span id="gerChartDelta" dir="ltr" class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 shrink-0">+0</span>
+          </div>
+          <svg id="gerSparkline" viewBox="0 0 300 84" class="w-full h-20 overflow-visible"></svg>
+          <div id="gerChartRange" class="text-[10px] font-mono font-bold text-slate-400 truncate">1000</div>
+        </div>
+
+        <!-- Vertical Battle Record Card -->
+        <div class="col-span-5 yh-bento-card rounded-2xl p-3.5 flex flex-col justify-between space-y-2.5">
+          <div id="profileBattlesTitle" class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">المباريات</div>
+          <div class="space-y-2">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-black">
+                <span id="statWins" class="text-slate-100 tabular-nums">0</span>
+                <span data-i18n="wins" class="text-[9.5px] font-bold text-emerald-400">انتصارات</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-900 mt-1 overflow-hidden"><div id="statWinsBar" class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-black">
+                <span id="statLosses" class="text-slate-100 tabular-nums">0</span>
+                <span data-i18n="losses" class="text-[9.5px] font-bold text-rose-400">خسارات</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-900 mt-1 overflow-hidden"><div id="statLossesBar" class="h-full rounded-full bg-rose-400 transition-all duration-500" style="width: 0%"></div></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-black">
+                <span id="statDraws" class="text-slate-100 tabular-nums">0</span>
+                <span data-i18n="draws" class="text-[9.5px] font-bold text-slate-400">تعادل</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-900 mt-1 overflow-hidden"><div id="statDrawsBar" class="h-full rounded-full bg-slate-400 transition-all duration-500" style="width: 0%"></div></div>
+            </div>
+          </div>
+          <div class="pt-1 border-t border-slate-800/80 flex items-center justify-between">
+            <span id="profileWinRate" class="text-xs font-black text-amber-300 tabular-nums">0%</span>
+            <span id="profileWinRateLbl" class="text-[9px] font-bold text-slate-500 uppercase">WR</span>
           </div>
         </div>
-        <div class="w-full h-2 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
-          <div id="rankProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-500" style="width: 20%"></div>
-        </div>
       </div>
 
-      <!-- 3-Column Match Statistics -->
-      <div class="grid grid-cols-3 gap-2.5 text-center">
-        <div class="royal-card rounded-2xl py-3">
-          <div id="statWins" class="text-xl font-black text-emerald-400">0</div>
-          <div data-i18n="wins" class="text-[11px] text-slate-400 font-bold mt-0.5">انتصارات</div>
+      <!-- Honors & Trophies Octagonal Strip -->
+      <div id="achievementsSection" class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <span data-i18n="achTitle" class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">الأوسمة</span>
+          <span id="profileAchCount" class="text-[10px] font-bold text-amber-300/80 tabular-nums">0/6</span>
         </div>
-        <div class="royal-card rounded-2xl py-3">
-          <div id="statLosses" class="text-xl font-black text-rose-400">0</div>
-          <div data-i18n="losses" class="text-[11px] text-slate-400 font-bold mt-0.5">خسارات</div>
-        </div>
-        <div class="royal-card rounded-2xl py-3">
-          <div id="statDraws" class="text-xl font-black text-amber-300">0</div>
-          <div data-i18n="draws" class="text-[11px] text-slate-400 font-bold mt-0.5">تعادل</div>
-        </div>
-      </div>
-
-      <!-- Full-Width Ger Progression Area Chart Card -->
-      <div class="royal-card rounded-2xl p-4 space-y-2">
-        <div class="flex items-center justify-between">
-          <span data-i18n="gerChartTitle" class="text-xs font-extrabold text-slate-200">تطور تصنيف جير</span>
-          <span id="gerChartRange" class="text-[10px] font-mono font-bold text-slate-400">1000</span>
-        </div>
-        <svg id="gerSparkline" viewBox="0 0 300 84" class="w-full h-24 overflow-visible"></svg>
-      </div>
-
-      <!-- Achievements Card -->
-      <div id="achievementsSection" class="royal-card rounded-2xl p-4 space-y-2.5">
-        <div data-i18n="achTitle" class="text-xs font-extrabold text-slate-200">الأوسمة</div>
-        <div id="profileAchievements" class="flex flex-wrap gap-2"></div>
+        <div id="profileAchievements" class="grid grid-cols-3 gap-2"></div>
       </div>
 
       <!-- Sign Out Footer -->
       <div class="pt-2 mt-auto">
-        <button type="button" id="btnProfileSignOut" data-i18n="signOut" class="w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 font-extrabold text-xs py-3 rounded-2xl transition">تسجيل الخروج</button>
+        <button type="button" id="btnProfileSignOut" data-i18n="signOut" class="w-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-400/25 font-extrabold text-xs py-3 rounded-2xl transition active:scale-[0.99]">تسجيل الخروج</button>
       </div>
     </div>
 
     <!-- Dedicated Full-Screen Edit Profile Page -->
-    <div id="profileEditView" class="hidden min-h-screen w-full max-w-md mx-auto px-4 pt-4 pb-10 flex flex-col gap-6">
-      <div class="relative flex items-center justify-between">
-        <button id="btnEditProfileBack" type="button" class="royal-pill h-10 px-3 rounded-xl text-amber-200 flex items-center gap-2 text-xs font-extrabold transition active:scale-95">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          <span data-i18n="backHome">رجوع</span>
+    <div id="profileEditView" style="padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: max(2rem, env(safe-area-inset-bottom));" class="hidden min-h-screen w-full max-w-md mx-auto px-4 yh-geo-header flex flex-col gap-6">
+      <div class="relative flex items-center justify-between pt-1">
+        <button id="btnEditProfileBack" type="button" aria-label="Back" class="w-10 h-10 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 text-amber-200 flex items-center justify-center transition active:scale-95">
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         </button>
         <h2 data-i18n="editProfileTitle" class="absolute left-1/2 -translate-x-1/2 pointer-events-none text-sm font-black tracking-wide text-amber-300 whitespace-nowrap">تعديل البروفايل</h2>
         <div class="w-10"></div>
       </div>
 
       <div class="flex flex-col items-center text-center pt-4 space-y-3">
-        <button id="btnUploadAvatar" type="button" class="relative w-28 h-28 rounded-full bg-slate-900 border-2 border-amber-400/80 overflow-hidden flex items-center justify-center shadow-2xl transition active:scale-95">
-          <img id="editAvatarImg" alt="" class="hidden w-full h-full object-cover" />
-          <svg id="editAvatarSvg" class="w-12 h-12 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-          <span class="absolute bottom-1 end-1 w-8 h-8 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-lg">
+        <button id="btnUploadAvatar" type="button" class="relative w-28 h-28 flex items-center justify-center transition active:scale-95">
+          <div class="yh-oct-ring w-full h-full">
+            <div class="yh-oct-inner">
+              <img id="editAvatarImg" alt="" onerror="this.classList.add('hidden');var es=document.getElementById('editAvatarSvg');if(es)es.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
+              <svg id="editAvatarSvg" class="w-12 h-12 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </div>
+          </div>
+          <span class="absolute bottom-0 end-0 w-8 h-8 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-lg ring-2 ring-[#070b14]">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
           </span>
         </button>
         <button id="btnChangePhotoBtn" type="button" data-i18n="changePhotoBtn" class="royal-pill px-4 py-2 rounded-xl text-xs font-extrabold text-amber-200 transition active:scale-95">تغيير الصورة</button>
       </div>
 
-      <div class="royal-card rounded-2xl p-4 space-y-3">
-        <label for="editUsernameInput" data-i18n="usernameLabel" class="block text-xs font-extrabold text-slate-200">الاسم المستعار</label>
-        <input id="editUsernameInput" type="text" maxlength="14" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="w-full bg-slate-950 border border-amber-400/40 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
+      <div class="yh-bento-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <label for="editUsernameInput" data-i18n="usernameLabel" class="block text-xs font-extrabold text-slate-200">الاسم المستعار</label>
+          <span id="editNameLockedBadge" class="hidden inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/35">
+            <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="editNameLockedBadgeTxt">مثبّت نهائياً</span>
+          </span>
+        </div>
+        <input id="editUsernameInput" type="text" maxlength="14" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="w-full bg-slate-950 border border-amber-400/40 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-100 focus:outline-none focus:border-amber-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:border-slate-700/80" />
+        <p id="editNameLockNote" class="hidden text-[11px] font-bold text-slate-400 leading-relaxed">لا يمكن تغيير الاسم بعد اختياره أول مرة. يمكنك تغيير الصورة الشخصية فقط.</p>
         <p id="usernameSaveMsg" class="hidden text-xs font-bold text-rose-400"></p>
       </div>
 
@@ -997,34 +1083,104 @@
   </div>
 
   <!-- Inspect Opponent Modal -->
-  <div id="inspectOpponentModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[75] flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-slate-900 border border-amber-400/45 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
-      <div class="relative w-16 h-16 mx-auto">
-        <div class="w-full h-full rounded-full bg-amber-500/15 border-2 border-amber-400/60 text-amber-300 font-black text-xl flex items-center justify-center overflow-hidden" id="inspOppAvatar">?</div>
-        <span id="inspOppStatusDot" class="absolute bottom-0 end-0 w-3.5 h-3.5 rounded-full bg-slate-500 ring-2 ring-slate-900"></span>
-      </div>
-      <div class="space-y-1">
-        <div class="flex items-center justify-center gap-1.5">
-          <span id="inspOppRankIcon" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">I</span>
-          <h2 id="inspOppName" class="text-base font-black text-amber-200 truncate max-w-[200px]">الخصم</h2>
+  <!-- Full-Screen Redesigned Opponent Profile Page (Yharez Signature Octagonal + Bento) -->
+  <div id="inspectOpponentModal" class="hidden fixed inset-0 yharez-home-bg z-[75] overflow-y-auto">
+    <div style="padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));" class="min-h-screen w-full max-w-md mx-auto px-4 yh-geo-header flex flex-col gap-4">
+      <!-- Top Header -->
+      <div class="relative flex items-center justify-between pt-1">
+        <button id="btnCloseInspectOpp" type="button" aria-label="Back" class="w-10 h-10 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 text-amber-200 flex items-center justify-center transition active:scale-95">
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="text-center pointer-events-none">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-black tracking-[0.22em] text-amber-300/90 uppercase">
+            <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg>
+            <span id="inspOppPageTitle">ملف اللاعب</span>
+          </div>
+          <div class="text-[10px] font-bold text-slate-500 tracking-widest uppercase mt-0.5">YHAREZ</div>
         </div>
-        <div id="inspOppTier" class="text-[11px] font-bold text-slate-400">1000 جير</div>
-        <div class="flex items-center justify-center gap-1.5 flex-wrap pt-0.5">
-          <span id="inspOppStatusText" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-400 border border-slate-700/70">غير متصل</span>
-          <button id="inspOppIdBtn" type="button" dir="ltr" class="hidden inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-950/80 border border-amber-400/30 text-amber-200/90 hover:border-amber-400/60 transition active:scale-95" title="Copy ID">
-            <span id="inspOppIdVal">YH-000000</span>
-          </button>
+        <div class="w-10"></div>
+      </div>
+
+      <!-- Duelist Hero Card -->
+      <div class="yh-bento-hero rounded-2xl p-4">
+        <div class="flex items-center gap-3.5">
+          <div class="relative w-16 h-16 shrink-0">
+            <div class="yh-oct-ring w-full h-full">
+              <div id="inspOppAvatar" class="yh-oct-inner text-amber-200 font-black text-2xl">?</div>
+            </div>
+            <span id="inspOppStatusDot" class="absolute -bottom-0.5 -end-0.5 w-3.5 h-3.5 rounded-full bg-slate-500 ring-2 ring-[#0b1222]"></span>
+          </div>
+          <div class="min-w-0 flex-1 text-start">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="inspOppName" class="text-base font-black text-slate-50 truncate max-w-[175px]">الخصم</h2>
+              <span id="inspOppStatusText" class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-400 border border-slate-700/70 shrink-0">غير متصل</span>
+            </div>
+            <div id="inspOppTier" class="text-xs font-extrabold text-amber-300/90 mt-0.5">1000 جير</div>
+            <button id="inspOppIdBtn" type="button" dir="ltr" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-[10px] font-mono font-bold text-slate-300 hover:text-amber-200 transition active:scale-95" title="Copy ID">
+              <span id="inspOppIdVal">YH-000000</span>
+              <svg class="w-2.5 h-2.5 text-amber-300/85 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
         </div>
       </div>
-      <div class="grid grid-cols-3 gap-2 text-center">
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl py-1.5"><div id="inspOppW" class="text-sm font-black text-emerald-400">0</div><div data-i18n="wins" class="text-[9px] text-slate-400">انتصارات</div></div>
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl py-1.5"><div id="inspOppL" class="text-sm font-black text-rose-400">0</div><div data-i18n="losses" class="text-[9px] text-slate-400">خسارات</div></div>
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl py-1.5"><div id="inspOppD" class="text-sm font-black text-amber-300">0</div><div data-i18n="draws" class="text-[9px] text-slate-400">تعادل</div></div>
+
+      <!-- 2-Column Bento Matrix: Win-Rate Donut Ring + Rank Ladder -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Win Rate Split Ring Card -->
+        <div class="yh-bento-card rounded-2xl p-3.5 flex flex-col items-center justify-between text-center space-y-2">
+          <div id="inspOppWrTitle" class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider w-full text-start">نسبة الفوز</div>
+          <div class="relative w-24 h-24 flex items-center justify-center">
+            <svg id="inspOppWrRing" viewBox="0 0 88 88" class="w-full h-full -rotate-90">
+              <circle cx="44" cy="44" r="34" fill="none" stroke="#1e293b" stroke-width="7"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="inspOppWrPct" class="text-lg font-black text-slate-50 tabular-nums leading-none">0%</span>
+              <span id="inspOppTotalGames" class="text-[9.5px] font-bold text-slate-400 mt-1">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Ger & Global Rank Card -->
+        <div class="yh-bento-card rounded-2xl p-3.5 flex flex-col justify-between space-y-2">
+          <div id="inspOppLadderTitle" class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">التصنيف</div>
+          <div>
+            <div id="inspOppGerBig" class="text-2xl font-black text-amber-300 tabular-nums leading-none">1000</div>
+            <div id="inspOppGlobalRank" class="text-[11px] font-bold text-slate-400 mt-1">—</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+              <div id="inspOppRankBar" class="h-full rounded-full bg-gradient-to-r rtl:bg-gradient-to-l from-amber-500 to-amber-300 transition-all duration-500" style="width: 10%"></div>
+            </div>
+            <div id="inspOppNextHint" class="text-[9.5px] font-bold text-slate-400 truncate">—</div>
+          </div>
+        </div>
       </div>
-      <p id="inspOppFeedback" class="hidden text-[11px] font-bold text-emerald-300"></p>
-      <div class="flex gap-2">
-        <button id="btnAddOppFriend" type="button" data-i18n="addFriendReqBtn" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">طلب صداقة</button>
-        <button id="btnCloseInspectOpp" type="button" data-i18n="close" class="px-4 bg-slate-800 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700">إغلاق</button>
+
+      <!-- Unified Battle Record Strip -->
+      <div class="yh-bento-card rounded-2xl py-3 px-2 grid grid-cols-3 divide-x divide-slate-800/80 rtl:divide-x-reverse text-center">
+        <div>
+          <div id="inspOppW" class="text-lg font-black text-emerald-400 tabular-nums">0</div>
+          <div data-i18n="wins" class="text-[10px] font-bold text-slate-400 mt-0.5">انتصارات</div>
+        </div>
+        <div>
+          <div id="inspOppL" class="text-lg font-black text-rose-400 tabular-nums">0</div>
+          <div data-i18n="losses" class="text-[10px] font-bold text-slate-400 mt-0.5">خسارات</div>
+        </div>
+        <div>
+          <div id="inspOppD" class="text-lg font-black text-slate-200 tabular-nums">0</div>
+          <div data-i18n="draws" class="text-[10px] font-bold text-slate-400 mt-0.5">تعادل</div>
+        </div>
+      </div>
+
+      <p id="inspOppFeedback" class="hidden text-xs font-bold text-emerald-300 text-center bg-slate-900/90 border border-slate-800 rounded-xl py-2 px-3"></p>
+
+      <!-- Bottom Thumb-Zone Action Dock (Fitts's Law) -->
+      <div id="inspOppActionDock" class="mt-auto pt-3 flex items-center gap-2.5">
+        <button id="btnChallengeOpp" type="button" class="flex-1 gold-cta text-slate-950 font-black text-xs py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.98]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4"/><path d="M7 17l-3 3"/><path d="M3 19l2 2"/></svg>
+          <span id="btnChallengeOppLabel">تحدي</span>
+        </button>
+        <button id="btnAddOppFriend" type="button" data-i18n="addFriendReqBtn" class="flex-1 bg-slate-900/90 hover:bg-slate-800 text-amber-200 border border-amber-400/35 font-black text-xs py-3.5 px-4 rounded-2xl transition active:scale-[0.98]">طلب صداقة</button>
       </div>
     </div>
   </div>
@@ -3545,19 +3701,31 @@
       if (!fbReady || !fbDb || !currentUser || !currentUser.uid) return;
       try {
         const uRef = fbDb.ref('users/' + currentUser.uid);
+        const isNowOnline = (typeof navigator === 'undefined' || navigator.onLine !== false);
+        const safeHist = Array.isArray(currentUser.gerHistory)
+          ? currentUser.gerHistory.filter(v => typeof v === 'number' && Number.isFinite(v)).slice(-20)
+          : [1000, currentUser.elo || 1000];
+        const safeAch = Array.isArray(currentUser.achievements)
+          ? currentUser.achievements.filter(a => typeof a === 'string')
+          : [];
         uRef.update({
           name: currentUser.name || 'Player',
           email: null,
           photo: currentUser.photo || null,
           setupDone: !!currentUser.setupDone,
+          nameLocked: !!(currentUser.nameLocked || currentUser.setupDone),
           elo: currentUser.elo || 1000,
           wins: currentUser.wins || 0,
           losses: currentUser.losses || 0,
           draws: currentUser.draws || 0,
-          online: false,
+          winStreak: currentUser.winStreak || 0,
+          gerHistory: safeHist,
+          achievements: safeAch,
+          online: isNowOnline,
           lastSeen: firebase.database.ServerValue.TIMESTAMP
-        });
-        uRef.onDisconnect().update({ online: false });
+        }).catch(() => {});
+        uRef.onDisconnect().update({ online: false }).catch(() => {});
+        fbDb.ref('rooms/LEADERBOARD/' + currentUser.uid).onDisconnect().update({ online: false }).catch(() => {});
         const stablePid = ensurePermanentPlayerId(currentUser.uid, currentUser.playerId);
         if (stablePid) {
           currentUser.playerId = stablePid;
@@ -3572,7 +3740,7 @@
           wins: currentUser.wins || 0,
           losses: currentUser.losses || 0,
           draws: currentUser.draws || 0,
-          online: false
+          online: isNowOnline
         }).catch(() => {});
         if (stablePid) {
           const pidRef = fbDb.ref('rooms/PLAYER_IDS/' + stablePid);
@@ -3876,6 +4044,10 @@
         </div>`;
       }).join('');
 
+      const _inspOpen = document.getElementById('inspectOpponentModal');
+      if (_inspOpen && !_inspOpen.classList.contains('hidden') && typeof refreshInspectedOppFriendBtn === 'function') {
+        refreshInspectedOppFriendBtn();
+      }
       const rowsHtml = friendsList.length === 0 ? emptyHtml : buildRows();
       if (container) {
         container.innerHTML = rowsHtml;
@@ -3965,9 +4137,16 @@
           homeTopAvatarImg.classList.remove('hidden');
           homeTopAvatarSvg.classList.add('hidden');
           if (_topInitEl) _topInitEl.classList.add('hidden');
-          document.getElementById('profileAvatarImg').src = currentUser.photo;
-          document.getElementById('profileAvatarImg').classList.remove('hidden');
-          document.getElementById('profileAvatarSvg').classList.add('hidden');
+          const _pImg = document.getElementById('profileAvatarImg');
+          const _pSvg = document.getElementById('profileAvatarSvg');
+          const _sameBroken = (_pImg.getAttribute('src') === currentUser.photo && _pImg.complete && _pImg.naturalWidth === 0);
+          if (!_sameBroken) {
+            if (_pImg.getAttribute('src') !== currentUser.photo) _pImg.src = currentUser.photo;
+            _pImg.classList.remove('hidden');
+          } else {
+            _pImg.classList.add('hidden');
+          }
+          if (_pSvg) _pSvg.classList.add('hidden');
           const _habInit = (currentUser.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
           homeAuthBadge.innerHTML = `<img src="${escapeHtml(currentUser.photo)}" alt="" onerror="this.parentElement.textContent='${_habInit}'" class="w-full h-full object-cover"/>`;
         } else {
@@ -3986,7 +4165,9 @@
         homeAuthText.textContent = `${currentUser.name} • ${currentUser.elo} ${t ? t.ratingUnit : "جير"}`;
 
         authGuestView.classList.add('hidden');
-        authSignedInView.classList.remove('hidden');
+        const _pevCheck = document.getElementById('profileEditView');
+        const _isEditingProfile = Boolean(_pevCheck && !_pevCheck.classList.contains('hidden'));
+        if (!_isEditingProfile) authSignedInView.classList.remove('hidden');
         document.getElementById('profileDisplayName').textContent = currentUser.name;
         const emailEl = document.getElementById('profileDisplayEmail');
         if (emailEl) emailEl.textContent = '';
@@ -4337,7 +4518,6 @@
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30 shrink-0">${rk.icon}</span>
                 <span class="text-xs sm:text-sm font-black text-slate-100 truncate">${safeName}</span>
               </div>
               <div class="text-[11px] font-bold text-slate-400 mt-0.5 truncate">${rk.label} • <span class="text-amber-300">${p.elo || 1000} ${t.ratingUnit}</span></div>
@@ -4620,7 +4800,8 @@
         // Step 1: Check if another live player is already waiting in the queue (< 90s fresh)
         const qSnap = await queueRef.once('value');
         const q = qSnap.val();
-        const isFresh = q && q.code && q.hostUid && q.hostUid !== myUid && (Date.now() - (q.ts || 0) < 90000);
+        const _mmNow = Date.now() + (typeof fbServerTimeOffset === 'number' ? fbServerTimeOffset : 0);
+        const isFresh = q && q.code && q.hostUid && q.hostUid !== myUid && (_mmNow - (q.ts || 0) < 90000);
 
         if (isFresh) {
           const roomSnap = await fbDb.ref('rooms/' + q.code).once('value');
@@ -4670,9 +4851,9 @@
           hostUid: myUid,
           hostName: myName,
           hostElo: myElo,
-          ts: Date.now()
+          ts: firebase.database.ServerValue.TIMESTAMP
         });
-        queueRef.onDisconnect().remove();
+        queueRef.onDisconnect().remove().catch(() => {});
         mmQueueOwned = true;
 
         attachRoomListener(code, 'w');
@@ -4737,6 +4918,8 @@
           if (rVal && rVal.timeControl) selectedTimeControl = rVal.timeControl;
           onlineOpponentElo = (rVal && rVal.players && rVal.players.w && typeof rVal.players.w.elo === 'number') ? rVal.players.w.elo : 1000;
           onlineOpponentName = (rVal && rVal.players && rVal.players.w && rVal.players.w.name) ? rVal.players.w.name : '';
+          onlineOpponentUid = (rVal && rVal.players && rVal.players.w && rVal.players.w.uid) ? rVal.players.w.uid : null;
+          if (onlineOpponentUid && typeof fetchOnlineOpponentPhoto === 'function') fetchOnlineOpponentPhoto(onlineOpponentUid);
           onlineModal.classList.add('hidden');
           attachRoomListener(code, 'b');
           onlineOpponentJoined = true;
@@ -4760,6 +4943,7 @@
       if (pev) pev.classList.add('hidden');
       renderProfileUI();
       profileModal.classList.remove('hidden');
+      profileModal.scrollTop = 0;
     }
     document.getElementById('homeBtnAuth').addEventListener('click', openProfileModal);
     document.getElementById('homeBtnProfile').addEventListener('click', openProfileModal);
@@ -4769,12 +4953,63 @@
     const photoFileInput = document.getElementById('photoFileInput');
     const profileEditView = document.getElementById('profileEditView');
     let pendingEditPhoto = null;
+    let pendingEditPhotoChanged = false;
+
+    function getNameLockCopy() {
+      return {
+        ar: {
+          onbHint: 'تنبيه: الاسم يُختار مرة واحدة فقط ولا يمكن تغييره لاحقاً.',
+          badge: 'مثبّت نهائياً',
+          note: 'لا يمكن تغيير الاسم بعد اختياره أول مرة. يمكنك تغيير الصورة الشخصية فقط.',
+          photoSaved: 'تم حفظ الصورة الشخصية ✓'
+        },
+        en: {
+          onbHint: 'Note: Your username is permanent and cannot be changed later.',
+          badge: 'Permanent',
+          note: 'Your username is locked permanently. You can still update your profile photo.',
+          photoSaved: 'Profile photo saved ✓'
+        },
+        fr: {
+          onbHint: 'Note : Le pseudo est définitif et ne peut plus être modifié.',
+          badge: 'Définitif',
+          note: 'Votre pseudo est verrouillé définitivement. Vous pouvez changer uniquement votre photo.',
+          photoSaved: 'Photo de profil enregistrée ✓'
+        },
+        es: {
+          onbHint: 'Nota: El nombre es permanente y no se puede cambiar después.',
+          badge: 'Permanente',
+          note: 'Tu nombre está bloqueado permanentemente. Solo puedes cambiar tu foto de perfil.',
+          photoSaved: 'Foto de perfil guardada ✓'
+        }
+      }[currentLang] || {
+        onbHint: 'تنبيه: الاسم يُختار مرة واحدة فقط ولا يمكن تغييره لاحقاً.',
+        badge: 'مثبّت نهائياً',
+        note: 'لا يمكن تغيير الاسم بعد اختياره أول مرة. يمكنك تغيير الصورة الشخصية فقط.',
+        photoSaved: 'تم حفظ الصورة الشخصية ✓'
+      };
+    }
 
     function openEditProfileView() {
       if (!currentUser) return;
       pendingEditPhoto = currentUser.photo || null;
+      pendingEditPhotoChanged = false;
+      const isNameLocked = Boolean(currentUser.nameLocked || currentUser.setupDone);
+      const lockCopy = getNameLockCopy();
       const inp = document.getElementById('editUsernameInput');
-      if (inp) inp.value = currentUser.name || '';
+      if (inp) {
+        inp.value = currentUser.name || '';
+        inp.disabled = isNameLocked;
+        inp.readOnly = isNameLocked;
+      }
+      const badgeEl = document.getElementById('editNameLockedBadge');
+      const badgeTxt = document.getElementById('editNameLockedBadgeTxt');
+      const noteEl = document.getElementById('editNameLockNote');
+      if (badgeTxt) badgeTxt.textContent = lockCopy.badge;
+      if (badgeEl) badgeEl.classList.toggle('hidden', !isNameLocked);
+      if (noteEl) {
+        noteEl.textContent = lockCopy.note;
+        noteEl.classList.toggle('hidden', !isNameLocked);
+      }
       const msg = document.getElementById('usernameSaveMsg');
       if (msg) msg.classList.add('hidden');
       const ei = document.getElementById('editAvatarImg');
@@ -4792,6 +5027,7 @@
 
     function closeEditProfileView() {
       pendingEditPhoto = null;
+      pendingEditPhotoChanged = false;
       if (profileEditView) profileEditView.classList.add('hidden');
       if (currentUser) authSignedInView.classList.remove('hidden');
     }
@@ -4814,9 +5050,15 @@
       if (inp) inp.value = (currentUser.name && currentUser.name !== 'Player') ? currentUser.name : '';
       const img = document.getElementById('onbAvatarImg');
       const svg = document.getElementById('onbAvatarSvg');
-      if (currentUser.photo && img && svg) {
-        img.src = currentUser.photo; img.classList.remove('hidden'); svg.classList.add('hidden');
+      if (img && svg) {
+        if (currentUser.photo) {
+          img.src = currentUser.photo; img.classList.remove('hidden'); svg.classList.add('hidden');
+        } else {
+          img.removeAttribute('src'); img.classList.add('hidden'); svg.classList.remove('hidden');
+        }
       }
+      const onbHintTxt = document.getElementById('onbNameLockHintTxt');
+      if (onbHintTxt) onbHintTxt.textContent = getNameLockCopy().onbHint;
       document.getElementById('onbErrorMsg').classList.add('hidden');
       profileModal.classList.add('hidden');
       document.getElementById('onboardingScreen').classList.remove('hidden');
@@ -4850,7 +5092,10 @@
           if (err) { err.textContent = t.usernameErrShort; err.classList.remove('hidden'); }
           return;
         }
-        currentUser.name = clean;
+        if (!(currentUser.nameLocked && currentUser.name && currentUser.name !== 'Player')) {
+          currentUser.name = clean;
+        }
+        currentUser.nameLocked = true;
         currentUser.setupDone = true;
         delete currentUser.email;
         saveUserProfile();
@@ -4873,17 +5118,26 @@
         const t = I18N[currentLang];
         const inp = document.getElementById('editUsernameInput');
         const msg = document.getElementById('usernameSaveMsg');
-        const cleanName = sanitizeUsername(inp ? inp.value : '');
-        if (cleanName.length < 2) {
-          if (msg) {
-            msg.textContent = t.usernameErrShort;
-            msg.className = 'text-xs font-bold text-rose-400';
-            msg.classList.remove('hidden');
+        const isLocked = Boolean(currentUser.nameLocked || currentUser.setupDone);
+        if (!isLocked) {
+          const cleanName = sanitizeUsername(inp ? inp.value : '');
+          if (cleanName.length < 2) {
+            if (msg) {
+              msg.textContent = t.usernameErrShort;
+              msg.className = 'text-xs font-bold text-rose-400';
+              msg.classList.remove('hidden');
+            }
+            return;
           }
+          currentUser.name = cleanName;
+          currentUser.nameLocked = true;
+          currentUser.setupDone = true;
+        }
+        if (isLocked && !pendingEditPhotoChanged) {
+          closeEditProfileView();
           return;
         }
-        currentUser.name = cleanName;
-        if (pendingEditPhoto) currentUser.photo = pendingEditPhoto;
+        if (pendingEditPhoto && pendingEditPhotoChanged) currentUser.photo = pendingEditPhoto;
         delete currentUser.email;
         saveUserProfile();
         syncUserToFirebase();
@@ -4891,7 +5145,7 @@
         closeEditProfileView();
         const toast = document.getElementById('profileSavedToast');
         if (toast) {
-          toast.textContent = t.usernameSaved;
+          toast.textContent = isLocked ? getNameLockCopy().photoSaved : t.usernameSaved;
           toast.classList.remove('hidden');
           if (window._yharezProfToastTimer) clearTimeout(window._yharezProfToastTimer);
           window._yharezProfToastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2200);
@@ -4906,7 +5160,9 @@
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
+        img.onerror = () => {};
         img.onload = () => {
+          if (!currentUser || !img.width || !img.height) return;
           const c = document.createElement('canvas');
           c.width = 128; c.height = 128;
           const ctx2 = c.getContext('2d');
@@ -4917,6 +5173,7 @@
           const dataUrl = c.toDataURL('image/jpeg', 0.82);
           if (profileEditView && !profileEditView.classList.contains('hidden')) {
             pendingEditPhoto = dataUrl;
+            pendingEditPhotoChanged = true;
             const ei = document.getElementById('editAvatarImg');
             const es = document.getElementById('editAvatarSvg');
             if (ei && es) { ei.src = dataUrl; ei.classList.remove('hidden'); es.classList.add('hidden'); }
@@ -4941,45 +5198,73 @@
     if (fbReady && fbAuth) {
       fbAuth.onAuthStateChanged(async (user) => {
         if (!user) return;
-        const localPhoto = (currentUser && currentUser.uid === user.uid && currentUser.photo) ? currentUser.photo : null;
+        const sameLocal = (currentUser && currentUser.uid === user.uid) ? currentUser : null;
+        const localPhoto = (sameLocal && sameLocal.photo) ? sameLocal.photo : null;
         let profile = {
           uid: user.uid,
-          name: sanitizeUsername((currentUser && currentUser.uid === user.uid && currentUser.name) ? currentUser.name : (user.displayName || 'Player')) || 'Player',
+          name: sanitizeUsername((sameLocal && sameLocal.name) ? sameLocal.name : (user.displayName || window._yharezPendingEmailName || 'Player')) || 'Player',
           photo: localPhoto || user.photoURL || null,
-          elo: 1000, wins: 0, losses: 0, draws: 0
+          elo: (sameLocal && typeof sameLocal.elo === 'number') ? sameLocal.elo : 1000,
+          wins: (sameLocal && sameLocal.wins) || 0,
+          losses: (sameLocal && sameLocal.losses) || 0,
+          draws: (sameLocal && sameLocal.draws) || 0,
+          winStreak: (sameLocal && sameLocal.winStreak) || 0,
+          gerHistory: (sameLocal && Array.isArray(sameLocal.gerHistory)) ? sameLocal.gerHistory.slice(-20) : [1000],
+          achievements: (sameLocal && Array.isArray(sameLocal.achievements)) ? sameLocal.achievements.slice() : [],
+          nameLocked: Boolean(sameLocal && (sameLocal.nameLocked || sameLocal.setupDone))
         };
+        let dbReadFailed = false;
         try {
           const snap = await fbDb.ref('users/' + user.uid).once('value');
           const dbData = snap.val();
           if (dbData) {
-            profile.name = sanitizeUsername(dbData.name || profile.name) || 'Player';
+            const localCompletedOffline = Boolean(sameLocal && sameLocal.setupDone && !dbData.setupDone && sameLocal.name && sameLocal.name !== 'Player');
+            if (!localCompletedOffline) {
+              profile.name = sanitizeUsername(dbData.name || profile.name) || 'Player';
+            }
             if (dbData.photo) profile.photo = dbData.photo;
-            profile.elo = typeof dbData.elo === 'number' ? dbData.elo : 1000;
-            profile.wins = dbData.wins || 0;
-            profile.losses = dbData.losses || 0;
-            profile.draws = dbData.draws || 0;
+            profile.elo = typeof dbData.elo === 'number' ? dbData.elo : profile.elo;
+            profile.wins = typeof dbData.wins === 'number' ? dbData.wins : profile.wins;
+            profile.losses = typeof dbData.losses === 'number' ? dbData.losses : profile.losses;
+            profile.draws = typeof dbData.draws === 'number' ? dbData.draws : profile.draws;
+            profile.winStreak = typeof dbData.winStreak === 'number' ? dbData.winStreak : profile.winStreak;
+            if (Array.isArray(dbData.gerHistory) && dbData.gerHistory.length > 0) {
+              profile.gerHistory = dbData.gerHistory.filter(v => typeof v === 'number' && Number.isFinite(v)).slice(-20);
+            }
+            if (Array.isArray(dbData.achievements)) {
+              const mergedAch = new Set([...(profile.achievements || []), ...dbData.achievements.filter(a => typeof a === 'string')]);
+              profile.achievements = Array.from(mergedAch);
+            }
             profile.setupDone = !!dbData.setupDone;
+            profile.nameLocked = Boolean(dbData.nameLocked || dbData.setupDone || profile.nameLocked);
             if (dbData.playerId && /^YH-\d{6}$/.test(String(dbData.playerId))) {
               profile.playerId = String(dbData.playerId);
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          dbReadFailed = true;
+        }
         profile.playerId = ensurePermanentPlayerId(user.uid, profile.playerId);
-        if (currentUser && currentUser.uid === user.uid && currentUser.setupDone) profile.setupDone = true;
+        if (sameLocal && sameLocal.setupDone) profile.setupDone = true;
+        if (profile.setupDone) profile.nameLocked = true;
+        window._yharezPendingEmailName = null;
         currentUser = profile;
         saveUserProfile();
-        syncUserToFirebase();
+        if (!dbReadFailed) syncUserToFirebase();
         renderProfileUI();
-        if (!currentUser.setupDone) openOnboardingScreen();
+        if (!currentUser.setupDone && !dbReadFailed) openOnboardingScreen();
       });
     }
 
-    document.getElementById('btnDemoGoogleLogin').addEventListener('click', async () => {
+    const btnDemoGoogleLoginEl = document.getElementById('btnDemoGoogleLogin');
+    btnDemoGoogleLoginEl.addEventListener('click', async () => {
+      if (btnDemoGoogleLoginEl.disabled) return;
       showAuthError('');
       if (!fbReady || !fbAuth) {
         showAuthError((I18N[currentLang] || I18N.en).authErrNet);
         return;
       }
+      btnDemoGoogleLoginEl.disabled = true;
       try {
         const isNativeCap = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
         if (isNativeCap && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseAuthentication) {
@@ -5001,10 +5286,14 @@
         } else {
           showAuthError((I18N[currentLang] || I18N.en).authErrLogin + (err.message || err.code || ''));
         }
+      } finally {
+        btnDemoGoogleLoginEl.disabled = false;
       }
     });
 
-    document.getElementById('btnDemoEmailLogin').addEventListener('click', async () => {
+    const btnDemoEmailLoginEl = document.getElementById('btnDemoEmailLogin');
+    btnDemoEmailLoginEl.addEventListener('click', async () => {
+      if (btnDemoEmailLoginEl.disabled) return;
       showAuthError('');
       const nameVal = sanitizeUsername(document.getElementById('authNameInput').value) || 'Player';
       const emailVal = document.getElementById('authEmailInput').value.trim();
@@ -5017,30 +5306,40 @@
         showAuthError((I18N[currentLang] || I18N.en).authErrNet);
         return;
       }
+      btnDemoEmailLoginEl.disabled = true;
       try {
         await fbAuth.signInWithEmailAndPassword(emailVal, passVal);
         showAuthError('');
       } catch (err) {
         if (err && (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential')) {
           try {
+            window._yharezPendingEmailName = nameVal !== 'Player' ? nameVal : null;
             const cred2 = await fbAuth.createUserWithEmailAndPassword(emailVal, passVal);
             await cred2.user.updateProfile({ displayName: nameVal });
             showAuthError('');
           } catch (err2) {
+            window._yharezPendingEmailName = null;
             showAuthError((I18N[currentLang] || I18N.en).authErrCreate + (err2.message || err2.code || ''));
           }
         } else {
           showAuthError((I18N[currentLang] || I18N.en).authErrLogin + (err.message || err.code || ''));
         }
+      } finally {
+        btnDemoEmailLoginEl.disabled = false;
       }
     });
 
-    document.getElementById('btnProfileSignOut').addEventListener('click', async () => {
+    const btnProfileSignOutEl = document.getElementById('btnProfileSignOut');
+    btnProfileSignOutEl.addEventListener('click', async () => {
+      if (btnProfileSignOutEl.disabled) return;
+      btnProfileSignOutEl.disabled = true;
       try {
         if (fbReady && fbDb && currentUser && currentUser.uid) {
+          const outUid = currentUser.uid;
           await Promise.all([
-            fbDb.ref('rooms/ONLINE_USERS/' + currentUser.uid).remove().catch(() => {}),
-            fbDb.ref('users/' + currentUser.uid).update({ online: false }).catch(() => {})
+            fbDb.ref('rooms/ONLINE_USERS/' + outUid).remove().catch(() => {}),
+            fbDb.ref('users/' + outUid).update({ online: false }).catch(() => {}),
+            fbDb.ref('rooms/LEADERBOARD/' + outUid).update({ online: false }).catch(() => {})
           ]);
         }
         if (fbReady && fbAuth) await fbAuth.signOut();
@@ -5048,12 +5347,14 @@
           await window.Capacitor.Plugins.FirebaseAuthentication.signOut().catch(() => {});
         }
       } catch (e) {}
+      if (typeof detachSocialListeners === 'function') detachSocialListeners();
       detachOnlineRoom();
       pendingEditPhoto = null;
       if (profileEditView) profileEditView.classList.add('hidden');
       currentUser = null;
       saveUserProfile();
       renderProfileUI();
+      btnProfileSignOutEl.disabled = false;
     });
 
     // === Yharez Complete 4-Language i18n Engine (AR / EN / FR / ES + Auto-Detect) ===
@@ -5595,6 +5896,12 @@
       if (onbLangSel) onbLangSel.value = lang;
       const btnLangCycle = document.getElementById('btnLangCycle');
       if (btnLangCycle) btnLangCycle.textContent = lang.toUpperCase();
+      if (typeof getNameLockCopy === 'function') {
+        const lc = getNameLockCopy();
+        const oh = document.getElementById('onbNameLockHintTxt'); if (oh) oh.textContent = lc.onbHint;
+        const eb = document.getElementById('editNameLockedBadgeTxt'); if (eb) eb.textContent = lc.badge;
+        const en = document.getElementById('editNameLockNote'); if (en) en.textContent = lc.note;
+      }
 
       renderProfileUI();
     }
@@ -5736,6 +6043,7 @@
       if (!currentUser.achievements.includes(id)) {
         currentUser.achievements.push(id);
         saveUserProfile();
+        syncUserToFirebase();
       }
     }
     function trackMoveAchievements(move, promoAction) {
@@ -5754,37 +6062,108 @@
       } catch (e) { return false; }
     }
 
-    // Enhance Profile Render with Rank Tier, Sparkline & Achievements
+    // Enhance Profile Render with Yharez Signature Octagonal + Bento UI
     const origRenderProfileUI = renderProfileUI;
     renderProfileUI = function() {
       origRenderProfileUI();
       if (!currentUser) return;
-      const t = I18N[currentLang];
-      const ger = currentUser.elo || 1000;
+      const t = I18N[currentLang] || I18N.ar;
+      const ger = (typeof currentUser.elo === 'number' && Number.isFinite(currentUser.elo)) ? Math.max(0, Math.round(currentUser.elo)) : 1000;
       const rk = getGerRank(ger);
+
+      // Octagonal Monogram Initial (when no Google photo)
+      const pInitEl = document.getElementById('profileAvatarInit');
+      const pImgEl = document.getElementById('profileAvatarImg');
+      const pSvgEl = document.getElementById('profileAvatarSvg');
+      const pInitCh = (currentUser.name || 'Y').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'Y';
+      if (pInitEl) {
+        pInitEl.textContent = pInitCh;
+        const hasPhoto = Boolean(currentUser.photo && pImgEl && !pImgEl.classList.contains('hidden'));
+        pInitEl.classList.toggle('hidden', hasPhoto);
+        if (pSvgEl) pSvgEl.classList.add('hidden');
+      }
+
       const rTi = document.getElementById('profileRankTitle');
       const rWr = document.getElementById('profileWinRate');
       const rBar = document.getElementById('rankProgressBar');
       if (rTi) rTi.textContent = rk.label;
-      const tot = (currentUser.wins || 0) + (currentUser.losses || 0) + (currentUser.draws || 0);
-      if (rWr) rWr.textContent = tot > 0 ? `${Math.round(((currentUser.wins || 0) / tot) * 100)}% (${tot})` : '0%';
+
+      // Connected Rank Journey Nodes (Prev -> Current -> Next)
+      const prevMap = {
+        2000: t.rankVizier || 'وزير',
+        1650: t.rankCmdr || 'قائد',
+        1350: t.rankSayyaf || 'سياف',
+        1150: t.rankSoldier || 'جندي',
+        0: '—'
+      };
+      const jPrev = document.getElementById('profileJourneyPrev');
+      const jCurr = document.getElementById('profileJourneyCurr');
+      const jNext = document.getElementById('profileJourneyNext');
+      if (jPrev) jPrev.textContent = prevMap[rk.min] || '—';
+      if (jCurr) jCurr.textContent = rk.label;
       if (rk.next) {
-        const span = Math.max(1, rk.next - Math.max(900, rk.min));
-        const pct = Math.max(5, Math.min(100, ((ger - Math.max(900, rk.min)) / span) * 100));
-        if (rBar) rBar.style.width = `${pct.toFixed(1)}%`;
+        const baseMin = Math.max(900, rk.min || 0);
+        const span = Math.max(1, rk.next - baseMin);
+        const pct = Math.max(0, Math.min(100, ((ger - baseMin) / span) * 100));
+        const visualTrackPct = 50 + (pct / 100) * 50;
+        if (rBar) rBar.style.width = `${visualTrackPct.toFixed(1)}%`;
+        const rem = Math.max(0, rk.next - ger);
+        const remFmt = {
+          ar: `${rk.nextLabel} — باقي ${rem}`,
+          en: `${rk.nextLabel} — ${rem} left`,
+          fr: `${rk.nextLabel} — -${rem}`,
+          es: `${rk.nextLabel} — faltan ${rem}`
+        }[currentLang] || `${rk.nextLabel} — ${rem}`;
+        if (jNext) jNext.textContent = remFmt;
       } else {
         if (rBar) rBar.style.width = '100%';
+        const maxLbl = { ar: 'أعلى رتبة', en: 'Max Rank', fr: 'Rang max', es: 'Rango máx.' }[currentLang] || 'Max';
+        if (jNext) jNext.textContent = maxLbl;
       }
 
+      // Battle Record Micro-Bars + Win Rate
+      const wCnt = currentUser.wins || 0;
+      const lCnt = currentUser.losses || 0;
+      const dCnt = currentUser.draws || 0;
+      const tot = wCnt + lCnt + dCnt;
+      const wrPct = tot > 0 ? Math.round((wCnt / tot) * 100) : 0;
+      if (rWr) rWr.textContent = `${wrPct}%`;
+      const selfDot = document.getElementById('profileSelfStatusDot');
+      if (selfDot) {
+        const selfOn = (typeof navigator === 'undefined' || navigator.onLine !== false);
+        selfDot.className = `absolute -bottom-0.5 -end-0.5 w-3.5 h-3.5 rounded-full ${selfOn ? 'bg-emerald-400' : 'bg-slate-500'} ring-2 ring-[#0b1222]`;
+      }
+      const wrLbl = document.getElementById('profileWinRateLbl');
+      if (wrLbl) wrLbl.textContent = { ar: 'نسبة الفوز', en: 'WR', fr: 'Vict.', es: 'Vict.' }[currentLang] || 'WR';
+      const bTitle = document.getElementById('profileBattlesTitle');
+      if (bTitle) bTitle.textContent = { ar: 'المباريات', en: 'Battles', fr: 'Combats', es: 'Batallas' }[currentLang] || 'المباريات';
+      const maxBar = Math.max(1, wCnt, lCnt, dCnt);
+      const wb = document.getElementById('statWinsBar');
+      const lb = document.getElementById('statLossesBar');
+      const db = document.getElementById('statDrawsBar');
+      if (wb) wb.style.width = wCnt > 0 ? `${Math.max(12, Math.round((wCnt / maxBar) * 100))}%` : '0%';
+      if (lb) lb.style.width = lCnt > 0 ? `${Math.max(12, Math.round((lCnt / maxBar) * 100))}%` : '0%';
+      if (db) db.style.width = dCnt > 0 ? `${Math.max(12, Math.round((dCnt / maxBar) * 100))}%` : '0%';
+
+      // Rating Trend Curve + Delta Badge
       const svg = document.getElementById('gerSparkline');
       const rangeEl = document.getElementById('gerChartRange');
+      const deltaEl = document.getElementById('gerChartDelta');
       if (svg) {
-        const hist = (Array.isArray(currentUser.gerHistory) && currentUser.gerHistory.length >= 2)
-          ? currentUser.gerHistory : [1000, ger];
+        const cleanHist = Array.isArray(currentUser.gerHistory)
+          ? currentUser.gerHistory.filter(v => typeof v === 'number' && Number.isFinite(v)) : [];
+        const hist = cleanHist.length >= 2 ? cleanHist : [1000, ger];
+        const delta = hist[hist.length - 1] - hist[0];
+        if (deltaEl) {
+          deltaEl.textContent = (delta >= 0 ? '+' : '') + delta;
+          deltaEl.className = delta >= 0
+            ? 'text-[10px] font-black px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 shrink-0'
+            : 'text-[10px] font-black px-1.5 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-400/25 shrink-0';
+        }
         const lo = Math.min(...hist), hi = Math.max(...hist);
         const pad = Math.max(15, Math.round((hi - lo) * 0.25));
         const minG = lo - pad, maxG = hi + pad;
-        if (rangeEl) rangeEl.textContent = `${lo} - ${hi} ${t.ratingUnit}`;
+        if (rangeEl) rangeEl.textContent = `${lo} – ${hi} ${t.ratingUnit}`;
         const coords = hist.map((v, i) => {
           const x = (i / Math.max(1, hist.length - 1)) * 284 + 8;
           const y = 72 - ((v - minG) / Math.max(1, maxG - minG)) * 58;
@@ -5794,23 +6173,53 @@
         const areaPts = `8,74 ${linePts} 292,74`;
         const last = coords[coords.length - 1];
         svg.innerHTML = `
-          <defs><linearGradient id="gerAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02"/></linearGradient></defs>
-          <line x1="8" y1="16" x2="292" y2="16" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
-          <line x1="8" y1="45" x2="292" y2="45" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+          <defs><linearGradient id="gerAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2b857" stop-opacity="0.32"/><stop offset="100%" stop-color="#e2b857" stop-opacity="0.01"/></linearGradient></defs>
+          <line x1="8" y1="20" x2="292" y2="20" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="8" y1="47" x2="292" y2="47" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
           <line x1="8" y1="74" x2="292" y2="74" stroke="#1e293b" stroke-width="1"/>
           <polygon fill="url(#gerAreaGrad)" points="${areaPts}"/>
-          <polyline fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>
-          <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+          <polyline fill="none" stroke="#e2b857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>
+          <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4" fill="#e2b857" stroke="#090e1c" stroke-width="2"/>
         `;
       }
+
+      // Octagonal Honors & Trophies Grid
       const achBox = document.getElementById('profileAchievements');
       const achSec = document.getElementById('achievementsSection');
+      const achCnt = document.getElementById('profileAchCount');
       if (achBox) {
-        const list = Array.isArray(currentUser.achievements) ? currentUser.achievements : [];
-        if (achSec) achSec.classList.toggle('hidden', list.length === 0);
-        achBox.innerHTML = list.map(id => {
-          const m = ACH_META[id];
-          return m ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[11px] font-bold">${m.label}</span>` : '';
+        const unlocked = new Set(Array.isArray(currentUser.achievements) ? currentUser.achievements : []);
+        const allKeys = Object.keys(ACH_META);
+        if (achSec) achSec.classList.remove('hidden');
+        if (achCnt) achCnt.textContent = `${unlocked.size}/${allKeys.length}`;
+        const achLabels = {
+          first_win:      { ar: 'أول نصر', en: 'First Win', fr: '1ère victoire', es: '1ra victoria' },
+          vizier_slayer:  { ar: 'قاهر الوزير', en: 'Vizier Slayer', fr: 'Chasseur de Vizir', es: 'Cazador de Visir' },
+          standoff_break: { ar: 'كاسر الاشتباك', en: 'Standoff Break', fr: 'Briseur de duel', es: 'Rompe-duelo' },
+          wing_castle:    { ar: 'تبديل الجناح', en: 'Wing Castle', fr: "Roque d'aile", es: 'Enroque lateral' },
+          streak_3:       { ar: '3 انتصارات', en: '3x Streak', fr: 'Série x3', es: 'Racha x3' },
+          master_1500:    { ar: '+1500 جير', en: '1500+ Ger', fr: '1500+ Ger', es: '1500+ Ger' }
+        };
+        const achIcons = {
+          first_win: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/>',
+          vizier_slayer: '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>',
+          standoff_break: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+          wing_castle: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+          streak_3: '<polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/>',
+          master_1500: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>'
+        };
+        const lockSvg = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>';
+        achBox.innerHTML = allKeys.map(id => {
+          const isOn = unlocked.has(id);
+          const lbl = (achLabels[id] && achLabels[id][currentLang]) || ACH_META[id].label;
+          return `<div class="yh-bento-card rounded-xl p-2.5 flex flex-col items-center text-center gap-1.5 ${isOn ? 'border-amber-400/40' : 'opacity-55'}">
+            <div class="w-9 h-9 ${isOn ? 'yh-oct-ring' : 'yh-oct-tile bg-slate-900 border border-slate-800'} flex items-center justify-center">
+              <div class="${isOn ? 'yh-oct-inner' : 'w-full h-full flex items-center justify-center'}">
+                <svg class="w-4 h-4 ${isOn ? 'text-amber-300' : 'text-slate-500'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${isOn ? (achIcons[id] || achIcons.first_win) : lockSvg}</svg>
+              </div>
+            </div>
+            <span class="text-[9.5px] font-bold ${isOn ? 'text-amber-100' : 'text-slate-500'} leading-tight line-clamp-1">${escapeHtml(lbl)}</span>
+          </div>`;
         }).join('');
       }
     };
@@ -6028,12 +6437,12 @@
       const oppColor = myColor === 'w' ? 'b' : 'w';
 
       // Register presence & live spectate index
-      onlineRoomRef.child('presence/' + myColor).set(true);
-      onlineRoomRef.child('presence/' + myColor).onDisconnect().set(false);
+      onlineRoomRef.child('presence/' + myColor).set(true).catch(() => {});
+      onlineRoomRef.child('presence/' + myColor).onDisconnect().set(false).catch(() => {});
       if (myColor === 'w') {
         const liveRef = fbDb.ref('rooms/LIVE_MATCHES/' + code);
-        liveRef.set({ code, white: currentUser ? currentUser.name : 'White', tc: selectedTimeControl, ts: Date.now() }).catch(() => {});
-        liveRef.onDisconnect().remove();
+        liveRef.set({ code, white: currentUser ? currentUser.name : 'White', tc: selectedTimeControl, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+        liveRef.onDisconnect().remove().catch(() => {});
       }
       startMatchClock(selectedTimeControl);
 
@@ -6114,7 +6523,7 @@
     function sendMatchChat(txt) {
       const cleanTxt = stripEmojis(txt).trim().slice(0, 120);
       if (!cleanTxt || !onlineRoomRef || !currentUser || currentGameMode !== 'online' || !onlineMyColor) return;
-      onlineRoomRef.child('chat').push({ uid: currentUser.uid, name: currentUser.name, text: cleanTxt, ts: Date.now() }).catch(() => {});
+      onlineRoomRef.child('chat').push({ uid: currentUser.uid, name: currentUser.name, text: cleanTxt, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
     }
     const doSendChat = () => {
       const inp = document.getElementById('chatInput');
@@ -6158,6 +6567,33 @@
 
     // Universal Inspect Player Modal (Works for Live Match Opponent + Top 100 Leaderboard!)
     let inspectedPlayer = null;
+    function refreshInspectedOppFriendBtn() {
+      const addBtn = document.getElementById('btnAddOppFriend');
+      if (!addBtn || !inspectedPlayer || !inspectedPlayer.uid || !currentUser || currentUser.uid === inspectedPlayer.uid) return;
+      const t = I18N[currentLang] || I18N.ar;
+      const alreadyFriend = Boolean((friendsList || []).some(f => f.uid === inspectedPlayer.uid));
+      const hasIncomingReq = Boolean(typeof incomingFriendReqs !== 'undefined' && incomingFriendReqs.some(r => r.fromUid === inspectedPlayer.uid));
+      const alreadySent = Boolean(typeof sentFriendRequestUids !== 'undefined' && sentFriendRequestUids.has(inspectedPlayer.uid));
+      const sc = typeof getPlayerSearchCopy === 'function' ? getPlayerSearchCopy() : { alreadyFriend: 'صديقك ✓', sentBtn: 'تم الإرسال ✓' };
+      const acceptReqMap = { ar: 'قبول الصداقة ✓', en: 'Accept ✓', fr: 'Accepter ✓', es: 'Aceptar ✓' };
+      if (alreadyFriend) {
+        addBtn.disabled = true;
+        addBtn.textContent = sc.alreadyFriend;
+        addBtn.className = 'flex-1 bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-black text-xs py-3.5 px-4 rounded-2xl cursor-default';
+      } else if (hasIncomingReq) {
+        addBtn.disabled = false;
+        addBtn.textContent = acceptReqMap[currentLang] || acceptReqMap.ar;
+        addBtn.className = 'flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs py-3.5 px-4 rounded-2xl transition active:scale-[0.98]';
+      } else if (alreadySent) {
+        addBtn.disabled = true;
+        addBtn.textContent = sc.sentBtn;
+        addBtn.className = 'flex-1 bg-amber-500/15 border border-amber-400/35 text-amber-300 font-black text-xs py-3.5 px-4 rounded-2xl cursor-default';
+      } else {
+        addBtn.disabled = false;
+        addBtn.textContent = (t && t.addFriendReqBtn) ? t.addFriendReqBtn : 'طلب صداقة';
+        addBtn.className = 'flex-1 bg-slate-900/90 hover:bg-slate-800 text-amber-200 border border-amber-400/35 font-black text-xs py-3.5 px-4 rounded-2xl transition active:scale-[0.98]';
+      }
+    }
     async function openInspectPlayer(player) {
       if (!player || !player.name) return;
       inspectedPlayer = {
@@ -6175,7 +6611,6 @@
       } else {
         avEl.textContent = inspectedPlayer.name.charAt(0).toUpperCase();
       }
-      document.getElementById('inspOppRankIcon').textContent = rk.icon;
       document.getElementById('inspOppName').textContent = inspectedPlayer.name;
       const oppPid = inspectedPlayer.uid ? ensurePermanentPlayerId(inspectedPlayer.uid, player.playerId) : '';
       document.getElementById('inspOppTier').textContent = `${rk.label} • ${inspectedPlayer.elo} ${t.ratingUnit}`;
@@ -6190,75 +6625,125 @@
           idBtn.classList.add('hidden');
         }
       }
+      const inspCopy = {
+        ar: { page: 'ملف اللاعب', wr: 'نسبة الفوز', ladder: 'التصنيف', games: (n) => `${n} مباراة`, chal: 'تحدي', global: (r) => `#${r} عالمياً`, rem: (n, l) => `باقي ${n} لـ ${l}`, max: 'أعلى رتبة' },
+        en: { page: 'Player Profile', wr: 'Win Rate', ladder: 'Rank Ladder', games: (n) => `${n} games`, chal: 'Challenge', global: (r) => `#${r} Global`, rem: (n, l) => `${n} to ${l}`, max: 'Max Rank' },
+        fr: { page: 'Profil Joueur', wr: 'Victoires', ladder: 'Classement', games: (n) => `${n} parties`, chal: 'Défier', global: (r) => `#${r} Mondial`, rem: (n, l) => `-${n} → ${l}`, max: 'Rang max' },
+        es: { page: 'Perfil Jugador', wr: 'Victorias', ladder: 'Rango', games: (n) => `${n} partidas`, chal: 'Desafiar', global: (r) => `#${r} Global`, rem: (n, l) => `${n} para ${l}`, max: 'Rango máx.' }
+      }[currentLang] || { page: 'ملف اللاعب', wr: 'نسبة الفوز', ladder: 'التصنيف', games: (n) => `${n} مباراة`, chal: 'تحدي', global: (r) => `#${r} عالمياً`, rem: (n, l) => `باقي ${n} لـ ${l}`, max: 'أعلى رتبة' };
+
+      const setTxtI = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxtI('inspOppPageTitle', inspCopy.page);
+      setTxtI('inspOppWrTitle', inspCopy.wr);
+      setTxtI('inspOppLadderTitle', inspCopy.ladder);
+      setTxtI('btnChallengeOppLabel', inspCopy.chal);
+
+      function renderInspectedBentoStats(w, l, d, eloVal, globalRankNum) {
+        const hasStats = (typeof w === 'number' || typeof l === 'number' || typeof d === 'number');
+        const safeW = typeof w === 'number' ? w : 0;
+        const safeL = typeof l === 'number' ? l : 0;
+        const safeD = typeof d === 'number' ? d : 0;
+        const tot = safeW + safeL + safeD;
+        const wr = tot > 0 ? Math.round((safeW / tot) * 100) : 0;
+        setTxtI('inspOppW', typeof w === 'number' ? w : '—');
+        setTxtI('inspOppL', typeof l === 'number' ? l : '—');
+        setTxtI('inspOppD', typeof d === 'number' ? d : '—');
+        setTxtI('inspOppWrPct', hasStats ? `${wr}%` : '—');
+        setTxtI('inspOppTotalGames', hasStats ? inspCopy.games(tot) : '—');
+        const ringEl = document.getElementById('inspOppWrRing');
+        if (ringEl) {
+          const C = 2 * Math.PI * 34;
+          if (!hasStats || tot === 0) {
+            ringEl.innerHTML = `<circle cx="44" cy="44" r="34" fill="none" stroke="#1e293b" stroke-width="7"/>`;
+          } else {
+            const wLen = (safeW / tot) * C;
+            const lLen = (safeL / tot) * C;
+            const dLen = (safeD / tot) * C;
+            const segs = (wLen > 0 ? 1 : 0) + (lLen > 0 ? 1 : 0) + (dLen > 0 ? 1 : 0);
+            const cap = segs === 1 ? 'round' : 'butt';
+            ringEl.innerHTML = `
+              <circle cx="44" cy="44" r="34" fill="none" stroke="#1e293b" stroke-width="7"/>
+              ${wLen > 0 ? `<circle cx="44" cy="44" r="34" fill="none" stroke="#34d399" stroke-width="7" stroke-dasharray="${wLen.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="0" stroke-linecap="${cap}"/>` : ''}
+              ${lLen > 0 ? `<circle cx="44" cy="44" r="34" fill="none" stroke="#fb7185" stroke-width="7" stroke-dasharray="${lLen.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-wLen).toFixed(1)}" stroke-linecap="${cap}"/>` : ''}
+              ${dLen > 0 ? `<circle cx="44" cy="44" r="34" fill="none" stroke="#94a3b8" stroke-width="7" stroke-dasharray="${dLen.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-(wLen + lLen)).toFixed(1)}" stroke-linecap="${cap}"/>` : ''}
+            `;
+          }
+        }
+        const safeElo = (typeof eloVal === 'number' && Number.isFinite(eloVal)) ? Math.max(0, Math.round(eloVal)) : 1000;
+        const rkObj = getGerRank(safeElo);
+        setTxtI('inspOppGerBig', `${safeElo} ${t.ratingUnit}`);
+        setTxtI('inspOppGlobalRank', globalRankNum ? inspCopy.global(globalRankNum) : rkObj.label);
+        const barEl = document.getElementById('inspOppRankBar');
+        if (rkObj.next) {
+          const baseMin = Math.max(900, rkObj.min || 0);
+          const pct = Math.max(4, Math.min(100, ((safeElo - baseMin) / Math.max(1, rkObj.next - baseMin)) * 100));
+          if (barEl) barEl.style.width = `${pct.toFixed(1)}%`;
+          setTxtI('inspOppNextHint', inspCopy.rem(Math.max(0, rkObj.next - safeElo), rkObj.nextLabel));
+        } else {
+          if (barEl) barEl.style.width = '100%';
+          setTxtI('inspOppNextHint', inspCopy.max);
+        }
+      }
+
       const isLiveOnline = Boolean(inspectedPlayer.uid && window._yharezOnlineMap && window._yharezOnlineMap[inspectedPlayer.uid]);
       const stDot = document.getElementById('inspOppStatusDot');
       const stTxt = document.getElementById('inspOppStatusText');
       const statusCopy = {
         ar: { on: 'متصل الآن', off: 'غير متصل' },
-        en: { on: 'Online now', off: 'Offline' },
+        en: { on: 'Online', off: 'Offline' },
         fr: { on: 'En ligne', off: 'Hors ligne' },
         es: { on: 'En línea', off: 'Desconectado' }
       }[currentLang] || { on: 'متصل الآن', off: 'غير متصل' };
-      if (stDot) stDot.className = `absolute bottom-0 end-0 w-3.5 h-3.5 rounded-full ${isLiveOnline ? 'bg-emerald-400' : 'bg-slate-500'} ring-2 ring-slate-900`;
+      if (stDot) stDot.className = `absolute -bottom-0.5 -end-0.5 w-3.5 h-3.5 rounded-full ${isLiveOnline ? 'bg-emerald-400' : 'bg-slate-500'} ring-2 ring-[#0b1222]`;
       if (stTxt) {
         stTxt.textContent = isLiveOnline ? statusCopy.on : statusCopy.off;
         stTxt.className = isLiveOnline
-          ? 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35'
-          : 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-400 border border-slate-700/70';
+          ? 'text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shrink-0'
+          : 'text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-400 border border-slate-700/70 shrink-0';
       }
       document.getElementById('inspOppFeedback').classList.add('hidden');
-      document.getElementById('inspOppW').textContent = typeof player.wins === 'number' ? player.wins : '—';
-      document.getElementById('inspOppL').textContent = typeof player.losses === 'number' ? player.losses : '—';
-      document.getElementById('inspOppD').textContent = typeof player.draws === 'number' ? player.draws : '—';
+      renderInspectedBentoStats(player.wins, player.losses, player.draws, inspectedPlayer.elo, null);
 
-      // Hide or update Add Friend button if inspecting yourself, guest, existing friend, or already sent
+      // Hide or update Challenge + Add Friend buttons if inspecting yourself or guest
       const addBtn = document.getElementById('btnAddOppFriend');
-      const closeBtn = document.getElementById('btnCloseInspectOpp');
+      const chalBtn = document.getElementById('btnChallengeOpp');
+      const dockEl = document.getElementById('inspOppActionDock');
       const isSelf = !!(currentUser && inspectedPlayer.uid && currentUser.uid === inspectedPlayer.uid);
-      const hideAdd = isSelf || !currentUser;
-      if (closeBtn) closeBtn.classList.toggle('flex-1', hideAdd);
-      if (addBtn) {
-        addBtn.classList.toggle('hidden', hideAdd);
-        const alreadyFriend = Boolean(inspectedPlayer.uid && (friendsList || []).some(f => f.uid === inspectedPlayer.uid));
-        const hasIncomingReq = Boolean(inspectedPlayer.uid && typeof incomingFriendReqs !== 'undefined' && incomingFriendReqs.some(r => r.fromUid === inspectedPlayer.uid));
-        const alreadySent = Boolean(inspectedPlayer.uid && typeof sentFriendRequestUids !== 'undefined' && sentFriendRequestUids.has(inspectedPlayer.uid));
-        const sc = typeof getPlayerSearchCopy === 'function' ? getPlayerSearchCopy() : { alreadyFriend: 'صديقك ✓', sentBtn: 'تم الإرسال ✓' };
-        const acceptReqMap = { ar: 'قبول الصداقة ✓', en: 'Accept Request ✓', fr: 'Accepter la demande ✓', es: 'Aceptar solicitud ✓' };
-        if (alreadyFriend) {
-          addBtn.disabled = true;
-          addBtn.textContent = sc.alreadyFriend;
-          addBtn.className = 'flex-1 bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-black text-xs py-2.5 rounded-xl cursor-default';
-        } else if (hasIncomingReq) {
-          addBtn.disabled = false;
-          addBtn.textContent = acceptReqMap[currentLang] || acceptReqMap.ar;
-          addBtn.className = 'flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs py-2.5 rounded-xl transition';
-        } else if (alreadySent) {
-          addBtn.disabled = true;
-          addBtn.textContent = sc.sentBtn;
-          addBtn.className = 'flex-1 bg-amber-500/15 border border-amber-400/35 text-amber-300 font-black text-xs py-2.5 rounded-xl cursor-default';
-        } else {
-          addBtn.disabled = false;
-          addBtn.textContent = (t && t.addFriendReqBtn) ? t.addFriendReqBtn : 'طلب صداقة';
-          addBtn.className = 'flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition';
-        }
+      const hideActions = isSelf || !currentUser || !inspectedPlayer.uid;
+      const inActiveOnlineGame = Boolean(currentGameMode === 'online' && !document.getElementById('gameScreen').classList.contains('hidden'));
+      if (dockEl) dockEl.classList.toggle('hidden', hideActions);
+      if (chalBtn) {
+        chalBtn.disabled = false;
+        chalBtn.classList.toggle('hidden', inActiveOnlineGame);
+      }
+      if (typeof refreshInspectedOppFriendBtn === 'function' && !hideActions) {
+        refreshInspectedOppFriendBtn();
       }
 
-      document.getElementById('inspectOpponentModal').classList.remove('hidden');
+      const inspModalEl = document.getElementById('inspectOpponentModal');
+      inspModalEl.classList.remove('hidden');
+      inspModalEl.scrollTop = 0;
 
       if (fbReady && fbDb && inspectedPlayer.uid) {
         try {
-          const [uSnap, lbSnap] = await Promise.all([
+          const [uSnap, lbAllSnap] = await Promise.all([
             fbDb.ref('users/' + inspectedPlayer.uid).once('value').catch(() => null),
-            fbDb.ref('rooms/LEADERBOARD/' + inspectedPlayer.uid).once('value').catch(() => null)
+            fbDb.ref('rooms/LEADERBOARD').once('value').catch(() => null)
           ]);
           const uVal = (uSnap && uSnap.val()) || {};
-          const lbVal = (lbSnap && lbSnap.val()) || {};
+          const lbAll = (lbAllSnap && lbAllSnap.val()) || {};
+          const lbVal = lbAll[inspectedPlayer.uid] || {};
           const d = (Object.keys(uVal).length || Object.keys(lbVal).length) ? { ...lbVal, ...uVal } : null;
-          if (d && inspectedPlayer && inspectedPlayer.uid === player.uid) {
+          const _stillOpen = !document.getElementById('inspectOpponentModal').classList.contains('hidden');
+          if (_stillOpen && d && inspectedPlayer && inspectedPlayer.uid === player.uid) {
+            const liveName = (uVal.name || lbVal.name || '').trim();
+            if (liveName) {
+              inspectedPlayer.name = liveName;
+              document.getElementById('inspOppName').textContent = liveName;
+            }
             const liveElo = typeof uVal.elo === 'number' ? uVal.elo : (typeof lbVal.elo === 'number' ? lbVal.elo : inspectedPlayer.elo);
             inspectedPlayer.elo = liveElo;
             const liveRk = getGerRank(liveElo);
-            document.getElementById('inspOppRankIcon').textContent = liveRk.icon;
             const livePid = ensurePermanentPlayerId(inspectedPlayer.uid, d.playerId || player.playerId);
             document.getElementById('inspOppTier').textContent = `${liveRk.label} • ${liveElo} ${t.ratingUnit}`;
             if (idBtn && idVal && livePid) {
@@ -6269,9 +6754,11 @@
             const liveW = typeof uVal.wins === 'number' ? uVal.wins : (typeof lbVal.wins === 'number' ? lbVal.wins : 0);
             const liveL = typeof uVal.losses === 'number' ? uVal.losses : (typeof lbVal.losses === 'number' ? lbVal.losses : 0);
             const liveD = typeof uVal.draws === 'number' ? uVal.draws : (typeof lbVal.draws === 'number' ? lbVal.draws : 0);
-            document.getElementById('inspOppW').textContent = liveW;
-            document.getElementById('inspOppL').textContent = liveL;
-            document.getElementById('inspOppD').textContent = liveD;
+            const lbArr = Object.entries(lbAll)
+              .map(([k, v]) => ({ uid: (v && v.uid) || k, elo: (v && typeof v.elo === 'number') ? v.elo : 1000 }))
+              .sort((a, b) => b.elo - a.elo);
+            const gIdx = lbArr.findIndex(x => x.uid === inspectedPlayer.uid);
+            renderInspectedBentoStats(liveW, liveL, liveD, liveElo, gIdx >= 0 ? (gIdx + 1) : null);
             const livePhoto = uVal.photo || lbVal.photo || null;
             if (livePhoto) {
               const initCh = (inspectedPlayer.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
@@ -6299,26 +6786,100 @@
         const showOk = () => {
           if (fb) {
             fb.textContent = `${copiedMap[currentLang] || copiedMap.ar} (${pid})`;
-            fb.className = 'text-[11px] font-bold text-emerald-300';
+            fb.className = 'text-xs font-bold text-emerald-300 text-center bg-slate-900/90 border border-emerald-400/30 rounded-xl py-2 px-3';
+            fb.classList.remove('hidden');
+          }
+        };
+        const legacyCopyOpp = () => {
+          let ok = false;
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = pid; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (e) {}
+          if (ok) showOk();
+          else if (fb) {
+            fb.textContent = pid;
+            fb.className = 'text-xs font-bold text-amber-200 text-center bg-slate-900/90 border border-amber-400/30 rounded-xl py-2 px-3';
             fb.classList.remove('hidden');
           }
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(pid).then(showOk).catch(showOk);
+          navigator.clipboard.writeText(pid).then(showOk).catch(legacyCopyOpp);
         } else {
-          try {
-            const ta = document.createElement('textarea');
-            ta.value = pid; ta.style.position = 'fixed'; ta.style.opacity = '0';
-            document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-            document.body.removeChild(ta);
-          } catch (e) {}
-          showOk();
+          legacyCopyOpp();
         }
       });
     }
     document.getElementById('inspectOpponentModal').addEventListener('click', (e) => {
       if (e.target.id === 'inspectOpponentModal') document.getElementById('inspectOpponentModal').classList.add('hidden');
     });
+    const btnChallengeOppEl = document.getElementById('btnChallengeOpp');
+    if (btnChallengeOppEl) {
+      btnChallengeOppEl.addEventListener('click', async () => {
+        if (btnChallengeOppEl.disabled) return;
+        const target = inspectedPlayer;
+        const t = I18N[currentLang] || I18N.ar;
+        const fb = document.getElementById('inspOppFeedback');
+        if (!navigator.onLine || !fbReady || !fbDb || !currentUser || !target || !target.uid || target.uid === currentUser.uid) {
+          if (fb) {
+            fb.textContent = t.noInternetErr || 'لا يوجد اتصال بالإنترنت';
+            fb.className = 'text-xs font-bold text-rose-400 text-center bg-slate-900/90 border border-rose-400/30 rounded-xl py-2 px-3';
+            fb.classList.remove('hidden');
+          }
+          return;
+        }
+        btnChallengeOppEl.disabled = true;
+        let createdChalCode = null;
+        try {
+          const code = generateRoomCode();
+          createdChalCode = code;
+          await fbDb.ref('rooms/' + code).set({
+            createdAt: firebase.database.ServerValue.TIMESTAMP,
+            hostUid: currentUser.uid,
+            timeControl: selectedTimeControl || '5+0',
+            players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } }
+          });
+          await fbDb.ref('rooms/CHALLENGES/' + target.uid).set({
+            type: 'challenge',
+            fromUid: currentUser.uid,
+            fromName: currentUser.name || 'Player',
+            fromElo: currentUser.elo || 1000,
+            fromPhoto: currentUser.photo || null,
+            roomCode: code,
+            ts: firebase.database.ServerValue.TIMESTAMP
+          });
+          if (typeof closeMatchmakingModal === 'function') closeMatchmakingModal();
+          ['inspectOpponentModal','playerSearchModal','friendsModal','leaderboardModal','homeMenuDrawer','profileModal','spectateModal','onlineModal'].forEach(mid => {
+            const el = document.getElementById(mid);
+            if (el) el.classList.add('hidden');
+          });
+          const sentTarget = target.uid;
+          activeSentChallengeTargetUid = null;
+          detachOnlineRoom();
+          activeSentChallengeTargetUid = sentTarget;
+          onlineOpponentName = target.name || 'Opponent';
+          onlineOpponentUid = target.uid;
+          onlineOpponentElo = target.elo || 1000;
+          onlineOpponentJoined = false;
+          fetchOnlineOpponentPhoto(target.uid);
+          openGameScreen('online', false);
+          attachRoomListener(code, 'w');
+          updateMatchHUD();
+          if (typeof showLiveToastMsg === 'function') showLiveToastMsg(t.inviteSent ? t.inviteSent(target.name) : `تم إرسال تحدي إلى ${target.name} ✓`);
+        } catch (e) {
+          if (createdChalCode) fbDb.ref('rooms/' + createdChalCode).remove().catch(() => {});
+          if (fb) {
+            fb.textContent = t.noInternetErr || 'لا يوجد اتصال بالإنترنت';
+            fb.className = 'text-xs font-bold text-rose-400 text-center bg-slate-900/90 border border-rose-400/30 rounded-xl py-2 px-3';
+            fb.classList.remove('hidden');
+          }
+        } finally {
+          btnChallengeOppEl.disabled = false;
+        }
+      });
+    }
     document.getElementById('btnAddOppFriend').addEventListener('click', async () => {
       const target = inspectedPlayer || (onlineOpponentName ? { uid: onlineOpponentUid, name: onlineOpponentName, elo: onlineOpponentElo || 1000 } : null);
       if (!target || !target.uid) return;
@@ -6327,7 +6888,9 @@
       const res = await sendRealFriendRequest(target.uid, target.name);
       const fb = document.getElementById('inspOppFeedback');
       fb.textContent = res.msg;
-      fb.className = res.ok ? 'text-[11px] font-bold text-emerald-300' : 'text-[11px] font-bold text-rose-400';
+      fb.className = res.ok
+        ? 'text-xs font-bold text-emerald-300 text-center bg-slate-900/90 border border-emerald-400/30 rounded-xl py-2 px-3'
+        : 'text-xs font-bold text-rose-400 text-center bg-slate-900/90 border border-rose-400/30 rounded-xl py-2 px-3';
       fb.classList.remove('hidden');
       if (res.ok) {
         const sc = typeof getPlayerSearchCopy === 'function' ? getPlayerSearchCopy() : { alreadyFriend: 'صديقك ✓', sentBtn: 'تم الإرسال ✓' };
@@ -6335,7 +6898,7 @@
         if (becameFriends) {
           if (addBtn) {
             addBtn.textContent = sc.alreadyFriend;
-            addBtn.className = 'flex-1 bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-black text-xs py-2.5 rounded-xl cursor-default';
+            addBtn.className = 'flex-1 bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-black text-xs py-3.5 px-4 rounded-2xl cursor-default';
           }
           if (pendingInboxMsg && pendingInboxMsg.fromUid === target.uid) {
             document.getElementById('liveChallengeBanner').classList.add('hidden');
@@ -6345,7 +6908,7 @@
           if (typeof sentFriendRequestUids !== 'undefined') { sentFriendRequestUids.add(target.uid); if (typeof saveSentFriendRequests === 'function') saveSentFriendRequests(); }
           if (addBtn) {
             addBtn.textContent = sc.sentBtn;
-            addBtn.className = 'flex-1 bg-amber-500/15 border border-amber-400/35 text-amber-300 font-black text-xs py-2.5 rounded-xl cursor-default';
+            addBtn.className = 'flex-1 bg-amber-500/15 border border-amber-400/35 text-amber-300 font-black text-xs py-3.5 px-4 rounded-2xl cursor-default';
           }
         }
         const psModal = document.getElementById('playerSearchModal');
@@ -6824,6 +7387,9 @@
           if (typeof window.updateHomeLiveOnlinePill === 'function') window.updateHomeLiveOnlinePill();
           if (fbDb) {
             try {
+              fbDb.ref('rooms/ONLINE_USERS').off();
+              fbDb.ref('.info/connected').off();
+              fbDb.ref('.info/serverTimeOffset').off();
               fbDb.ref('rooms/ONLINE_USERS').on('value', (osnap) => {
                 window._yharezOnlineMap = osnap.val() || {};
                 if (typeof window.updateHomeLiveOnlinePill === 'function') window.updateHomeLiveOnlinePill();
@@ -6844,6 +7410,9 @@
         // 0. REAL live online presence under rooms/ONLINE_USERS/ (mobile reconnect-safe via .info/connected)
         window._yharezOnlineMap = window._yharezOnlineMap || {};
         try {
+          fbDb.ref('.info/serverTimeOffset').off();
+          fbDb.ref('.info/connected').off();
+          fbDb.ref('rooms/ONLINE_USERS').off();
           fbDb.ref('.info/serverTimeOffset').on('value', (os) => {
             const offVal = os.val();
             fbServerTimeOffset = (typeof offVal === 'number' && !isNaN(offVal)) ? offVal : 0;
@@ -6873,6 +7442,20 @@
             if (psModal && !psModal.classList.contains('hidden') && lastPlayerSearchResults.length > 0) {
               lastPlayerSearchResults.forEach(p => { p.online = !!window._yharezOnlineMap[p.uid]; });
               renderPlayerSearchResultsList(lastPlayerSearchResults);
+            }
+            const inspM = document.getElementById('inspectOpponentModal');
+            if (inspM && !inspM.classList.contains('hidden') && inspectedPlayer && inspectedPlayer.uid) {
+              const liveOn = Boolean(window._yharezOnlineMap[inspectedPlayer.uid]);
+              const dEl = document.getElementById('inspOppStatusDot');
+              const tEl = document.getElementById('inspOppStatusText');
+              const sc2 = { ar: { on: 'متصل الآن', off: 'غير متصل' }, en: { on: 'Online', off: 'Offline' }, fr: { on: 'En ligne', off: 'Hors ligne' }, es: { on: 'En línea', off: 'Desconectado' } }[currentLang] || { on: 'متصل الآن', off: 'غير متصل' };
+              if (dEl) dEl.className = `absolute -bottom-0.5 -end-0.5 w-3.5 h-3.5 rounded-full ${liveOn ? 'bg-emerald-400' : 'bg-slate-500'} ring-2 ring-[#0b1222]`;
+              if (tEl) {
+                tEl.textContent = liveOn ? sc2.on : sc2.off;
+                tEl.className = liveOn
+                  ? 'text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shrink-0'
+                  : 'text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-400 border border-slate-700/70 shrink-0';
+              }
             }
           });
         } catch (e) {}
@@ -7458,6 +8041,10 @@
       function getS1T() { return STAGE1_I18N[currentLang] || STAGE1_I18N.ar; }
       function updateHomeLiveOnlinePill() {
         const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        const _selfDot = document.getElementById('profileSelfStatusDot');
+        if (_selfDot) {
+          _selfDot.className = `absolute -bottom-0.5 -end-0.5 w-3.5 h-3.5 rounded-full ${isOffline ? 'bg-slate-500' : 'bg-emerald-400'} ring-2 ring-[#0b1222]`;
+        }
         const totalLive = isOffline ? 0 : Object.keys(window._yharezOnlineMap || {}).length;
         const livePill = document.getElementById('homeLiveOnlinePill');
         const liveTxt = document.getElementById('homeLiveOnlineText');
@@ -7728,7 +8315,11 @@
                   const hVal = document.getElementById('homeRankIdVal'); if (hVal) hVal.textContent = currentUser.playerId;
                 } else if (!savedPid) {
                   fbDb.ref('rooms/LEADERBOARD/' + currentUser.uid + '/playerId').set(pid).catch(() => {});
-                  fbDb.ref('rooms/PLAYER_IDS/' + pid).set(currentUser.uid).catch(() => {});
+                  const _pRef2 = fbDb.ref('rooms/PLAYER_IDS/' + pid);
+                  _pRef2.once('value').then((ps2) => {
+                    const ow2 = ps2.val();
+                    if (!ow2 || ow2 === currentUser.uid) _pRef2.set(currentUser.uid).catch(() => {});
+                  }).catch(() => {});
                 }
               }).catch(() => {});
             }
