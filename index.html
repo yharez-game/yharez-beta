@@ -36,7 +36,7 @@
     }
     body {
       font-family: 'Cairo', 'Inter', system-ui, sans-serif;
-      background: #0b1120;
+      background: #070b14;
       color: #f1f5f9;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
@@ -202,17 +202,22 @@
       html, body { overscroll-behavior-y: none; }
     }
       input, textarea { user-select: text; -webkit-user-select: text; }
+    @media (prefers-reduced-motion: reduce) {
+      .yharez-orbit-outer, .yharez-orbit-inner, .yharez-crest-sheen, .yharez-rank-shimmer, .radar-ring, .radar-ring-2 {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center select-none bg-[#070b14]">
 
   <!-- AAA Luxury Minimal Home Lobby Screen (Stage 1 v2 — Mockup-Matched Luxury Edition) -->
-  <section id="homeScreen" class="yharez-home-bg relative w-full min-h-screen flex flex-col items-center px-4 pt-3 pb-24">
+  <section id="homeScreen" class="yharez-home-bg relative w-full min-h-screen flex flex-col items-center px-4 pt-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] overflow-x-hidden">
     <!-- Clean Borderless Luxury Top Bar -->
     <header class="w-full max-w-md flex items-center justify-between gap-2 pt-0.5 pb-2 border-b border-amber-400/10">
       <div class="flex items-center gap-2 min-w-0">
-        <button id="homeBtnMenu" class="relative w-9 h-9 rounded-full text-slate-300 hover:text-amber-300 flex items-center justify-center transition active:scale-95 shrink-0" title="الإعدادات والقائمة" aria-label="Settings and Menu">
-          <span id="menuReqDot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-[#070b14]"></span>
+        <button id="homeBtnMenu" type="button" class="relative w-9 h-9 rounded-full text-slate-300 hover:text-amber-300 flex items-center justify-center transition active:scale-95 shrink-0" title="الإعدادات والقائمة" aria-label="Settings and Menu">
+          <span id="menuReqDot" class="hidden absolute top-1 end-1 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-[#070b14]"></span>
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -232,13 +237,14 @@
         </button>
 
         <!-- Clean Player Identity & Avatar -->
-        <button id="homeBtnProfile" class="h-9 flex items-center gap-2 transition active:scale-95 shrink-0 max-w-[140px] sm:max-w-[175px]" title="حساب اللاعب" aria-label="Profile">
+        <button id="homeBtnProfile" type="button" class="h-9 flex items-center gap-2 transition active:scale-95 shrink-0 max-w-[140px] sm:max-w-[175px]" title="حساب اللاعب" aria-label="Profile">
           <div id="homeTopProfileTextWrap" class="hidden flex flex-col items-end leading-tight min-w-0">
             <span id="homeTopProfileLabel" class="text-xs font-extrabold text-slate-100 hidden max-w-[74px] sm:max-w-[96px] truncate"></span>
             <span id="homeTopGerBadge" class="hidden text-[10px] font-bold text-slate-400 leading-none mt-0.5">1000 جير</span>
           </div>
           <div class="w-8 h-8 rounded-full bg-slate-900 border border-amber-400/60 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
-            <img id="homeTopAvatarImg" alt="" onerror="this.classList.add('hidden');var s=document.getElementById('homeTopAvatarSvg');if(s)s.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
+            <img id="homeTopAvatarImg" alt="" onerror="this.classList.add('hidden');var init=document.getElementById('homeTopAvatarInit');var s=document.getElementById('homeTopAvatarSvg');if(init&&init.textContent){init.classList.remove('hidden');}else if(s){s.classList.remove('hidden');}" class="hidden w-full h-full object-cover" />
+            <span id="homeTopAvatarInit" class="hidden text-xs font-black text-amber-200 select-none"></span>
             <svg id="homeTopAvatarSvg" class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity="0.2"/>
               <path d="M5 20a7 7 0 0 1 14 0"/>
@@ -253,8 +259,8 @@
       <!-- Live Online Counter Pill (Real Firebase rooms/ONLINE_USERS Count) -->
       <div id="homeLiveOnlinePill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 mb-1.5">
         <span class="relative flex h-2 w-2 shrink-0">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          <span id="homeLiveOnlinePing" class="hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span id="homeLiveOnlineDot" class="relative inline-flex rounded-full h-2 w-2 bg-slate-500"></span>
         </span>
         <span id="homeLiveOnlineText" class="text-[11px] font-extrabold text-emerald-300 tracking-wide">متصل الآن</span>
       </div>
@@ -299,7 +305,7 @@
         </svg>
         <!-- Crest Emblem with Periodic Metallic Sheen -->
         <div class="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden flex items-center justify-center">
-          <img src="crest.webp" alt="شعار Yharez الملكي الذهبي" class="crest-hero-img relative w-full h-full object-contain select-none pointer-events-none" />
+          <img src="crest.webp" alt="شعار Yharez الملكي الذهبي" fetchpriority="high" decoding="async" onerror="this.style.opacity='0'" class="crest-hero-img relative w-full h-full object-contain select-none pointer-events-none" />
           <div class="yharez-crest-sheen pointer-events-none absolute inset-y-0 -left-1/2 w-10 bg-gradient-to-r from-transparent via-amber-100/35 to-transparent blur-[2px]"></div>
         </div>
       </div>
@@ -321,11 +327,11 @@
         <!-- Open Sleek Progress Bar with Golden Percentage Pill -->
         <div class="w-full flex items-center gap-2">
           <div class="relative flex-1 h-2.5 rounded-full bg-slate-900/90 border border-amber-400/20 overflow-hidden">
-            <div id="homeRankBarFill" class="relative h-full rounded-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-200 transition-all duration-700 ease-out overflow-hidden" style="width: 18%;">
+            <div id="homeRankBarFill" class="relative h-full rounded-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-200 transition-all duration-700 ease-out overflow-hidden" style="width: 0%;">
               <div class="yharez-rank-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"></div>
             </div>
           </div>
-          <span id="homeRankPctBadge" dir="ltr" class="px-2 py-0.5 rounded-full bg-amber-200 text-slate-950 text-[10px] font-black leading-none shadow shrink-0">18%</span>
+          <span id="homeRankPctBadge" dir="ltr" class="hidden px-2 py-0.5 rounded-full bg-amber-200 text-slate-950 text-[10px] font-black leading-none shadow shrink-0">0%</span>
         </div>
 
         <div class="flex items-center justify-center gap-2.5 mt-1.5">
@@ -341,17 +347,17 @@
       <div class="w-full space-y-2.5">
         <!-- Unified Sleek Time-Control Capsule (Like Mockup!) -->
         <div id="homeTcBar" class="yharez-tc-track w-full rounded-full p-1 grid grid-cols-4 gap-1">
-          <button type="button" data-home-tc="5+0" id="homeTc5" class="yharez-tc-pill active rounded-full py-1.5 px-2 text-xs font-extrabold transition active:scale-95 text-center">5 دقائق</button>
-          <button type="button" data-home-tc="10+0" id="homeTc10" class="yharez-tc-pill rounded-full py-1.5 px-2 text-xs font-extrabold transition active:scale-95 text-center">10 دقائق</button>
-          <button type="button" data-home-tc="0+0" id="homeTcOpen" class="yharez-tc-pill rounded-full py-1.5 px-2 text-xs font-extrabold transition active:scale-95 text-center">مفتوح</button>
-          <button id="homeTcMoreBtn" type="button" class="yharez-tc-pill rounded-full py-1.5 px-2 text-xs font-extrabold transition active:scale-95 flex items-center justify-center gap-1" title="خيارات وقت إضافية">
+          <button type="button" data-home-tc="5+0" id="homeTc5" class="yharez-tc-pill active rounded-full py-1.5 px-1.5 text-xs font-extrabold transition active:scale-95 text-center whitespace-nowrap truncate">5 دقائق</button>
+          <button type="button" data-home-tc="10+0" id="homeTc10" class="yharez-tc-pill rounded-full py-1.5 px-1.5 text-xs font-extrabold transition active:scale-95 text-center whitespace-nowrap truncate">10 دقائق</button>
+          <button type="button" data-home-tc="0+0" id="homeTcOpen" class="yharez-tc-pill rounded-full py-1.5 px-1.5 text-xs font-extrabold transition active:scale-95 text-center whitespace-nowrap truncate">مفتوح</button>
+          <button id="homeTcMoreBtn" type="button" class="yharez-tc-pill rounded-full py-1.5 px-1.5 text-xs font-extrabold transition active:scale-95 flex items-center justify-center gap-1 min-w-0" title="خيارات وقت إضافية">
             <svg class="w-3.5 h-3.5 text-amber-300/80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span id="homeTcMoreLabel">المزيد</span>
+            <span id="homeTcMoreLabel" class="whitespace-nowrap truncate">المزيد</span>
           </button>
         </div>
 
         <!-- Primary Dominant Sculpted Gold CTA with Warm Bloom -->
-        <button id="homePlayOnline" class="yharez-cta-bloom w-full rounded-2xl py-3.5 px-4 text-slate-950 font-black text-base sm:text-lg flex items-center justify-between gap-2 transition active:scale-[0.985]">
+        <button id="homePlayOnline" type="button" class="yharez-cta-bloom w-full rounded-2xl py-3.5 px-4 text-slate-950 font-black text-base sm:text-lg flex items-center justify-between gap-2 transition active:scale-[0.985]">
           <span class="w-10 shrink-0"></span>
           <span class="flex items-center justify-center gap-2 whitespace-nowrap">
             <svg class="w-5 h-5 text-slate-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -366,11 +372,11 @@
 
         <!-- Compact Sleek Pill Secondary Buttons: vs Bot & 2P Local (Preserving Exact Piece Canvases!) -->
         <div class="w-full grid grid-cols-2 gap-2">
-          <button id="homePlayAI" class="yharez-pill-btn rounded-full py-2.5 px-3.5 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <button id="homePlayAI" type="button" class="yharez-pill-btn rounded-full py-2.5 px-3.5 flex items-center justify-center gap-2 transition active:scale-[0.98]">
             <canvas id="iconHomeAI" width="84" height="66" class="w-[30px] h-[24px] shrink-0"></canvas>
             <span data-i18n="vsAI" class="text-xs sm:text-sm font-extrabold text-slate-100 whitespace-nowrap">ضد البوت</span>
           </button>
-          <button id="homePlay2P" class="yharez-pill-btn rounded-full py-2.5 px-3.5 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <button id="homePlay2P" type="button" class="yharez-pill-btn rounded-full py-2.5 px-3.5 flex items-center justify-center gap-2 transition active:scale-[0.98]">
             <canvas id="iconHome2P" width="120" height="66" class="w-[40px] h-[22px] shrink-0"></canvas>
             <span data-i18n="twoPlayers" class="text-xs sm:text-sm font-extrabold text-slate-100 whitespace-nowrap">لاعبين (2P)</span>
           </button>
@@ -378,13 +384,13 @@
 
         <!-- SIGNED-IN ONLY: Compact Room Code + Friends Pills -->
         <div id="signedInOnlineRow" class="hidden w-full grid grid-cols-2 gap-2">
-          <button id="homeJoinRoom" class="yharez-pill-btn rounded-full py-2 px-3 flex items-center justify-center gap-1.5 text-xs font-bold text-slate-200 transition active:scale-[0.98]">
+          <button id="homeJoinRoom" type="button" class="yharez-pill-btn rounded-full py-2 px-3 flex items-center justify-center gap-1.5 text-xs font-bold text-slate-200 transition active:scale-[0.98]">
             <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="8" cy="15" r="4"/><path d="M10.85 12.15L19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/>
             </svg>
             <span data-i18n="joinRoom" class="truncate">دخول غرفة بكود</span>
           </button>
-          <button id="homeOpenFriends" class="yharez-pill-btn rounded-full py-2 px-3 flex items-center justify-center gap-1.5 text-xs font-bold text-slate-200 transition active:scale-[0.98]">
+          <button id="homeOpenFriends" type="button" class="yharez-pill-btn rounded-full py-2 px-3 flex items-center justify-center gap-1.5 text-xs font-bold text-slate-200 transition active:scale-[0.98]">
             <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/>
               <circle cx="17" cy="9" r="2.5"/><path d="M15.5 19a4.5 4.5 0 0 1 5.5 0"/>
@@ -401,7 +407,7 @@
             <div class="flex items-center gap-2 min-w-0">
               <span class="relative flex h-2 w-2 shrink-0">
                 <span id="homeFriendsOnlinePing" class="hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                <span id="homeFriendsOnlineDot" class="relative inline-flex rounded-full h-2 w-2 bg-slate-500"></span>
               </span>
               <span id="homeFriendsTitle" class="text-xs font-black text-slate-100 truncate">الأصدقاء المتصلون</span>
               <span id="homeFriendsOnlineCount" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">0</span>
@@ -416,7 +422,7 @@
 
         <!-- Guest Sign-In Pill -->
         <div class="flex flex-col items-center pt-1">
-          <button id="homeBtnAuth" class="royal-pill px-5 py-2.5 rounded-full text-amber-50 text-xs sm:text-sm font-extrabold flex items-center gap-2.5 transition active:scale-[0.985]">
+          <button id="homeBtnAuth" type="button" class="royal-pill px-5 py-2.5 rounded-full text-amber-50 text-xs sm:text-sm font-extrabold flex items-center gap-2.5 transition active:scale-[0.985]">
             <span id="homeAuthBadge" class="w-5 h-5 rounded-full bg-slate-950/60 flex items-center justify-center shrink-0 overflow-hidden">
               <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"/>
@@ -456,7 +462,7 @@
         </button>
 
         <button id="navTabMessages" type="button" class="relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-400 hover:text-amber-200 transition active:scale-95">
-          <span id="navMsgBadge" class="hidden absolute top-0 right-1/4 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-slate-950 text-[9px] font-black flex items-center justify-center ring-2 ring-slate-950 leading-none">0</span>
+          <span id="navMsgBadge" class="hidden absolute top-0 end-1/4 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-slate-950 text-[9px] font-black flex items-center justify-center ring-2 ring-slate-950 leading-none">0</span>
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
           </svg>
@@ -477,47 +483,47 @@
 
   <!-- Home Slide-Over Menu Drawer (Opened via = button on Home Screen ONLY) -->
   <div id="homeMenuDrawer" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex">
-    <div class="w-72 max-w-[82vw] h-full bg-[#0b1120] border-e border-amber-400/35 p-4 flex flex-col justify-between shadow-2xl overflow-y-auto no-scrollbar">
+    <div class="w-72 max-w-[82vw] h-full bg-[#0b1120] border-e border-amber-400/35 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col justify-between shadow-2xl overflow-y-auto no-scrollbar">
       <div class="space-y-3">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
           <div>
             <div class="yharez-title-gold text-xl font-black tracking-widest">YHAREZ</div>
             <div data-i18n="tagline" class="text-[11px] text-amber-200/70 font-bold">استراتيجية الملوك</div>
           </div>
-          <button id="btnCloseDrawer" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-black text-xs flex items-center justify-center">✕</button>
+          <button type="button" id="btnCloseDrawer" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-black text-xs flex items-center justify-center">✕</button>
         </div>
 
         <div class="space-y-2">
           <!-- Profile / Sign In -->
-          <button id="drawerBtnAuth" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
+          <button type="button" id="drawerBtnAuth" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
             <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
             <span id="drawerAuthLabel" data-i18n="drawerSignIn">تسجيل الدخول</span>
           </button>
 
           <!-- Global Leaderboard -->
-          <button id="drawerBtnLeaderboard" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
+          <button type="button" id="drawerBtnLeaderboard" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
             <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
             <span data-i18n="leaderboardBtn">لوحة المتصدرين</span>
           </button>
 <!-- Live Spectate -->
-          <button id="drawerBtnSpectate" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
+          <button type="button" id="drawerBtnSpectate" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
             <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             <span data-i18n="spectateBtn">المشاهدة المباشرة</span>
           </button>
 
           <!-- Board Editor (Cleanly Inside Menu!) -->
-          <button id="drawerBtnEditor" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
+          <button type="button" id="drawerBtnEditor" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
             <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
             <span data-i18n="boardEditor">تعديل الرقعة</span>
           </button>
 
           <!-- Friends List (Shown ONLY when Signed In) -->
-          <button id="drawerBtnFriends" class="hidden w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-extrabold text-amber-100 transition">
+          <button type="button" id="drawerBtnFriends" class="hidden w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-extrabold text-amber-100 transition">
             <span class="flex items-center gap-3">
               <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 19a4.5 4.5 0 0 1 5.5 0"/></svg>
               <span data-i18n="friendsBtn">الأصدقاء</span>
             </span>
-            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded-full px-2 py-0.5 font-bold" id="drawerFriendsBadge">2</span>
+            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded-full px-2 py-0.5 font-bold" id="drawerFriendsBadge">0</span>
           </button>
 
           <!-- Moroccan Board Themes -->
@@ -569,7 +575,7 @@
 
       <!-- Sign Out (Shown ONLY when Signed In!) -->
       <div class="pt-3 border-t border-slate-800">
-        <button id="drawerBtnSignOut" class="hidden w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 transition">
+        <button type="button" id="drawerBtnSignOut" class="hidden w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           <span data-i18n="signOut">تسجيل الخروج</span>
         </button>
@@ -584,13 +590,13 @@
     <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
         <h2 data-i18n="friendsTitle" class="text-base font-black text-amber-300">قائمة الأصدقاء</h2>
-        <button id="btnCloseFriends" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-black text-xs flex items-center justify-center">✕</button>
+        <button type="button" id="btnCloseFriends" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-black text-xs flex items-center justify-center">✕</button>
       </div>
 
       <!-- Add Friend Input -->
       <div class="flex gap-1.5">
         <input id="addFriendInput" type="text" maxlength="24" placeholder="اسم الصديق أو الـ ID (YH-123456)..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 focus:outline-none" />
-        <button id="btnAddFriend" data-i18n="addFriendBtn" class="gold-cta text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl transition shrink-0">إضافة</button>
+        <button type="button" id="btnAddFriend" data-i18n="addFriendBtn" class="gold-cta text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl transition shrink-0">إضافة</button>
       </div>
 
       <p id="friendsFeedback" class="hidden text-[11px] font-bold text-emerald-300 text-center bg-emerald-500/10 border border-emerald-400/30 rounded-lg py-1.5 px-2"></p>
@@ -695,8 +701,8 @@
         </div>
       </div>
       <div class="flex gap-2 pt-1">
-        <button id="onlineModalPrimary" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">العب دابا ضد البوت</button>
-        <button id="onlineModalClose" data-i18n="close" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700 transition">إغلاق</button>
+        <button type="button" id="onlineModalPrimary" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">العب دابا ضد البوت</button>
+        <button type="button" id="onlineModalClose" data-i18n="close" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700 transition">إغلاق</button>
       </div>
     </div>
   </div>
@@ -761,7 +767,7 @@
           <p data-i18n="accountSub" class="text-xs text-slate-400 mt-1">سجّل الدخول باش تفتح اللعب أونلاين وقائمة الأصدقاء.</p>
         </div>
 
-        <button id="btnDemoGoogleLogin" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 transition">
+        <button type="button" id="btnDemoGoogleLogin" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"/>
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.01c-1.08.72-2.46 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.11A12 12 0 0 0 12 24z"/>
@@ -785,7 +791,7 @@
           <button id="btnDemoEmailLogin" type="button" data-i18n="signInBtn" class="w-full py-3 rounded-xl gold-cta text-slate-950 font-black text-xs transition">دخول للحساب</button>
         </div>
 
-        <button id="btnProfileCloseGuest" data-i18n="close" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">إغلاق</button>
+        <button type="button" id="btnProfileCloseGuest" data-i18n="close" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">إغلاق</button>
       </div>
     </div>
 
@@ -876,7 +882,7 @@
 
       <!-- Sign Out Footer -->
       <div class="pt-2 mt-auto">
-        <button id="btnProfileSignOut" data-i18n="signOut" class="w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 font-extrabold text-xs py-3 rounded-2xl transition">تسجيل الخروج</button>
+        <button type="button" id="btnProfileSignOut" data-i18n="signOut" class="w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 font-extrabold text-xs py-3 rounded-2xl transition">تسجيل الخروج</button>
       </div>
     </div>
 
@@ -915,7 +921,7 @@
   </div>
 
   <!-- Android Back-to-Exit Toast -->
-  <div id="exitToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-slate-900/95 border border-amber-400/40 text-slate-100 text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap pointer-events-none"></div>
+  <div id="exitToast" class="hidden fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[80] bg-slate-900/95 border border-amber-400/40 text-slate-100 text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap pointer-events-none"></div>
 
   <!-- Live Incoming Challenge / Friend Request Notification Banner -->
   <div id="liveChallengeBanner" style="top: max(0.75rem, env(safe-area-inset-top));" class="hidden fixed inset-x-3 z-[70] max-w-sm mx-auto bg-[#0c1324]/95 border border-amber-400/65 rounded-2xl p-3 shadow-[0_14px_40px_rgba(0,0,0,0.65)] backdrop-blur-md">
@@ -993,13 +999,22 @@
   <!-- Inspect Opponent Modal -->
   <div id="inspectOpponentModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[75] flex items-center justify-center p-4">
     <div class="w-full max-w-xs bg-slate-900 border border-amber-400/45 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
-      <div class="w-16 h-16 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-400/60 text-amber-300 font-black text-xl flex items-center justify-center overflow-hidden" id="inspOppAvatar">?</div>
-      <div>
+      <div class="relative w-16 h-16 mx-auto">
+        <div class="w-full h-full rounded-full bg-amber-500/15 border-2 border-amber-400/60 text-amber-300 font-black text-xl flex items-center justify-center overflow-hidden" id="inspOppAvatar">?</div>
+        <span id="inspOppStatusDot" class="absolute bottom-0 end-0 w-3.5 h-3.5 rounded-full bg-slate-500 ring-2 ring-slate-900"></span>
+      </div>
+      <div class="space-y-1">
         <div class="flex items-center justify-center gap-1.5">
           <span id="inspOppRankIcon" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">I</span>
-          <h2 id="inspOppName" class="text-base font-black text-amber-200">الخصم</h2>
+          <h2 id="inspOppName" class="text-base font-black text-amber-200 truncate max-w-[200px]">الخصم</h2>
         </div>
         <div id="inspOppTier" class="text-[11px] font-bold text-slate-400">1000 جير</div>
+        <div class="flex items-center justify-center gap-1.5 flex-wrap pt-0.5">
+          <span id="inspOppStatusText" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-400 border border-slate-700/70">غير متصل</span>
+          <button id="inspOppIdBtn" type="button" dir="ltr" class="hidden inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-950/80 border border-amber-400/30 text-amber-200/90 hover:border-amber-400/60 transition active:scale-95" title="Copy ID">
+            <span id="inspOppIdVal">YH-000000</span>
+          </button>
+        </div>
       </div>
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="bg-slate-950/80 border border-slate-800 rounded-xl py-1.5"><div id="inspOppW" class="text-sm font-black text-emerald-400">0</div><div data-i18n="wins" class="text-[9px] text-slate-400">انتصارات</div></div>
@@ -1075,7 +1090,7 @@
     <!-- Slim Single-Row Top Bar -->
     <header class="w-full max-w-[520px] flex items-center justify-between gap-2 mb-2.5">
       <div class="flex items-center gap-2 min-w-0">
-        <button id="btnBackHome" class="royal-pill w-9 h-9 rounded-xl text-amber-300 flex items-center justify-center shrink-0 transition active:scale-95" title="القائمة الرئيسية" aria-label="Home">
+        <button type="button" id="btnBackHome" class="royal-pill w-9 h-9 rounded-xl text-amber-300 flex items-center justify-center shrink-0 transition active:scale-95" title="القائمة الرئيسية" aria-label="Home">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
           </svg>
@@ -1091,7 +1106,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnLangCycle" class="royal-pill h-9 px-2.5 rounded-xl text-amber-200 text-[11px] font-black transition active:scale-95" title="Language">AR</button>
+        <button type="button" id="btnLangCycle" class="royal-pill h-9 px-2.5 rounded-xl text-amber-200 text-[11px] font-black transition active:scale-95" title="Language">AR</button>
       </div>
     </header>
 
@@ -1155,22 +1170,22 @@
           <p data-i18n="promoTitle" class="text-sm font-extrabold text-amber-400 mb-1">ترقية البيدق الملكية</p>
           <p data-i18n="promoSub" class="text-[11px] text-slate-400 mb-3">اختار مكافأة وصول البيدق لآخر مربع:</p>
           <div class="grid grid-cols-2 gap-2" id="promoChoices">
-            <button id="promoReviveQ" data-promo="REVIVE_Q" class="promo-btn bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-amber-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            <button type="button" id="promoReviveQ" data-promo="REVIVE_Q" class="promo-btn bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-amber-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
               <span class="text-xs font-black tracking-widest text-amber-300">Q</span>
               <span data-i18n="promoReviveQ">إرجاع الوزير</span>
               <span class="text-[10px] font-normal text-slate-400" id="promoReviveQSub">إلى كان مات</span>
             </button>
-            <button id="promoRevive2" data-promo="REVIVE_2_MINORS" class="promo-btn bg-slate-800 hover:bg-emerald-500/20 border border-slate-700 hover:border-emerald-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-emerald-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            <button type="button" id="promoRevive2" data-promo="REVIVE_2_MINORS" class="promo-btn bg-slate-800 hover:bg-emerald-500/20 border border-slate-700 hover:border-emerald-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-emerald-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
               <span class="text-xs font-black tracking-widest text-emerald-300">B + N</span>
               <span data-i18n="promoRevive2">تفييق 2 خفاف</span>
               <span class="text-[10px] font-normal text-slate-400" id="promoRevive2Sub">سياف / جمل</span>
             </button>
-            <button id="promoKillQ" data-promo="KILL_ENEMY_Q" class="promo-btn bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-rose-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            <button type="button" id="promoKillQ" data-promo="KILL_ENEMY_Q" class="promo-btn bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-rose-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
               <span class="text-xs font-black tracking-widest text-rose-300">-Q</span>
               <span data-i18n="promoKillQ">قتل وزير الخصم</span>
               <span class="text-[10px] font-normal text-slate-400" id="promoKillQSub">يزيلو من اللوحة</span>
             </button>
-            <button id="promoRook" data-promo="PROMOTE_R" class="promo-btn bg-slate-800 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-sky-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            <button type="button" id="promoRook" data-promo="PROMOTE_R" class="promo-btn bg-slate-800 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-sky-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
               <span class="text-xs font-black tracking-widest text-sky-300">R + P</span>
               <span data-i18n="promoRook">صرح + بيدق</span>
               <span class="text-[10px] font-normal text-slate-400" id="promoRookSub">صرح + بيدق مات</span>
@@ -1195,7 +1210,7 @@
           <h2 id="gameOverTitle" class="text-xl font-extrabold text-amber-400 mb-1">كش مات!</h2>
           <p id="gameOverSub" class="text-sm text-slate-300 mb-4">الأبيض ربح الماتش</p>
           <div class="space-y-2">
-            <button id="btnPlayAgain" class="w-full gold-cta text-slate-950 font-extrabold py-2.5 rounded-xl transition">
+            <button type="button" id="btnPlayAgain" class="w-full gold-cta text-slate-950 font-extrabold py-2.5 rounded-xl transition">
               لعب ماتش جديد
             </button>
             <div class="grid grid-cols-2 gap-2">
@@ -1211,42 +1226,42 @@
     <div id="editorPanel" class="hidden w-full max-w-[520px] mt-2.5 royal-card rounded-2xl p-3 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5">
-          <button id="edColorW" data-i18n="edWhite" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border bg-white text-slate-950 border-amber-400 transition">أبيض</button>
-          <button id="edColorB" data-i18n="edBlack" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-800 text-slate-300 border-slate-700 transition">أسود</button>
-          <button id="edToolErase" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-800 text-rose-300 border-slate-700 hover:border-rose-400 flex items-center gap-1 transition">
+          <button type="button" id="edColorW" data-i18n="edWhite" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border bg-white text-slate-950 border-amber-400 transition">أبيض</button>
+          <button type="button" id="edColorB" data-i18n="edBlack" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-800 text-slate-300 border-slate-700 transition">أسود</button>
+          <button type="button" id="edToolErase" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-800 text-rose-300 border-slate-700 hover:border-rose-400 flex items-center gap-1 transition">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.83L13.17 3a2 2 0 0 1 2.83 0L21 8a2 2 0 0 1 0 2.83L11.83 20"/></svg>
             <span data-i18n="edErase">مسح</span>
           </button>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="btnClearBoard" data-i18n="edClear" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 transition">مسح الكل</button>
-          <button id="btnEditorReset" data-i18n="edReset" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">ترتيب البداية</button>
+          <button type="button" id="btnClearBoard" data-i18n="edClear" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 transition">مسح الكل</button>
+          <button type="button" id="btnEditorReset" data-i18n="edReset" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">ترتيب البداية</button>
         </div>
       </div>
 
       <!-- Native 2D Yharez Piece Palette (Zero Emojis!) -->
       <div class="grid grid-cols-6 gap-1.5" id="editorPieces">
-        <button data-edpiece="K" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
+        <button type="button" data-edpiece="K" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
           <canvas data-edcanvas="K" width="38" height="38" class="w-8 h-8 pointer-events-none"></canvas>
           <span data-i18n="pieceK" class="text-[10px] font-extrabold">الملك</span>
         </button>
-        <button data-edpiece="Q" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
+        <button type="button" data-edpiece="Q" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
           <canvas data-edcanvas="Q" width="38" height="38" class="w-8 h-8 pointer-events-none"></canvas>
           <span data-i18n="pieceQ" class="text-[10px] font-extrabold">الوزير</span>
         </button>
-        <button data-edpiece="R" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
+        <button type="button" data-edpiece="R" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
           <canvas data-edcanvas="R" width="38" height="38" class="w-8 h-8 pointer-events-none"></canvas>
           <span data-i18n="pieceR" class="text-[10px] font-extrabold">الصّرح</span>
         </button>
-        <button data-edpiece="B" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
+        <button type="button" data-edpiece="B" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
           <canvas data-edcanvas="B" width="38" height="38" class="w-8 h-8 pointer-events-none"></canvas>
           <span data-i18n="pieceB" class="text-[10px] font-extrabold">السياف</span>
         </button>
-        <button data-edpiece="N" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
+        <button type="button" data-edpiece="N" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
           <canvas data-edcanvas="N" width="38" height="38" class="w-8 h-8 pointer-events-none"></canvas>
           <span data-i18n="pieceN" class="text-[10px] font-extrabold">الجمل</span>
         </button>
-        <button data-edpiece="P" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
+        <button type="button" data-edpiece="P" class="ed-piece-btn rounded-xl py-1.5 flex flex-col items-center gap-0.5 transition">
           <canvas data-edcanvas="P" width="38" height="38" class="w-8 h-8 pointer-events-none"></canvas>
           <span data-i18n="pieceP" class="text-[10px] font-extrabold">البيدق</span>
         </button>
@@ -1255,12 +1270,12 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
         <div class="flex items-center gap-1.5 text-xs">
           <span data-i18n="edTurnLabel" class="text-slate-400 font-bold">الدور:</span>
-          <button id="edTurnW" data-i18n="edWhite" class="px-2.5 py-1 rounded-lg font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/60">أبيض</button>
-          <button id="edTurnB" data-i18n="edBlack" class="px-2.5 py-1 rounded-lg font-extrabold bg-slate-800 text-slate-400 border border-slate-700">أسود</button>
+          <button type="button" id="edTurnW" data-i18n="edWhite" class="px-2.5 py-1 rounded-lg font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/60">أبيض</button>
+          <button type="button" id="edTurnB" data-i18n="edBlack" class="px-2.5 py-1 rounded-lg font-extrabold bg-slate-800 text-slate-400 border border-slate-700">أسود</button>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="btnStartEditorAI" data-i18n="edPlayAI" class="gold-cta text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition active:scale-95">▶ ضد البوت</button>
-          <button id="btnStartFromEditor" data-i18n="edPlay2P" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition active:scale-95">▶ لاعبين (2P)</button>
+          <button type="button" id="btnStartEditorAI" data-i18n="edPlayAI" class="gold-cta text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition active:scale-95">▶ ضد البوت</button>
+          <button type="button" id="btnStartFromEditor" data-i18n="edPlay2P" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition active:scale-95">▶ لاعبين (2P)</button>
         </div>
       </div>
       <p id="editorMsg" class="hidden text-xs font-bold text-rose-400 text-center"></p>
@@ -1301,7 +1316,7 @@
 
     <!-- Clean Match Bottom Action Dock (Adapts cleanly for Bot / 2P / Online) -->
     <nav id="matchBottomDock" class="w-full max-w-[520px] flex items-center gap-2 mt-2.5">
-      <button id="btnUndo" class="flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
+      <button type="button" id="btnUndo" class="flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
         <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
         <span data-i18n="dockUndo">تراجع</span>
       </button>
@@ -1318,7 +1333,7 @@
         <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8"/><circle cx="12" cy="12" r="9"/></svg>
         <span data-i18n="dockDraw">تعادل</span>
       </button>
-      <button id="btnFlip" class="flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
+      <button type="button" id="btnFlip" class="flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
         <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
         <span data-i18n="dockFlip">قلب</span>
       </button>
@@ -1326,7 +1341,7 @@
         <svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
         <span data-i18n="dockResign">استسلام</span>
       </button>
-      <button id="btnRestart" class="flex-1 gold-cta rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black text-slate-950 transition active:scale-95">
+      <button type="button" id="btnRestart" class="flex-1 gold-cta rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black text-slate-950 transition active:scale-95">
         <svg class="w-4 h-4 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
         <span data-i18n="dockRestart">إعادة</span>
       </button>
@@ -3405,7 +3420,7 @@
 
     window.addEventListener('resize', resizeCanvas);
     window.onload = () => {
-      state = createInitialState();
+      if (!state) state = createInitialState();
       resizeCanvas();
       updateUI();
     };
@@ -3539,7 +3554,7 @@
           wins: currentUser.wins || 0,
           losses: currentUser.losses || 0,
           draws: currentUser.draws || 0,
-          online: true,
+          online: false,
           lastSeen: firebase.database.ServerValue.TIMESTAMP
         });
         uRef.onDisconnect().update({ online: false });
@@ -3557,7 +3572,7 @@
           wins: currentUser.wins || 0,
           losses: currentUser.losses || 0,
           draws: currentUser.draws || 0,
-          online: true
+          online: false
         }).catch(() => {});
         if (stablePid) {
           const pidRef = fbDb.ref('rooms/PLAYER_IDS/' + stablePid);
@@ -3816,7 +3831,8 @@
       const inlineList = document.getElementById('homeFriendsInlineList');
       const onlineCount = friendsList.filter(f => f.online).length;
       const badgeEl = document.getElementById('drawerFriendsBadge');
-      if (badgeEl) badgeEl.textContent = String(friendsList.length);
+      const hasPendingReqs = typeof incomingFriendReqs !== 'undefined' && incomingFriendReqs.length > 0;
+      if (badgeEl && !hasPendingReqs) badgeEl.textContent = String(friendsList.length);
       const dotEl = document.getElementById('friendsOnlineDot');
       if (dotEl) dotEl.classList.toggle('hidden', onlineCount === 0);
 
@@ -3826,7 +3842,7 @@
         const safeName = (f.name || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
         const initCh = (f.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
         const avHtml = f.photo
-          ? `<img src="${f.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+          ? `<img src="${escapeHtml(f.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
           : initCh;
         return `<div class="flex items-center justify-between gap-2 bg-slate-950/75 border border-slate-800 rounded-xl px-2.5 py-2">
           <button type="button" data-friend-inspect-idx="${idx}" class="friend-row-inspect-btn flex items-center gap-2 min-w-0 flex-1 text-start">
@@ -3853,9 +3869,7 @@
           });
         });
       }
-      if (inlineList) inlineList.innerHTML = rowsHtml;
-
-      document.querySelectorAll('.invite-friend-btn').forEach(btn => {
+      if (container) container.querySelectorAll('.invite-friend-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
           if (btn.disabled) return;
           const fname = btn.getAttribute('data-invite');
@@ -3909,8 +3923,7 @@
       const t = (typeof I18N !== 'undefined' && I18N[currentLang]) ? I18N[currentLang] : null;
       const isSignedIn = !!currentUser;
 
-      // Strictly gate Online Play, Room Code, Friends, and Sign Out behind Sign-In!
-      homePlayOnlineBtn.classList.toggle('hidden', !isSignedIn);
+      // Strictly gate Room Code, Friends, and Sign Out behind Sign-In (Play Online CTA stays visible as flagship lobby button)!
       signedInOnlineRow.classList.toggle('hidden', !isSignedIn);
       const homeFriendsCard = document.getElementById('homeFriendsCard');
       if (homeFriendsCard) homeFriendsCard.classList.toggle('hidden', !isSignedIn);
@@ -3923,18 +3936,27 @@
         homeTopProfileLabel.classList.remove('hidden');
         drawerAuthLabel.textContent = t ? t.drawerProfile : 'ملفي الشخصي';
 
+        const _topInitEl = document.getElementById('homeTopAvatarInit');
+        const _topInitCh = (currentUser.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
+        if (_topInitEl) _topInitEl.textContent = _topInitCh;
         if (currentUser.photo) {
           homeTopAvatarImg.src = currentUser.photo;
           homeTopAvatarImg.classList.remove('hidden');
           homeTopAvatarSvg.classList.add('hidden');
+          if (_topInitEl) _topInitEl.classList.add('hidden');
           document.getElementById('profileAvatarImg').src = currentUser.photo;
           document.getElementById('profileAvatarImg').classList.remove('hidden');
           document.getElementById('profileAvatarSvg').classList.add('hidden');
           const _habInit = (currentUser.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
-          homeAuthBadge.innerHTML = `<img src="${currentUser.photo}" alt="" onerror="this.parentElement.textContent='${_habInit}'" class="w-full h-full object-cover"/>`;
+          homeAuthBadge.innerHTML = `<img src="${escapeHtml(currentUser.photo)}" alt="" onerror="this.parentElement.textContent='${_habInit}'" class="w-full h-full object-cover"/>`;
         } else {
           homeTopAvatarImg.classList.add('hidden');
-          homeTopAvatarSvg.classList.remove('hidden');
+          if (_topInitEl) {
+            _topInitEl.classList.remove('hidden');
+            homeTopAvatarSvg.classList.add('hidden');
+          } else {
+            homeTopAvatarSvg.classList.remove('hidden');
+          }
           document.getElementById('profileAvatarImg').classList.add('hidden');
           document.getElementById('profileAvatarSvg').classList.remove('hidden');
           homeAuthBadge.textContent = currentUser.name.charAt(0).toUpperCase();
@@ -3957,6 +3979,8 @@
       } else {
         homeTopProfileLabel.classList.add('hidden');
         homeTopAvatarImg.classList.add('hidden');
+        const _topInitGuest = document.getElementById('homeTopAvatarInit');
+        if (_topInitGuest) { _topInitGuest.textContent = ''; _topInitGuest.classList.add('hidden'); }
         homeTopAvatarSvg.classList.remove('hidden');
         drawerAuthLabel.textContent = t ? t.drawerSignIn : 'تسجيل الدخول';
         homeAuthBadge.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.01c-1.08.72-2.46 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.27V6.62H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l4-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.62l4 3.11C6.23 6.88 8.88 4.77 12 4.77z"/></svg>';
@@ -4031,10 +4055,9 @@
       openFriendsModal();
     });
     document.getElementById('drawerBtnSignOut').addEventListener('click', () => {
-      currentUser = null;
-      saveUserProfile();
       homeMenuDrawer.classList.add('hidden');
-      renderProfileUI();
+      const pSignOut = document.getElementById('btnProfileSignOut');
+      if (pSignOut) pSignOut.click();
     });
 
     // Main Play Buttons
@@ -4057,12 +4080,22 @@
     friendsModal.addEventListener('click', (e) => { if (e.target === friendsModal) friendsModal.classList.add('hidden'); });
     function showFriendsFeedback(text, isError) {
       const fb = document.getElementById('friendsFeedback');
-      if (!fb) return;
-      fb.textContent = text;
-      fb.className = isError
-        ? 'text-[11px] font-bold text-rose-300 text-center bg-rose-500/10 border border-rose-400/30 rounded-lg py-1.5 px-2'
-        : 'text-[11px] font-bold text-emerald-300 text-center bg-emerald-500/10 border border-emerald-400/30 rounded-lg py-1.5 px-2';
-      fb.classList.remove('hidden');
+      if (fb) {
+        fb.textContent = text;
+        fb.className = isError
+          ? 'text-[11px] font-bold text-rose-300 text-center bg-rose-500/10 border border-rose-400/30 rounded-lg py-1.5 px-2'
+          : 'text-[11px] font-bold text-emerald-300 text-center bg-emerald-500/10 border border-emerald-400/30 rounded-lg py-1.5 px-2';
+        fb.classList.remove('hidden');
+      }
+      if (friendsModal && friendsModal.classList.contains('hidden')) {
+        const toast = document.getElementById('exitToast');
+        if (toast) {
+          toast.textContent = text;
+          toast.classList.remove('hidden');
+          if (window._yharezToastTimer) clearTimeout(window._yharezToastTimer);
+          window._yharezToastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+        }
+      }
       if (window._yharezFriendsFbTimer) clearTimeout(window._yharezFriendsFbTimer);
       window._yharezFriendsFbTimer = setTimeout(() => { fb.classList.add('hidden'); }, 3500);
       if (friendsModal && friendsModal.classList.contains('hidden')) {
@@ -4238,7 +4271,7 @@
         const initCh = (p.name || 'P').replace(/[^a-zA-Z0-9؀-ۿ]/g, '').charAt(0).toUpperCase() || 'P';
         const rk = getGerRank(p.elo || 1000);
         const avHtml = p.photo
-          ? `<img src="${p.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+          ? `<img src="${escapeHtml(p.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
           : `<span class="text-sm font-black text-amber-200">${initCh}</span>`;
         const isFriend = friendUids.has(p.uid);
         const isSent = sentFriendRequestUids.has(p.uid);
@@ -4352,7 +4385,7 @@
                   losses: tv.losses,
                   draws: tv.draws,
                   playerId: ensurePermanentPlayerId(targetUid, tv.playerId),
-                  online: Boolean(onlineMap[targetUid] || tv.online),
+                  online: Boolean(onlineMap[targetUid]),
                   _score: 100
                 });
               } else {
@@ -4368,7 +4401,7 @@
                     losses: uv.losses,
                     draws: uv.draws,
                     playerId: ensurePermanentPlayerId(targetUid, uv.playerId),
-                    online: Boolean(onlineMap[targetUid] || uv.online),
+                    online: Boolean(onlineMap[targetUid]),
                     _score: 100
                   });
                 }
@@ -4391,7 +4424,7 @@
           else if (recLower.startsWith(lowerQ)) score = 70;
           else if (recLower.includes(lowerQ) || (upperQ.length >= 3 && recPid.includes(upperQ))) score = 50;
           if (score > 0) {
-            const isOnline = Boolean(onlineMap[realUid] || val.online);
+            const isOnline = Boolean(onlineMap[realUid]);
             matchedMap.set(realUid, {
               uid: realUid,
               name: recName,
@@ -4649,6 +4682,7 @@
       }
     });
     document.getElementById('onlineModalClose').addEventListener('click', () => onlineModal.classList.add('hidden'));
+    onlineModal.addEventListener('click', (e) => { if (e.target === onlineModal) onlineModal.classList.add('hidden'); });
 
     // Profile / Auth & Device Gallery Photo Upload Handlers
     function openProfileModal() {
@@ -4934,7 +4968,10 @@
     document.getElementById('btnProfileSignOut').addEventListener('click', async () => {
       try {
         if (fbReady && fbDb && currentUser && currentUser.uid) {
-          await fbDb.ref('users/' + currentUser.uid).update({ online: false });
+          await Promise.all([
+            fbDb.ref('rooms/ONLINE_USERS/' + currentUser.uid).remove().catch(() => {}),
+            fbDb.ref('users/' + currentUser.uid).update({ online: false }).catch(() => {})
+          ]);
         }
         if (fbReady && fbAuth) await fbAuth.signOut();
         if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseAuthentication) {
@@ -5589,6 +5626,7 @@
         const active = b.getAttribute('data-theme') === currentBoardTheme;
         b.classList.toggle('border-amber-400', active);
         b.classList.toggle('border-2', active);
+        b.classList.toggle('border', !active);
         b.classList.toggle('border-slate-700', !active);
       });
     }
@@ -5710,7 +5748,12 @@
     // =========================================================================
     // LIVE CLOCKS, CAPTURED PIECES, MATERIAL ADVANTAGE & EVAL BAR
     // =========================================================================
+    const VALID_TCS = new Set(['1+0', '3+2', '5+0', '10+0', '0+0']);
     let selectedTimeControl = '5+0';
+    try {
+      const savedTc = localStorage.getItem('yharez_tc');
+      if (savedTc && VALID_TCS.has(savedTc)) selectedTimeControl = savedTc;
+    } catch (e) {}
     let clockWhiteMs = 0, clockBlackMs = 0, clockIncMs = 0, clockInterval = null;
 
     function formatClock(ms) {
@@ -5818,7 +5861,7 @@
         oppAvEl.innerHTML = botSvg;
       } else if (currentGameMode === 'online' && typeof onlineOpponentPhoto !== 'undefined' && onlineOpponentPhoto) {
         const _oppInit = (oppName || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
-        oppAvEl.innerHTML = `<img src="${onlineOpponentPhoto}" alt="" onerror="this.parentElement.textContent='${_oppInit}'" class="w-full h-full object-cover" />`;
+        oppAvEl.innerHTML = `<img src="${escapeHtml(onlineOpponentPhoto)}" alt="" onerror="this.parentElement.textContent='${_oppInit}'" class="w-full h-full object-cover" />`;
       } else {
         oppAvEl.textContent = oppAvatar;
       }
@@ -5827,7 +5870,7 @@
 
       if (currentUser && currentUser.photo) {
         const _myInit = (myName || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
-        myAvEl.innerHTML = `<img src="${currentUser.photo}" alt="" onerror="this.parentElement.textContent='${_myInit}'" class="w-full h-full object-cover" />`;
+        myAvEl.innerHTML = `<img src="${escapeHtml(currentUser.photo)}" alt="" onerror="this.parentElement.textContent='${_myInit}'" class="w-full h-full object-cover" />`;
       } else {
         myAvEl.innerHTML = userSvg;
       }
@@ -5861,12 +5904,16 @@
     document.querySelectorAll('.tc-choice').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedTimeControl = btn.getAttribute('data-tc') || '5+0';
+        try { localStorage.setItem('yharez_tc', selectedTimeControl); } catch (e) {}
         document.getElementById('timeControlModal').classList.add('hidden');
         startAutoMatchmaking();
       });
     });
     document.getElementById('btnCloseTC').addEventListener('click', () => {
       document.getElementById('timeControlModal').classList.add('hidden');
+    });
+    document.getElementById('timeControlModal').addEventListener('click', (e) => {
+      if (e.target.id === 'timeControlModal') e.currentTarget.classList.add('hidden');
     });
 
     document.querySelectorAll('.bot-lvl-btn').forEach(btn => {
@@ -5878,6 +5925,9 @@
     });
     document.getElementById('btnCloseBotLadder').addEventListener('click', () => {
       document.getElementById('botLadderModal').classList.add('hidden');
+    });
+    document.getElementById('botLadderModal').addEventListener('click', (e) => {
+      if (e.target.id === 'botLadderModal') e.currentTarget.classList.add('hidden');
     });
 
     // Hint Button in Bot Mode
@@ -6051,14 +6101,41 @@
       const avEl = document.getElementById('inspOppAvatar');
       if (inspectedPlayer.photo) {
         const _inspInit = (inspectedPlayer.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
-        avEl.innerHTML = `<img src="${inspectedPlayer.photo}" alt="" onerror="this.parentElement.textContent='${_inspInit}'" class="w-full h-full object-cover" />`;
+        avEl.innerHTML = `<img src="${escapeHtml(inspectedPlayer.photo)}" alt="" onerror="this.parentElement.textContent='${_inspInit}'" class="w-full h-full object-cover" />`;
       } else {
         avEl.textContent = inspectedPlayer.name.charAt(0).toUpperCase();
       }
       document.getElementById('inspOppRankIcon').textContent = rk.icon;
       document.getElementById('inspOppName').textContent = inspectedPlayer.name;
       const oppPid = inspectedPlayer.uid ? ensurePermanentPlayerId(inspectedPlayer.uid, player.playerId) : '';
-      document.getElementById('inspOppTier').textContent = `${rk.label} • ${inspectedPlayer.elo} ${t.ratingUnit}${oppPid ? ' • ' + oppPid : ''}`;
+      document.getElementById('inspOppTier').textContent = `${rk.label} • ${inspectedPlayer.elo} ${t.ratingUnit}`;
+      const idBtn = document.getElementById('inspOppIdBtn');
+      const idVal = document.getElementById('inspOppIdVal');
+      if (idBtn && idVal) {
+        if (oppPid) {
+          idVal.textContent = oppPid;
+          idBtn.setAttribute('data-pid', oppPid);
+          idBtn.classList.remove('hidden');
+        } else {
+          idBtn.classList.add('hidden');
+        }
+      }
+      const isLiveOnline = Boolean(inspectedPlayer.uid && window._yharezOnlineMap && window._yharezOnlineMap[inspectedPlayer.uid]);
+      const stDot = document.getElementById('inspOppStatusDot');
+      const stTxt = document.getElementById('inspOppStatusText');
+      const statusCopy = {
+        ar: { on: 'متصل الآن', off: 'غير متصل' },
+        en: { on: 'Online now', off: 'Offline' },
+        fr: { on: 'En ligne', off: 'Hors ligne' },
+        es: { on: 'En línea', off: 'Desconectado' }
+      }[currentLang] || { on: 'متصل الآن', off: 'غير متصل' };
+      if (stDot) stDot.className = `absolute bottom-0 end-0 w-3.5 h-3.5 rounded-full ${isLiveOnline ? 'bg-emerald-400' : 'bg-slate-500'} ring-2 ring-slate-900`;
+      if (stTxt) {
+        stTxt.textContent = isLiveOnline ? statusCopy.on : statusCopy.off;
+        stTxt.className = isLiveOnline
+          ? 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35'
+          : 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-400 border border-slate-700/70';
+      }
       document.getElementById('inspOppFeedback').classList.add('hidden');
       document.getElementById('inspOppW').textContent = typeof player.wins === 'number' ? player.wins : '—';
       document.getElementById('inspOppL').textContent = typeof player.losses === 'number' ? player.losses : '—';
@@ -6066,9 +6143,12 @@
 
       // Hide or update Add Friend button if inspecting yourself, guest, existing friend, or already sent
       const addBtn = document.getElementById('btnAddOppFriend');
+      const closeBtn = document.getElementById('btnCloseInspectOpp');
       const isSelf = !!(currentUser && inspectedPlayer.uid && currentUser.uid === inspectedPlayer.uid);
+      const hideAdd = isSelf || !currentUser;
+      if (closeBtn) closeBtn.classList.toggle('flex-1', hideAdd);
       if (addBtn) {
-        addBtn.classList.toggle('hidden', isSelf || !currentUser);
+        addBtn.classList.toggle('hidden', hideAdd);
         const alreadyFriend = Boolean(inspectedPlayer.uid && (friendsList || []).some(f => f.uid === inspectedPlayer.uid));
         const hasIncomingReq = Boolean(inspectedPlayer.uid && typeof incomingFriendReqs !== 'undefined' && incomingFriendReqs.some(r => r.fromUid === inspectedPlayer.uid));
         const alreadySent = Boolean(inspectedPlayer.uid && typeof sentFriendRequestUids !== 'undefined' && sentFriendRequestUids.has(inspectedPlayer.uid));
@@ -6101,20 +6181,31 @@
             fbDb.ref('users/' + inspectedPlayer.uid).once('value').catch(() => null),
             fbDb.ref('rooms/LEADERBOARD/' + inspectedPlayer.uid).once('value').catch(() => null)
           ]);
-          const d = (uSnap && uSnap.val()) || (lbSnap && lbSnap.val());
+          const uVal = (uSnap && uSnap.val()) || {};
+          const lbVal = (lbSnap && lbSnap.val()) || {};
+          const d = (Object.keys(uVal).length || Object.keys(lbVal).length) ? { ...lbVal, ...uVal } : null;
           if (d && inspectedPlayer && inspectedPlayer.uid === player.uid) {
-            const liveElo = typeof d.elo === 'number' ? d.elo : inspectedPlayer.elo;
+            const liveElo = typeof uVal.elo === 'number' ? uVal.elo : (typeof lbVal.elo === 'number' ? lbVal.elo : inspectedPlayer.elo);
             inspectedPlayer.elo = liveElo;
             const liveRk = getGerRank(liveElo);
             document.getElementById('inspOppRankIcon').textContent = liveRk.icon;
             const livePid = ensurePermanentPlayerId(inspectedPlayer.uid, d.playerId || player.playerId);
-            document.getElementById('inspOppTier').textContent = `${liveRk.label} • ${liveElo} ${t.ratingUnit}${livePid ? ' • ' + livePid : ''}`;
-            document.getElementById('inspOppW').textContent = d.wins || 0;
-            document.getElementById('inspOppL').textContent = d.losses || 0;
-            document.getElementById('inspOppD').textContent = d.draws || 0;
-            if (d.photo) {
+            document.getElementById('inspOppTier').textContent = `${liveRk.label} • ${liveElo} ${t.ratingUnit}`;
+            if (idBtn && idVal && livePid) {
+              idVal.textContent = livePid;
+              idBtn.setAttribute('data-pid', livePid);
+              idBtn.classList.remove('hidden');
+            }
+            const liveW = typeof uVal.wins === 'number' ? uVal.wins : (typeof lbVal.wins === 'number' ? lbVal.wins : 0);
+            const liveL = typeof uVal.losses === 'number' ? uVal.losses : (typeof lbVal.losses === 'number' ? lbVal.losses : 0);
+            const liveD = typeof uVal.draws === 'number' ? uVal.draws : (typeof lbVal.draws === 'number' ? lbVal.draws : 0);
+            document.getElementById('inspOppW').textContent = liveW;
+            document.getElementById('inspOppL').textContent = liveL;
+            document.getElementById('inspOppD').textContent = liveD;
+            const livePhoto = uVal.photo || lbVal.photo || null;
+            if (livePhoto) {
               const initCh = (inspectedPlayer.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
-              avEl.innerHTML = `<img src="${d.photo}" alt="" onerror="this.parentElement.textContent='${initCh}'" class="w-full h-full object-cover" />`;
+              avEl.innerHTML = `<img src="${escapeHtml(livePhoto)}" alt="" onerror="this.parentElement.textContent='${initCh}'" class="w-full h-full object-cover" />`;
             }
           }
         } catch (e) {}
@@ -6128,6 +6219,33 @@
     document.getElementById('btnCloseInspectOpp').addEventListener('click', () => {
       document.getElementById('inspectOpponentModal').classList.add('hidden');
     });
+    const inspOppIdBtnEl = document.getElementById('inspOppIdBtn');
+    if (inspOppIdBtnEl) {
+      inspOppIdBtnEl.addEventListener('click', () => {
+        const pid = inspOppIdBtnEl.getAttribute('data-pid');
+        if (!pid) return;
+        const copiedMap = { ar: 'تم نسخ الـ ID ✓', en: 'Player ID copied ✓', fr: 'ID copié ✓', es: 'ID copiado ✓' };
+        const fb = document.getElementById('inspOppFeedback');
+        const showOk = () => {
+          if (fb) {
+            fb.textContent = `${copiedMap[currentLang] || copiedMap.ar} (${pid})`;
+            fb.className = 'text-[11px] font-bold text-emerald-300';
+            fb.classList.remove('hidden');
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pid).then(showOk).catch(showOk);
+        } else {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = pid; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (e) {}
+          showOk();
+        }
+      });
+    }
     document.getElementById('inspectOpponentModal').addEventListener('click', (e) => {
       if (e.target.id === 'inspectOpponentModal') document.getElementById('inspectOpponentModal').classList.add('hidden');
     });
@@ -6350,23 +6468,27 @@
         if (arr.length === 0) { list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">—</p>'; return; }
         list.innerHTML = arr.map((p, idx) => {
           const rk = getGerRank(p.elo || 1000);
-          const safeName = (p.name || 'Player').replace(/</g, '&lt;');
+          const safeName = escapeHtml(p.name || 'Player');
           const _lbInit = (p.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
-          const avHtml = p.photo
-            ? `<img src="${p.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-black flex items-center justify-center shrink-0',textContent:'${_lbInit}'}))" class="w-7 h-7 rounded-full object-cover border border-amber-400/40 shrink-0" />`
-            : `<span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-black flex items-center justify-center shrink-0">${safeName.charAt(0).toUpperCase()}</span>`;
-          return `<button type="button" data-lb-idx="${idx}" class="lb-player-row w-full flex items-center justify-between bg-slate-950/80 hover:bg-slate-800/80 border border-slate-800 hover:border-amber-400/40 rounded-xl px-3 py-2 text-start transition active:scale-[0.99]">
+          const isMe = Boolean(currentUser && p.uid && currentUser.uid === p.uid);
+          const isOnline = Boolean(p.uid && window._yharezOnlineMap && window._yharezOnlineMap[p.uid]);
+          const avInner = p.photo
+            ? `<img src="${escapeHtml(p.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-black flex items-center justify-center shrink-0',textContent:'${_lbInit}'}))" class="w-7 h-7 rounded-full object-cover border border-amber-400/40 shrink-0" />`
+            : `<span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-black flex items-center justify-center shrink-0">${_lbInit}</span>`;
+          const avHtml = `<span class="relative w-7 h-7 shrink-0 inline-flex">${avInner}${isOnline ? '<span class="absolute -bottom-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-950"></span>' : ''}</span>`;
+          const rowBorder = isMe ? 'bg-amber-500/10 border-amber-400/55 hover:border-amber-300' : 'bg-slate-950/80 border-slate-800 hover:bg-slate-800/80 hover:border-amber-400/40';
+          return `<button type="button" data-lb-idx="${idx}" class="lb-player-row w-full flex items-center justify-between ${rowBorder} border rounded-xl px-3 py-2 text-start transition active:scale-[0.99]">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-7 text-center text-xs font-black shrink-0 ${idx < 3 ? 'text-amber-300' : 'text-slate-500'}">#${idx + 1}</span>
               ${avHtml}
               <div class="min-w-0">
-                <div class="text-xs font-extrabold text-slate-100 truncate">${safeName}</div>
+                <div class="text-xs font-extrabold ${isMe ? 'text-amber-200' : 'text-slate-100'} truncate">${safeName}</div>
                 <div class="text-[10px] text-slate-400 font-bold">${rk.label}</div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <span class="text-xs font-black text-amber-300">${p.elo || 1000} ${I18N[currentLang].ratingUnit}</span>
-              <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="w-3.5 h-3.5 text-slate-500 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </div>
           </button>`;
         }).join('');
@@ -6379,6 +6501,7 @@
       } catch (e) { list.innerHTML = '<p class="text-xs text-rose-400 text-center py-4">Error</p>'; }
     });
     document.getElementById('btnCloseLeaderboard').addEventListener('click', () => document.getElementById('leaderboardModal').classList.add('hidden'));
+    document.getElementById('leaderboardModal').addEventListener('click', (e) => { if (e.target.id === 'leaderboardModal') e.currentTarget.classList.add('hidden'); });
 
     // Live Spectate
     document.getElementById('drawerBtnSpectate').addEventListener('click', async () => {
@@ -6419,6 +6542,7 @@
       } catch (e) { list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${I18N[currentLang].noLiveMatches}</p>`; }
     });
     document.getElementById('btnCloseSpectate').addEventListener('click', () => document.getElementById('spectateModal').classList.add('hidden'));
+    document.getElementById('spectateModal').addEventListener('click', (e) => { if (e.target.id === 'spectateModal') e.currentTarget.classList.add('hidden'); });
 
     // Persistent Real Friend Requests & Mutual Friends Sync (Firebase RTDB under rooms/)
     let incomingFriendReqs = [];
@@ -6460,7 +6584,7 @@
         const safeName = (req.fromName || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const initCh = (req.fromName || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
         const avHtml = req.fromPhoto
-          ? `<img src="${req.fromPhoto}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-[11px] font-black text-amber-300',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+          ? `<img src="${escapeHtml(req.fromPhoto)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-[11px] font-black text-amber-300',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
           : initCh;
         return `<div class="flex items-center justify-between gap-2 bg-slate-950/90 border border-amber-400/25 rounded-xl px-2.5 py-2">
           <button type="button" data-req-inspect="${idx}" class="req-inspect-btn flex items-center gap-2 min-w-0 flex-1 text-start">
@@ -6539,7 +6663,7 @@
       if (!avEl) return;
       const initCh = (name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
       if (photo) {
-        avEl.innerHTML = `<img src="${photo}" alt="" onerror="this.parentElement.textContent='${initCh}'" class="w-full h-full object-cover" />`;
+        avEl.innerHTML = `<img src="${escapeHtml(photo)}" alt="" onerror="this.parentElement.textContent='${initCh}'" class="w-full h-full object-cover" />`;
       } else {
         avEl.textContent = initCh;
       }
@@ -6586,6 +6710,10 @@
       if (fbReady && fbDb) {
         try { fbDb.ref('rooms/ONLINE_USERS').off(); } catch (e) {}
       }
+      if (window._yharezPresenceCleanup) {
+        window.removeEventListener('pagehide', window._yharezPresenceCleanup);
+        window._yharezPresenceCleanup = null;
+      }
       if (!activeSocialUid || !fbReady || !fbDb) return;
       try {
         fbDb.ref('rooms/FRIENDS/' + activeSocialUid).off();
@@ -6615,13 +6743,7 @@
             try {
               fbDb.ref('rooms/ONLINE_USERS').on('value', (osnap) => {
                 window._yharezOnlineMap = osnap.val() || {};
-                const liveTxt = document.getElementById('homeLiveOnlineText');
-                if (liveTxt) {
-                  const totalLive = Object.keys(window._yharezOnlineMap).length;
-                  const liveLabels = { ar: 'متصل الآن', en: 'online now', fr: 'en ligne', es: 'en línea' };
-                  const ll = liveLabels[currentLang] || liveLabels.ar;
-                  liveTxt.textContent = totalLive > 0 ? `${totalLive} ${ll}` : ll;
-                }
+                if (typeof window.updateHomeLiveOnlinePill === 'function') window.updateHomeLiveOnlinePill();
               });
             } catch (e) {}
           }
@@ -6637,17 +6759,18 @@
           const myOnlineRef = fbDb.ref('rooms/ONLINE_USERS/' + u.uid);
           myOnlineRef.set(true).catch(() => {});
           myOnlineRef.onDisconnect().remove();
+          if (window._yharezPresenceCleanup) {
+            window.removeEventListener('pagehide', window._yharezPresenceCleanup);
+          }
+          window._yharezPresenceCleanup = () => {
+            try { myOnlineRef.remove(); } catch (e) {}
+          };
+          window.addEventListener('pagehide', window._yharezPresenceCleanup);
           fbDb.ref('rooms/ONLINE_USERS').on('value', (osnap) => {
             window._yharezOnlineMap = osnap.val() || {};
             friendsList.forEach(f => { f.online = !!window._yharezOnlineMap[f.uid]; });
             renderFriendsList();
-            const liveTxt = document.getElementById('homeLiveOnlineText');
-            if (liveTxt) {
-              const totalLive = Object.keys(window._yharezOnlineMap).length;
-              const liveLabels = { ar: 'متصل الآن', en: 'online now', fr: 'en ligne', es: 'en línea' };
-              const ll = liveLabels[currentLang] || liveLabels.ar;
-              liveTxt.textContent = totalLive > 0 ? `${totalLive} ${ll}` : ll;
-            }
+            if (typeof window.updateHomeLiveOnlinePill === 'function') window.updateHomeLiveOnlinePill();
           });
         } catch (e) {}
 
@@ -6916,21 +7039,29 @@
           pushNavGuard();
           return;
         }
-        // 1. Dedicated Edit Profile view -> back to Profile view
+        // 1. Topmost overlay modals (strictly ordered by z-index)
+        const topModals = ['inspectOpponentModal', 'resignConfirmModal', 'chatModal', 'playerSearchModal'];
+        for (const mid of topModals) {
+          if (isVisible(mid)) {
+            document.getElementById(mid).classList.add('hidden');
+            pushNavGuard();
+            return;
+          }
+        }
+        // 2. Dedicated Edit Profile view -> back to Profile view
         if (isVisible('profileModal') && isVisible('profileEditView')) {
           closeEditProfileView();
           pushNavGuard();
           return;
         }
-        // 2. Profile page -> back to Lobby
+        // 3. Profile page -> back to Lobby
         if (isVisible('profileModal')) {
           profileModal.classList.add('hidden');
           pushNavGuard();
           return;
         }
-        // 3. Modals & Overlays (highest priority first)
+        // 4. Secondary Modals & Overlays
         const closeableModals = [
-          'resignConfirmModal', 'chatModal', 'inspectOpponentModal', 'playerSearchModal',
           'gameOverModal', 'leaderboardModal', 'spectateModal',
           'botLadderModal', 'timeControlModal',
           'onlineModal', 'friendsModal'
@@ -6983,6 +7114,26 @@
           window._yharezToastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2000);
         }
       });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (isVisible('onboardingScreen') || isVisible('promoModal') || isVisible('swapDropModal')) return;
+        const escOrder = [
+          'inspectOpponentModal', 'resignConfirmModal', 'chatModal', 'playerSearchModal',
+          'gameOverModal', 'leaderboardModal', 'spectateModal',
+          'botLadderModal', 'timeControlModal', 'onlineModal', 'friendsModal', 'homeMenuDrawer'
+        ];
+        for (const mid of escOrder) {
+          if (isVisible(mid)) {
+            document.getElementById(mid).classList.add('hidden');
+            return;
+          }
+        }
+        if (isVisible('profileModal')) {
+          if (isVisible('profileEditView')) closeEditProfileView();
+          else profileModal.classList.add('hidden');
+        }
+      });
     })();
 
     // =========================================================================
@@ -6992,7 +7143,7 @@
       const STAGE1_I18N = {
         ar: {
           rankBtn: 'الترتيب', tc5: '5 دقائق', tc10: '10 دقائق', tcOpen: 'مفتوح', tcMore: 'المزيد',
-          onlineFriends: 'الأصدقاء المتصلون', allFriends: 'الكل ›', challenge: 'تحدي',
+          onlineFriends: 'الأصدقاء المتصلون', allFriends: 'الكل ‹', challenge: 'تحدي',
           navHome: 'الرئيسية', navMatches: 'المباريات', navMessages: 'الرسائل', navProfile: 'ملفي',
           guestRankHint: 'سجّل الدخول لحفظ رتبتك', maxRank: 'أعلى رتبة ملكية',
           nextRankFmt: (rem, lbl) => `+${rem} إلى ${lbl}`
@@ -7048,24 +7199,21 @@
             window._yharezToastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
           }
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(pid).then(done).catch(() => {
-            try {
-              const ta = document.createElement('textarea');
-              ta.value = pid; ta.style.position = 'fixed'; ta.style.opacity = '0';
-              document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-              document.body.removeChild(ta);
-            } catch (e) {}
-            done();
-          });
-        } else {
+        const legacyCopy = () => {
+          let ok = false;
           try {
             const ta = document.createElement('textarea');
             ta.value = pid; ta.style.position = 'fixed'; ta.style.opacity = '0';
-            document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+            document.body.appendChild(ta); ta.select();
+            ok = document.execCommand('copy');
             document.body.removeChild(ta);
           } catch (e) {}
-          done();
+          if (ok) done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pid).then(done).catch(legacyCopy);
+        } else {
+          legacyCopy();
         }
       }
       const btnCopyPid = document.getElementById('btnCopyPlayerId');
@@ -7074,6 +7222,42 @@
       if (btnHomePid) btnHomePid.addEventListener('click', copyPermanentId);
 
       function getS1T() { return STAGE1_I18N[currentLang] || STAGE1_I18N.ar; }
+      function updateHomeLiveOnlinePill() {
+        const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        const totalLive = isOffline ? 0 : Object.keys(window._yharezOnlineMap || {}).length;
+        const livePill = document.getElementById('homeLiveOnlinePill');
+        const liveTxt = document.getElementById('homeLiveOnlineText');
+        const livePing = document.getElementById('homeLiveOnlinePing');
+        const liveDot = document.getElementById('homeLiveOnlineDot');
+        if (liveTxt) {
+          const liveLabels = { ar: 'متصل الآن', en: 'online now', fr: 'en ligne', es: 'en línea' };
+          const offLabels = { ar: 'غير متصل', en: 'Offline', fr: 'Hors ligne', es: 'Sin conexión' };
+          const ll = liveLabels[currentLang] || liveLabels.ar;
+          const ol = offLabels[currentLang] || offLabels.ar;
+          liveTxt.textContent = isOffline ? ol : `${totalLive} ${ll}`;
+          liveTxt.classList.toggle('text-emerald-300', !isOffline && totalLive > 0);
+          liveTxt.classList.toggle('text-slate-400', isOffline || totalLive === 0);
+        }
+        if (livePill) {
+          livePill.classList.toggle('bg-emerald-500/10', !isOffline && totalLive > 0);
+          livePill.classList.toggle('border-emerald-400/30', !isOffline && totalLive > 0);
+          livePill.classList.toggle('bg-slate-800/60', isOffline || totalLive === 0);
+          livePill.classList.toggle('border-slate-700/70', isOffline || totalLive === 0);
+        }
+        if (livePing) livePing.classList.toggle('hidden', isOffline || totalLive === 0);
+        if (liveDot) {
+          liveDot.classList.toggle('bg-emerald-400', !isOffline && totalLive > 0);
+          liveDot.classList.toggle('bg-slate-500', isOffline || totalLive === 0);
+        }
+      }
+      window.addEventListener('online', () => {
+        updateHomeLiveOnlinePill();
+        if (typeof refreshTopGlobalRank === 'function') refreshTopGlobalRank();
+      });
+      window.addEventListener('offline', () => {
+        updateHomeLiveOnlinePill();
+      });
+      window.updateHomeLiveOnlinePill = updateHomeLiveOnlinePill;
       function applyStage1Labels() {
         const s = getS1T();
         const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
@@ -7087,6 +7271,20 @@
         setTxt('navLblMatches', s.navMatches);
         setTxt('navLblMessages', s.navMessages);
         setTxt('navLblProfile', s.navProfile);
+        const homeTips = {
+          ar: { menu: 'الإعدادات والقائمة', rank: 'الترتيب العالمي', prof: 'حساب اللاعب', pid: 'نسخ الـ ID', tc: 'خيارات وقت إضافية', nav: 'التنقل الرئيسي' },
+          en: { menu: 'Settings & Menu', rank: 'Global Leaderboard', prof: 'Player Profile', pid: 'Copy Player ID', tc: 'More time controls', nav: 'Main Navigation' },
+          fr: { menu: 'Paramètres et menu', rank: 'Classement mondial', prof: 'Profil du joueur', pid: 'Copier ID', tc: 'Plus de cadences', nav: 'Navigation principale' },
+          es: { menu: 'Ajustes y menú', rank: 'Clasificación mundial', prof: 'Perfil del jugador', pid: 'Copiar ID', tc: 'Más controles de tiempo', nav: 'Navegación principal' }
+        }[currentLang] || { menu: 'الإعدادات والقائمة', rank: 'الترتيب العالمي', prof: 'حساب اللاعب', pid: 'نسخ الـ ID', tc: 'خيارات وقت إضافية', nav: 'التنقل الرئيسي' };
+        const setTip = (id, v) => { const el = document.getElementById(id); if (el) { el.title = v; el.setAttribute('aria-label', v); } };
+        setTip('homeBtnMenu', homeTips.menu);
+        setTip('homeBtnTopRank', homeTips.rank);
+        setTip('homeBtnProfile', homeTips.prof);
+        setTip('homeRankIdBtn', homeTips.pid);
+        setTip('homeTcMoreBtn', homeTips.tc);
+        const hNav = document.getElementById('homeBottomNav');
+        if (hNav) hNav.setAttribute('aria-label', homeTips.nav);
         if (typeof applyPlayerSearchI18n === 'function') applyPlayerSearchI18n();
         const afi = document.getElementById('addFriendInput');
         if (afi) afi.placeholder = (PID_COPY_MSG[currentLang] || PID_COPY_MSG.ar).ph;
@@ -7108,11 +7306,17 @@
         if (moreBtn) moreBtn.classList.toggle('active', !matchedQuick);
         const badge = document.getElementById('homePlayOnlineTcBadge');
         if (badge) badge.textContent = tc === '0+0' ? '∞' : tc;
+        document.querySelectorAll('.tc-choice').forEach(btn => {
+          const isSel = btn.getAttribute('data-tc') === tc;
+          btn.classList.toggle('border-amber-400', isSel);
+          btn.classList.toggle('bg-amber-500/15', isSel);
+        });
       }
 
       document.querySelectorAll('[data-home-tc]').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedTimeControl = btn.getAttribute('data-home-tc') || '5+0';
+          try { localStorage.setItem('yharez_tc', selectedTimeControl); } catch (e) {}
           syncHomeTimeControlPills();
         });
       });
@@ -7120,6 +7324,7 @@
       const tcMoreBtn = document.getElementById('homeTcMoreBtn');
       if (tcMoreBtn) {
         tcMoreBtn.addEventListener('click', () => {
+          syncHomeTimeControlPills();
           const m = document.getElementById('timeControlModal');
           if (m) m.classList.remove('hidden');
         });
@@ -7157,6 +7362,10 @@
 
       if (navHome) {
         navHome.addEventListener('click', () => {
+          ['homeMenuDrawer','leaderboardModal','spectateModal','friendsModal','profileModal','playerSearchModal','timeControlModal','botLadderModal','inspectOpponentModal'].forEach(mid => {
+            const el = document.getElementById(mid);
+            if (el) el.classList.add('hidden');
+          });
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
@@ -7199,22 +7408,27 @@
           return;
         }
         try {
-          rankFetchUid = currentUser.uid;
-          rankFetchElo = currentUser.elo || 1000;
-          rankFetchDone = true;
+          const reqUid = currentUser.uid;
+          const reqElo = (typeof currentUser.elo === 'number' && Number.isFinite(currentUser.elo)) ? currentUser.elo : 1000;
           const snap = await fbDb.ref('rooms/LEADERBOARD').once('value');
+          if (!currentUser || currentUser.uid !== reqUid) return;
+          rankFetchUid = reqUid;
+          rankFetchElo = reqElo;
+          rankFetchDone = true;
           const raw = snap.val() || {};
           const arr = Object.entries(raw)
             .map(([uid, val]) => ({ ...(val || {}), uid: (val && val.uid) || uid }))
             .sort((a, b) => (b.elo || 1000) - (a.elo || 1000));
-          const idx = arr.findIndex(p => p.uid === currentUser.uid);
+          const idx = arr.findIndex(p => p.uid === reqUid);
           if (idx >= 0) {
             cachedUserGlobalRank = idx + 1;
             lbl.textContent = '#' + cachedUserGlobalRank;
           } else {
+            cachedUserGlobalRank = null;
             lbl.textContent = getS1T().rankBtn;
           }
         } catch (e) {
+          rankFetchDone = false;
           lbl.textContent = getS1T().rankBtn;
         }
       }
@@ -7237,7 +7451,8 @@
         const topGer = document.getElementById('homeTopGerBadge');
         if (topGer) {
           if (isSignedIn) {
-            topGer.textContent = `${currentUser.elo || 1000} ${unit}`;
+            const safeTopGer = (typeof currentUser.elo === 'number' && Number.isFinite(currentUser.elo)) ? Math.max(0, Math.round(currentUser.elo)) : 1000;
+            topGer.textContent = `${safeTopGer} ${unit}`;
             topGer.classList.remove('hidden');
           } else {
             topGer.classList.add('hidden');
@@ -7245,7 +7460,7 @@
         }
 
         // Royal Rank Emblem & Zeigarnik Progress Bar
-        const ger = isSignedIn ? (currentUser.elo || 1000) : 1000;
+        const ger = isSignedIn && typeof currentUser.elo === 'number' && Number.isFinite(currentUser.elo) ? Math.max(0, Math.round(currentUser.elo)) : 1000;
         const rk = (typeof getGerRank === 'function')
           ? getGerRank(ger)
           : { icon: 'I', label: 'جندي', min: 0, next: 1150, nextLabel: 'سياف' };
@@ -7302,23 +7517,18 @@
         } else if (rk.next) {
           const baseMin = Math.max(900, rk.min || 0);
           const span = Math.max(1, rk.next - baseMin);
-          const pct = Math.max(8, Math.min(100, ((ger - baseMin) / span) * 100));
+          const rawPct = Math.max(0, Math.min(100, ((ger - baseMin) / span) * 100));
+          const visualPct = rawPct > 0 ? Math.max(6, rawPct) : 0;
           const rem = Math.max(0, rk.next - ger);
           if (hintEl) hintEl.textContent = getS1T().nextRankFmt(rem, rk.nextLabel);
-          if (barEl) barEl.style.width = `${pct.toFixed(1)}%`;
-          if (pctEl) { pctEl.textContent = `${Math.round(pct)}%`; pctEl.classList.remove('hidden'); }
+          if (barEl) barEl.style.width = `${visualPct.toFixed(1)}%`;
+          if (pctEl) { pctEl.textContent = `${Math.round(rawPct)}%`; pctEl.classList.remove('hidden'); }
         } else {
           if (hintEl) hintEl.textContent = getS1T().maxRank;
           if (barEl) barEl.style.width = '100%';
           if (pctEl) { pctEl.textContent = '100%'; pctEl.classList.remove('hidden'); }
         }
-        const liveTxt = document.getElementById('homeLiveOnlineText');
-        if (liveTxt) {
-          const totalLive = Object.keys(window._yharezOnlineMap || {}).length;
-          const liveLabels = { ar: 'متصل الآن', en: 'online now', fr: 'en ligne', es: 'en línea' };
-          const ll = liveLabels[currentLang] || liveLabels.ar;
-          liveTxt.textContent = totalLive > 0 ? `${totalLive} ${ll}` : ll;
-        }
+        updateHomeLiveOnlinePill();
 
         // Sync bottom nav messages badge with friend requests badge
         const reqBadge = document.getElementById('homeFriendsReqBadge');
@@ -7352,6 +7562,11 @@
         if (countEl) countEl.textContent = String(onlineCount);
         const pingEl = document.getElementById('homeFriendsOnlinePing');
         if (pingEl) pingEl.classList.toggle('hidden', onlineCount === 0);
+        const fDotEl = document.getElementById('homeFriendsOnlineDot');
+        if (fDotEl) {
+          fDotEl.classList.toggle('bg-emerald-400', onlineCount > 0);
+          fDotEl.classList.toggle('bg-slate-500', onlineCount === 0);
+        }
 
         if (!inlineList) return;
         if (!Array.isArray(friendsList) || friendsList.length === 0) {
@@ -7365,7 +7580,7 @@
           const safeName = (f.name || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
           const initCh = (f.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
           const avHtml = f.photo
-            ? `<img src="${f.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+            ? `<img src="${escapeHtml(f.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
             : `<span class="text-sm font-black text-amber-200">${initCh}</span>`;
           const dotColor = f.online ? 'bg-emerald-400' : 'bg-slate-500';
           return `<div class="shrink-0 w-[86px] bg-slate-950/75 border border-slate-800/90 hover:border-amber-400/45 rounded-xl p-2 flex flex-col items-center gap-1 transition">
@@ -7374,7 +7589,7 @@
                 <div class="w-full h-full rounded-full bg-slate-800 border border-amber-400/45 flex items-center justify-center overflow-hidden">
                   ${avHtml}
                 </div>
-                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full ${dotColor} ring-2 ring-slate-950"></span>
+                <span class="absolute bottom-0 end-0 w-3 h-3 rounded-full ${dotColor} ring-2 ring-slate-950"></span>
               </div>
               <div class="w-full text-center">
                 <div class="text-[11px] font-extrabold text-slate-100 truncate">${safeName}</div>
