@@ -587,7 +587,7 @@
 
   <!-- Friends List Modal (Signed-In Only: Online/Offline Status + Invite + Add Friend) -->
   <div id="friendsModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl">
+    <div class="w-full max-w-sm max-h-[88dvh] flex flex-col bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
         <h2 data-i18n="friendsTitle" class="text-base font-black text-amber-300">قائمة الأصدقاء</h2>
         <button type="button" id="btnCloseFriends" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-black text-xs flex items-center justify-center">✕</button>
@@ -611,7 +611,7 @@
       </div>
 
       <!-- Friends List Container -->
-      <div id="friendsListContainer" class="max-h-60 overflow-y-auto space-y-2 pr-0.5"></div>
+      <div id="friendsListContainer" class="flex-1 min-h-0 max-h-60 overflow-y-auto space-y-2 pe-0.5"></div>
     </div>
   </div>
 
@@ -2284,7 +2284,7 @@
             byColor: moverColor,
             seq: nextSeq,
             ts: firebase.database.ServerValue.TIMESTAMP
-          });
+          }).catch(() => {});
         } catch (e) {}
       }
 
@@ -3612,6 +3612,7 @@
       if (mm) mm.classList.add('hidden');
     }
 
+    let activeSentChallengeTargetUid = null;
     function detachOnlineRoom() {
       if (typeof activePrivRef !== 'undefined' && activePrivRef && typeof activePrivCb !== 'undefined' && activePrivCb) {
         try { activePrivRef.off('value', activePrivCb); } catch (e) {}
@@ -3620,6 +3621,10 @@
       if (fbReady && fbDb && onlineRoomCode && onlineMyColor === 'w') {
         try { fbDb.ref('rooms/LIVE_MATCHES/' + onlineRoomCode).remove().catch(() => {}); } catch (e) {}
       }
+      if (fbReady && fbDb && activeSentChallengeTargetUid && !onlineOpponentJoined) {
+        try { fbDb.ref('rooms/CHALLENGES/' + activeSentChallengeTargetUid).remove().catch(() => {}); } catch (e) {}
+      }
+      activeSentChallengeTargetUid = null;
       clearOwnedQueue();
       closeMatchmakingModal();
       if (onlineRoomRef) {
@@ -3711,9 +3716,11 @@
     // Real user-added friends ONLY — starts 100% empty (zero fake/demo names!)
     let friendsList = [];
     try {
-      const savedF = localStorage.getItem('yharez_friends_v2');
+      const savedKey = (currentUser && currentUser.uid) ? ('yharez_friends_v3_' + currentUser.uid) : null;
+      const savedF = savedKey ? localStorage.getItem(savedKey) : null;
       if (savedF) friendsList = JSON.parse(savedF);
       localStorage.removeItem('yharez_friends');
+      localStorage.removeItem('yharez_friends_v2');
     } catch (e) {}
 
     function saveUserProfile() {
@@ -3789,7 +3796,11 @@
     });
 
     function saveFriends() {
-      try { localStorage.setItem('yharez_friends_v2', JSON.stringify(friendsList)); } catch (e) {}
+      try {
+        if (currentUser && currentUser.uid) {
+          localStorage.setItem('yharez_friends_v3_' + currentUser.uid, JSON.stringify(friendsList));
+        }
+      } catch (e) {}
     }
 
     function updateModeBadge() {
@@ -3838,8 +3849,14 @@
 
       const emptyHtml = `<p class="text-[11px] text-slate-400 text-center py-2">${t ? t.noFriendsYet : 'ما عندك حتى صديق دبا — ضيف صاحبك بسميتو.'}</p>`;
 
+      friendsList.sort((a, b) => {
+        if (Boolean(b.online) !== Boolean(a.online)) return b.online ? 1 : -1;
+        const eloDiff = (b.elo || 1000) - (a.elo || 1000);
+        if (eloDiff !== 0) return eloDiff;
+        return String(a.name || '').localeCompare(String(b.name || ''));
+      });
       const buildRows = () => friendsList.map((f, idx) => {
-        const safeName = (f.name || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+        const safeName = escapeHtml(f.name || 'Player');
         const initCh = (f.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
         const avHtml = f.photo
           ? `<img src="${escapeHtml(f.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
@@ -3894,12 +3911,16 @@
               fromElo: currentUser.elo || 1000,
               fromPhoto: currentUser.photo || null,
               roomCode: code,
-              ts: Date.now()
+              ts: firebase.database.ServerValue.TIMESTAMP
             });
+            activeSentChallengeTargetUid = fuid;
             showFriendsFeedback(t ? t.inviteSent(fname) : `تم إرسال دعوة مباراة إلى ${fname} ✓`, false);
             setTimeout(() => {
               friendsModal.classList.add('hidden');
+              const sentTarget = fuid;
+              activeSentChallengeTargetUid = null;
               detachOnlineRoom();
+              activeSentChallengeTargetUid = sentTarget;
               const fObj = (friendsList || []).find(x => x.uid === fuid);
               onlineOpponentName = fname;
               onlineOpponentUid = fuid;
@@ -4045,7 +4066,10 @@
     document.getElementById('homeBtnMenu').addEventListener('click', () => homeMenuDrawer.classList.remove('hidden'));
     document.getElementById('btnCloseDrawer').addEventListener('click', () => homeMenuDrawer.classList.add('hidden'));
     document.getElementById('drawerBackdrop').addEventListener('click', () => homeMenuDrawer.classList.add('hidden'));
-    document.getElementById('drawerBtnEditor').addEventListener('click', () => openGameScreen('pvp', true));
+    document.getElementById('drawerBtnEditor').addEventListener('click', () => {
+      homeMenuDrawer.classList.add('hidden');
+      openGameScreen('pvp', true);
+    });
     document.getElementById('drawerBtnAuth').addEventListener('click', () => {
       homeMenuDrawer.classList.add('hidden');
       openProfileModal();
@@ -4062,6 +4086,11 @@
 
     // Main Play Buttons
     document.getElementById('homePlayAI').addEventListener('click', () => {
+      document.querySelectorAll('.bot-lvl-btn').forEach(b => {
+        const isSel = parseInt(b.getAttribute('data-bot-lvl'), 10) === (typeof currentBotLevel === 'number' ? currentBotLevel : 2);
+        b.classList.toggle('border-amber-400', isSel);
+        b.classList.toggle('bg-amber-500/15', isSel);
+      });
       document.getElementById('botLadderModal').classList.remove('hidden');
     });
     document.getElementById('homePlay2P').addEventListener('click', () => openGameScreen('pvp', false));
@@ -4087,17 +4116,10 @@
           : 'text-[11px] font-bold text-emerald-300 text-center bg-emerald-500/10 border border-emerald-400/30 rounded-lg py-1.5 px-2';
         fb.classList.remove('hidden');
       }
-      if (friendsModal && friendsModal.classList.contains('hidden')) {
-        const toast = document.getElementById('exitToast');
-        if (toast) {
-          toast.textContent = text;
-          toast.classList.remove('hidden');
-          if (window._yharezToastTimer) clearTimeout(window._yharezToastTimer);
-          window._yharezToastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
-        }
+      if (fb) {
+        if (window._yharezFriendsFbTimer) clearTimeout(window._yharezFriendsFbTimer);
+        window._yharezFriendsFbTimer = setTimeout(() => { fb.classList.add('hidden'); }, 3500);
       }
-      if (window._yharezFriendsFbTimer) clearTimeout(window._yharezFriendsFbTimer);
-      window._yharezFriendsFbTimer = setTimeout(() => { fb.classList.add('hidden'); }, 3500);
       if (friendsModal && friendsModal.classList.contains('hidden')) {
         const toast = document.getElementById('exitToast');
         if (toast) {
@@ -4122,7 +4144,8 @@
       }
       const existingIncoming = (typeof incomingFriendReqs !== 'undefined' ? incomingFriendReqs : []).find(r => r.fromUid === targetUid);
       if (existingIncoming) {
-        await acceptFriendRequest(existingIncoming);
+        const accepted = await acceptFriendRequest(existingIncoming);
+        if (!accepted) return { ok: false, msg: t.noInternetErr || 'لا يوجد اتصال بالإنترنت' };
         const nowFriendsMap = { ar: 'أصبحتما أصدقاء الآن ✓', en: 'You are now friends ✓', fr: 'Vous êtes maintenant amis ✓', es: 'Ya son amigos ✓' };
         return { ok: true, acceptedIncoming: true, msg: nowFriendsMap[currentLang] || nowFriendsMap.ar };
       }
@@ -4132,7 +4155,7 @@
           fromName: currentUser.name || 'Player',
           fromElo: currentUser.elo || 1000,
           fromPhoto: currentUser.photo || null,
-          ts: Date.now()
+          ts: firebase.database.ServerValue.TIMESTAMP
         });
         return { ok: true, msg: (t.friendReqSentMsg || 'تم إرسال طلب الصداقة إلى') + ' ' + targetName + ' ✓' };
       } catch (e) {
@@ -4141,7 +4164,23 @@
     }
 
     const sentFriendRequestUids = new Set();
+    function loadSentFriendRequests(uid) {
+      sentFriendRequestUids.clear();
+      if (!uid) return;
+      try {
+        const raw = localStorage.getItem('yharez_sent_reqs_' + uid);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(arr)) arr.forEach(x => { if (typeof x === 'string' && x) sentFriendRequestUids.add(x); });
+      } catch (e) {}
+    }
+    function saveSentFriendRequests() {
+      if (!currentUser || !currentUser.uid) return;
+      try {
+        localStorage.setItem('yharez_sent_reqs_' + currentUser.uid, JSON.stringify(Array.from(sentFriendRequestUids)));
+      } catch (e) {}
+    }
     let lastPlayerSearchResults = [];
+    let playerSearchSeq = 0;
 
     function getPlayerSearchCopy() {
       const map = {
@@ -4223,6 +4262,8 @@
       if (inp) inp.placeholder = c.ph;
       const modalAddBtn = document.getElementById('btnAddFriend');
       if (modalAddBtn) modalAddBtn.textContent = c.searchBtn;
+      const modalAddInp = document.getElementById('addFriendInput');
+      if (modalAddInp) modalAddInp.placeholder = c.ph;
     }
 
     function setPlayerSearchStatus(msg, isErr) {
@@ -4266,18 +4307,23 @@
       }
       setPlayerSearchStatus(c.foundFmt(list.length), false);
       const friendUids = new Set((friendsList || []).map(f => f.uid));
+      const incomingUids = new Set((typeof incomingFriendReqs !== 'undefined' ? incomingFriendReqs : []).map(r => r.fromUid));
+      const acceptLabel = { ar: 'قبول ✓', en: 'Accept ✓', fr: 'Accepter ✓', es: 'Aceptar ✓' }[currentLang] || 'قبول ✓';
       box.innerHTML = list.map((p, idx) => {
-        const safeName = String(p.name || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        const initCh = (p.name || 'P').replace(/[^a-zA-Z0-9؀-ۿ]/g, '').charAt(0).toUpperCase() || 'P';
+        const safeName = escapeHtml(p.name || 'Player');
+        const initCh = (p.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
         const rk = getGerRank(p.elo || 1000);
         const avHtml = p.photo
           ? `<img src="${escapeHtml(p.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
           : `<span class="text-sm font-black text-amber-200">${initCh}</span>`;
         const isFriend = friendUids.has(p.uid);
+        const hasIncoming = incomingUids.has(p.uid);
         const isSent = sentFriendRequestUids.has(p.uid);
         let actionBtnHtml = '';
         if (isFriend) {
           actionBtnHtml = `<span class="text-[10px] font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1.5 rounded-xl shrink-0">${c.alreadyFriend}</span>`;
+        } else if (hasIncoming) {
+          actionBtnHtml = `<button type="button" data-search-add-idx="${idx}" class="search-add-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] px-3 py-1.5 rounded-xl transition shrink-0">${acceptLabel}</button>`;
         } else if (isSent) {
           actionBtnHtml = `<span class="text-[10px] font-black text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-1.5 rounded-xl shrink-0">${c.sentBtn}</span>`;
         } else {
@@ -4319,7 +4365,7 @@
           btn.disabled = true;
           const res = await sendRealFriendRequest(p.uid, p.name);
           if (res.ok) {
-            sentFriendRequestUids.add(p.uid);
+            if (!res.acceptedIncoming) { sentFriendRequestUids.add(p.uid); saveSentFriendRequests(); }
             renderPlayerSearchResultsList(lastPlayerSearchResults);
             setPlayerSearchStatus(res.msg, false);
           } else {
@@ -4348,6 +4394,22 @@
         setPlayerSearchStatus(t.noInternetErr || 'لا يوجد اتصال بالإنترنت', true);
         return;
       }
+      const upperCheck = cleanQ.replace(/^ID:/i, '').trim().toUpperCase();
+      const normCheck = /^\d{6}$/.test(upperCheck) ? ('YH-' + upperCheck) : upperCheck;
+      const myOwnPid = currentUser && currentUser.uid ? ensurePermanentPlayerId(currentUser.uid, currentUser.playerId).toUpperCase() : '';
+      if (myOwnPid && normCheck === myOwnPid) {
+        const selfIdMsg = {
+          ar: 'هذا هو الـ ID الخاص بك أنت — ابحث عن ID أو اسم لاعب آخر',
+          en: 'That is your own Player ID — search for another player',
+          fr: 'C\'est votre propre ID — recherchez un autre joueur',
+          es: 'Ese es tu propio ID — busca a otro jugador'
+        }[currentLang] || 'هذا هو الـ ID الخاص بك أنت';
+        lastPlayerSearchResults = [];
+        setPlayerSearchStatus(selfIdMsg, false);
+        renderPlayerSearchEmptyState();
+        return;
+      }
+      const mySearchSeq = ++playerSearchSeq;
       setPlayerSearchStatus(c.searching, false);
       const box = document.getElementById('playerSearchResults');
       if (box) {
@@ -4361,6 +4423,7 @@
           fbDb.ref('rooms/LEADERBOARD').once('value'),
           fbDb.ref('rooms/ONLINE_USERS').once('value').catch(() => null)
         ]);
+        if (mySearchSeq !== playerSearchSeq) return;
         const raw = lbSnap.val() || {};
         const onlineMap = (onlineSnap && onlineSnap.val()) || {};
         const lowerQ = cleanQ.toLowerCase();
@@ -4444,10 +4507,14 @@
           .sort((a, b) => (b._score - a._score) || ((b.elo || 1000) - (a.elo || 1000)))
           .slice(0, 25);
 
+        if (mySearchSeq !== playerSearchSeq) return;
         lastPlayerSearchResults = results;
         renderPlayerSearchResultsList(results);
       } catch (e) {
+        if (mySearchSeq !== playerSearchSeq) return;
+        lastPlayerSearchResults = [];
         setPlayerSearchStatus(t.noInternetErr || 'لا يوجد اتصال بالإنترنت', true);
+        renderPlayerSearchEmptyState();
       }
     }
 
@@ -4500,12 +4567,15 @@
     document.getElementById('btnAddFriend').addEventListener('click', () => {
       const inp = document.getElementById('addFriendInput');
       const q = inp ? inp.value.trim() : '';
+      if (inp) inp.value = '';
       openPlayerSearchModal(q);
     });
     document.getElementById('addFriendInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        openPlayerSearchModal(e.target.value.trim());
+        const q = e.target.value.trim();
+        e.target.value = '';
+        openPlayerSearchModal(q);
       }
     });
 
@@ -6272,7 +6342,7 @@
             pendingInboxMsg = null;
           }
         } else {
-          if (typeof sentFriendRequestUids !== 'undefined') sentFriendRequestUids.add(target.uid);
+          if (typeof sentFriendRequestUids !== 'undefined') { sentFriendRequestUids.add(target.uid); if (typeof saveSentFriendRequests === 'function') saveSentFriendRequests(); }
           if (addBtn) {
             addBtn.textContent = sc.sentBtn;
             addBtn.className = 'flex-1 bg-amber-500/15 border border-amber-400/35 text-amber-300 font-black text-xs py-2.5 rounded-xl cursor-default';
@@ -6457,7 +6527,7 @@
       const list = document.getElementById('leaderboardList');
       list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">...</p>';
       document.getElementById('leaderboardModal').classList.remove('hidden');
-      if (!fbReady || !fbDb) { list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Offline</p>'; return; }
+      if (!navigator.onLine || !fbReady || !fbDb) { list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${escapeHtml((I18N[currentLang] && I18N[currentLang].noInternetErr) || 'لا يوجد اتصال بالإنترنت')}</p>`; return; }
       try {
         const snap = await fbDb.ref('rooms/LEADERBOARD').once('value');
         const raw = snap.val() || {};
@@ -6498,7 +6568,7 @@
             if (p) openInspectPlayer(p);
           });
         });
-      } catch (e) { list.innerHTML = '<p class="text-xs text-rose-400 text-center py-4">Error</p>'; }
+      } catch (e) { list.innerHTML = `<p class="text-xs text-rose-400 text-center py-4">${escapeHtml((I18N[currentLang] && I18N[currentLang].noInternetErr) || 'لا يوجد اتصال بالإنترنت')}</p>`; }
     });
     document.getElementById('btnCloseLeaderboard').addEventListener('click', () => document.getElementById('leaderboardModal').classList.add('hidden'));
     document.getElementById('leaderboardModal').addEventListener('click', (e) => { if (e.target.id === 'leaderboardModal') e.currentTarget.classList.add('hidden'); });
@@ -6509,11 +6579,12 @@
       const list = document.getElementById('spectateList');
       list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">...</p>';
       document.getElementById('spectateModal').classList.remove('hidden');
-      if (!fbReady || !fbDb) { list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${I18N[currentLang].noLiveMatches}</p>`; return; }
+      if (!navigator.onLine || !fbReady || !fbDb) { list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${escapeHtml((I18N[currentLang] && I18N[currentLang].noInternetErr) || I18N[currentLang].noLiveMatches)}</p>`; return; }
       try {
         const snap = await fbDb.ref('rooms/LIVE_MATCHES').once('value');
         const raw = snap.val() || {};
-        const arr = Object.values(raw).filter(m => Date.now() - (m.ts || 0) < 1800000);
+        const sNow = Date.now() + (typeof fbServerTimeOffset === 'number' ? fbServerTimeOffset : 0);
+        const arr = Object.values(raw).filter(m => m && m.code && Math.max(0, sNow - (m.ts || 0)) < 1800000);
         if (arr.length === 0) {
           list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${I18N[currentLang].noLiveMatches}</p>`;
           return;
@@ -6526,6 +6597,10 @@
         list.querySelectorAll('.spec-watch-btn').forEach(b => {
           b.addEventListener('click', () => {
             const code = b.getAttribute('data-spec-code');
+            if (!code || !navigator.onLine || !fbReady || !fbDb) {
+              if (typeof showLiveToastMsg === 'function') showLiveToastMsg((I18N[currentLang] && I18N[currentLang].noInternetErr) || 'لا يوجد اتصال بالإنترنت');
+              return;
+            }
             document.getElementById('spectateModal').classList.add('hidden');
             detachOnlineRoom();
             openGameScreen('spectate', false);
@@ -6581,7 +6656,7 @@
       }
       if (!list) return;
       list.innerHTML = incomingFriendReqs.map((req, idx) => {
-        const safeName = (req.fromName || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeName = escapeHtml(req.fromName || 'Player');
         const initCh = (req.fromName || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
         const avHtml = req.fromPhoto
           ? `<img src="${escapeHtml(req.fromPhoto)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-[11px] font-black text-amber-300',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
@@ -6670,14 +6745,14 @@
     }
 
     async function acceptFriendRequest(req) {
-      if (!req || !req.fromUid || !currentUser || !fbReady || !fbDb) return;
+      if (!req || !req.fromUid || !currentUser || !fbReady || !fbDb) return false;
       try {
         await Promise.all([
           fbDb.ref('rooms/FRIENDS/' + currentUser.uid + '/' + req.fromUid).set({
-            uid: req.fromUid, name: req.fromName || 'Player', elo: req.fromElo || 1000, photo: req.fromPhoto || null, ts: Date.now()
+            uid: req.fromUid, name: req.fromName || 'Player', elo: req.fromElo || 1000, photo: req.fromPhoto || null, ts: firebase.database.ServerValue.TIMESTAMP
           }),
           fbDb.ref('rooms/FRIENDS/' + req.fromUid + '/' + currentUser.uid).set({
-            uid: currentUser.uid, name: currentUser.name || 'Player', elo: currentUser.elo || 1000, photo: currentUser.photo || null, ts: Date.now()
+            uid: currentUser.uid, name: currentUser.name || 'Player', elo: currentUser.elo || 1000, photo: currentUser.photo || null, ts: firebase.database.ServerValue.TIMESTAMP
           }),
           fbDb.ref('rooms/FRIEND_REQUESTS/' + currentUser.uid + '/' + req.fromUid).remove()
         ]);
@@ -6688,9 +6763,11 @@
           es: `Ahora tú y ${req.fromName || 'Jugador'} son amigos ✓`
         };
         showLiveToastMsg(msgMap[currentLang] || msgMap.ar);
+        return true;
       } catch (e) {
         const t = I18N[currentLang] || I18N.ar;
         showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+        return false;
       }
     }
 
@@ -6705,10 +6782,15 @@
     }
 
     let activeSocialUid = null;
+    let challengeExpiryTimer = null;
+    let fbServerTimeOffset = 0;
     function detachSocialListeners() {
+      if (challengeExpiryTimer) { clearTimeout(challengeExpiryTimer); challengeExpiryTimer = null; }
       if (typeof sentFriendRequestUids !== 'undefined') sentFriendRequestUids.clear();
       if (fbReady && fbDb) {
         try { fbDb.ref('rooms/ONLINE_USERS').off(); } catch (e) {}
+        try { fbDb.ref('.info/connected').off(); } catch (e) {}
+        try { fbDb.ref('.info/serverTimeOffset').off(); } catch (e) {}
       }
       if (window._yharezPresenceCleanup) {
         window.removeEventListener('pagehide', window._yharezPresenceCleanup);
@@ -6739,6 +6821,7 @@
           });
           renderFriendRequestsUI();
           renderFriendsList();
+          if (typeof window.updateHomeLiveOnlinePill === 'function') window.updateHomeLiveOnlinePill();
           if (fbDb) {
             try {
               fbDb.ref('rooms/ONLINE_USERS').on('value', (osnap) => {
@@ -6750,15 +6833,30 @@
           return;
         }
         activeSocialUid = u.uid;
-        friendsList = friendsList.filter(f => f && f.uid && !String(f.uid).startsWith('f'));
-        saveFriends();
+        if (typeof loadSentFriendRequests === 'function') loadSentFriendRequests(u.uid);
+        try {
+          const cachedF = localStorage.getItem('yharez_friends_v3_' + u.uid);
+          const parsedF = cachedF ? JSON.parse(cachedF) : [];
+          friendsList = Array.isArray(parsedF) ? parsedF.filter(f => f && f.uid && !String(f.uid).startsWith('f')) : [];
+        } catch (e) { friendsList = []; }
+        renderFriendsList();
 
-        // 0. REAL live online presence under rooms/ONLINE_USERS/
+        // 0. REAL live online presence under rooms/ONLINE_USERS/ (mobile reconnect-safe via .info/connected)
         window._yharezOnlineMap = window._yharezOnlineMap || {};
         try {
+          fbDb.ref('.info/serverTimeOffset').on('value', (os) => {
+            const offVal = os.val();
+            fbServerTimeOffset = (typeof offVal === 'number' && !isNaN(offVal)) ? offVal : 0;
+          });
           const myOnlineRef = fbDb.ref('rooms/ONLINE_USERS/' + u.uid);
-          myOnlineRef.set(true).catch(() => {});
-          myOnlineRef.onDisconnect().remove();
+          fbDb.ref('.info/connected').on('value', (csnap) => {
+            if (!csnap.val() || activeSocialUid !== u.uid) return;
+            myOnlineRef.onDisconnect().remove().then(() => {
+              if (activeSocialUid === u.uid) myOnlineRef.set(true).catch(() => {});
+            }).catch(() => {
+              if (activeSocialUid === u.uid) myOnlineRef.set(true).catch(() => {});
+            });
+          });
           if (window._yharezPresenceCleanup) {
             window.removeEventListener('pagehide', window._yharezPresenceCleanup);
           }
@@ -6771,6 +6869,11 @@
             friendsList.forEach(f => { f.online = !!window._yharezOnlineMap[f.uid]; });
             renderFriendsList();
             if (typeof window.updateHomeLiveOnlinePill === 'function') window.updateHomeLiveOnlinePill();
+            const psModal = document.getElementById('playerSearchModal');
+            if (psModal && !psModal.classList.contains('hidden') && lastPlayerSearchResults.length > 0) {
+              lastPlayerSearchResults.forEach(p => { p.online = !!window._yharezOnlineMap[p.uid]; });
+              renderPlayerSearchResultsList(lastPlayerSearchResults);
+            }
           });
         } catch (e) {}
 
@@ -6810,6 +6913,11 @@
           knownFriendUids.clear();
           nextList.forEach(f => knownFriendUids.add(f.uid));
           friendsInitLoaded = true;
+          let prunedSent = false;
+          nextList.forEach(f => {
+            if (sentFriendRequestUids.has(f.uid)) { sentFriendRequestUids.delete(f.uid); prunedSent = true; }
+          });
+          if (prunedSent && typeof saveSentFriendRequests === 'function') saveSentFriendRequests();
           friendsList = nextList;
           saveFriends();
           renderFriendsList();
@@ -6818,19 +6926,50 @@
           if (psModal && !psModal.classList.contains('hidden') && typeof renderPlayerSearchResultsList === 'function') {
             renderPlayerSearchResultsList(lastPlayerSearchResults);
           }
+          // Enrich friends with real live ELO, name, and photo from LEADERBOARD so friends never go stale
+          if (nextList.length > 0 && fbDb) {
+            Promise.all(nextList.map(f => fbDb.ref('rooms/LEADERBOARD/' + f.uid).once('value').then(s => ({ uid: f.uid, val: s.val() })).catch(() => null)))
+              .then((rows) => {
+                if (activeSocialUid !== u.uid) return;
+                let changed = false;
+                rows.forEach(r => {
+                  if (!r || !r.val) return;
+                  const target = friendsList.find(x => x.uid === r.uid);
+                  if (!target) return;
+                  if (typeof r.val.elo === 'number' && target.elo !== r.val.elo) { target.elo = r.val.elo; changed = true; }
+                  if (r.val.name && target.name !== r.val.name) { target.name = r.val.name; changed = true; }
+                  if (r.val.photo && target.photo !== r.val.photo) { target.photo = r.val.photo; changed = true; }
+                });
+                if (changed) {
+                  saveFriends();
+                  renderFriendsList();
+                }
+              }).catch(() => {});
+          }
         });
 
         // 2. REAL persistent incoming Friend Requests
         fbDb.ref('rooms/FRIEND_REQUESTS/' + u.uid).on('value', (snap) => {
           const raw = snap.val() || {};
+          const friendUidSet = new Set((friendsList || []).map(f => f.uid));
           incomingFriendReqs = Object.entries(raw).map(([fromUid, val]) => ({
             fromUid: (val && val.fromUid) || fromUid,
             fromName: (val && val.fromName) || 'Player',
             fromElo: (val && typeof val.fromElo === 'number') ? val.fromElo : 1000,
             fromPhoto: (val && val.fromPhoto) || null,
             ts: (val && val.ts) || 0
-          })).sort((a, b) => b.ts - a.ts);
+          })).filter((req) => {
+            if (req.fromUid === u.uid || friendUidSet.has(req.fromUid)) {
+              fbDb.ref('rooms/FRIEND_REQUESTS/' + u.uid + '/' + req.fromUid).remove().catch(() => {});
+              return false;
+            }
+            return true;
+          }).sort((a, b) => b.ts - a.ts);
           renderFriendRequestsUI();
+          const psModalReq = document.getElementById('playerSearchModal');
+          if (psModalReq && !psModalReq.classList.contains('hidden') && lastPlayerSearchResults.length > 0 && typeof renderPlayerSearchResultsList === 'function') {
+            renderPlayerSearchResultsList(lastPlayerSearchResults);
+          }
 
           if (incomingFriendReqs.length > 0) {
             const latest = incomingFriendReqs[0];
@@ -6862,16 +7001,50 @@
         });
 
         // 3. REAL live Match Challenges
+        let lastNotifiedChallengeKey = null;
+        function dismissChallengeAndRestoreReq() {
+          if (challengeExpiryTimer) { clearTimeout(challengeExpiryTimer); challengeExpiryTimer = null; }
+          if (pendingInboxMsg && pendingInboxMsg.type === 'challenge') {
+            document.getElementById('liveChallengeBanner').classList.add('hidden');
+            pendingInboxMsg = null;
+            if (incomingFriendReqs.length > 0) {
+              const latest = incomingFriendReqs[0];
+              pendingInboxMsg = latest;
+              const t2 = I18N[currentLang] || I18N.ar;
+              const titleMap2 = { ar: 'طلب صداقة جديد', en: 'New Friend Request', fr: "Nouvelle demande d'ami", es: 'Nueva solicitud de amistad' };
+              setLiveBannerAvatar(latest.fromName, latest.fromPhoto);
+              document.getElementById('liveChallengeTitle').textContent = titleMap2[currentLang] || t2.friendRequestsTitle || 'طلب صداقة جديد';
+              document.getElementById('liveChallengeSub').textContent = `${latest.fromName} • ${latest.fromElo} ${t2.ratingUnit}`;
+              document.getElementById('liveChallengeBanner').classList.remove('hidden');
+            }
+          }
+        }
         fbDb.ref('rooms/CHALLENGES/' + u.uid).on('value', (snap) => {
           const ch = snap.val();
-          if (!ch || !ch.roomCode || (Date.now() - (ch.ts || 0) > 120000)) return;
+          const serverNow = Date.now() + fbServerTimeOffset;
+          const ageMs = ch && ch.ts ? Math.max(0, serverNow - ch.ts) : 0;
+          if (!ch || !ch.roomCode || ageMs > 120000) {
+            dismissChallengeAndRestoreReq();
+            return;
+          }
           pendingInboxMsg = ch;
           const t = I18N[currentLang];
-          playNotifyChime();
+          const chKey = `${ch.roomCode}_${ch.ts || 0}`;
+          if (chKey !== lastNotifiedChallengeKey) {
+            lastNotifiedChallengeKey = chKey;
+            playNotifyChime();
+          }
           setLiveBannerAvatar(ch.fromName, ch.fromPhoto || null);
           document.getElementById('liveChallengeTitle').textContent = t.matchChallengeTitle || 'تحدي مباراة مباشر';
           document.getElementById('liveChallengeSub').textContent = `${ch.fromName} • ${ch.fromElo || 1000} ${t.ratingUnit}`;
           document.getElementById('liveChallengeBanner').classList.remove('hidden');
+          if (challengeExpiryTimer) clearTimeout(challengeExpiryTimer);
+          const remainingMs = Math.max(1000, 120000 - Math.max(0, ageMs));
+          challengeExpiryTimer = setTimeout(() => {
+            if (pendingInboxMsg && pendingInboxMsg.type === 'challenge' && pendingInboxMsg.roomCode === ch.roomCode) {
+              dismissChallengeAndRestoreReq();
+            }
+          }, remainingMs);
         });
       });
     }
@@ -6889,28 +7062,47 @@
       });
     }
     document.getElementById('btnAcceptChallenge').addEventListener('click', async () => {
+      const accBtn = document.getElementById('btnAcceptChallenge');
+      if (accBtn && accBtn.disabled) return;
       if (!navigator.onLine || !fbReady || !fbDb) {
         const t = I18N[currentLang] || I18N.ar;
         showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
         return;
       }
-      document.getElementById('liveChallengeBanner').classList.add('hidden');
+      if (challengeExpiryTimer) { clearTimeout(challengeExpiryTimer); challengeExpiryTimer = null; }
+      const bannerEl = document.getElementById('liveChallengeBanner');
+      if (bannerEl) bannerEl.classList.add('hidden');
       const msg = pendingInboxMsg;
       pendingInboxMsg = null;
       if (!msg || !currentUser) return;
-      if (msg.type === 'challenge' && msg.roomCode && fbReady && fbDb) {
-        try {
+      if (accBtn) accBtn.disabled = true;
+      try {
+        if (msg.type === 'challenge' && msg.roomCode && fbReady && fbDb) {
           await fbDb.ref('rooms/CHALLENGES/' + currentUser.uid).remove();
           const roomSnap = await fbDb.ref('rooms/' + msg.roomCode).once('value');
           const roomVal = roomSnap.val();
           if (!roomVal || !roomVal.players || !roomVal.players.w || roomVal.players.b) {
             const expMap = { ar: 'انتهت صلاحية التحدي', en: 'Challenge expired', fr: 'Défi expiré', es: 'Desafío expirado' };
             showLiveToastMsg(expMap[currentLang] || expMap.ar);
+            if (incomingFriendReqs.length > 0 && bannerEl) {
+              const latest = incomingFriendReqs[0];
+              pendingInboxMsg = latest;
+              const tR = I18N[currentLang] || I18N.ar;
+              const titleMapR = { ar: 'طلب صداقة جديد', en: 'New Friend Request', fr: "Nouvelle demande d'ami", es: 'Nueva solicitud de amistad' };
+              setLiveBannerAvatar(latest.fromName, latest.fromPhoto);
+              document.getElementById('liveChallengeTitle').textContent = titleMapR[currentLang] || titleMapR.ar;
+              document.getElementById('liveChallengeSub').textContent = `${latest.fromName} • ${latest.fromElo} ${tR.ratingUnit}`;
+              bannerEl.classList.remove('hidden');
+            }
             return;
           }
           if (roomVal.timeControl) selectedTimeControl = roomVal.timeControl;
           await fbDb.ref('rooms/' + msg.roomCode + '/players/b').set({
             uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000
+          });
+          ['friendsModal','playerSearchModal','profileModal','inspectOpponentModal','leaderboardModal','spectateModal','onlineModal','timeControlModal','botLadderModal','homeMenuDrawer','matchmakingModal'].forEach(mid => {
+            const el = document.getElementById(mid);
+            if (el) el.classList.add('hidden');
           });
           detachOnlineRoom();
           onlineOpponentUid = msg.fromUid || '';
@@ -6923,25 +7115,56 @@
           attachRoomListener(msg.roomCode, 'b');
           updateMatchHUD();
           drawBoard();
-        } catch (e) {}
-      } else {
-        acceptFriendRequest(msg);
+        } else {
+          const ok = await acceptFriendRequest(msg);
+          if (!ok && bannerEl) {
+            pendingInboxMsg = msg;
+            bannerEl.classList.remove('hidden');
+          }
+        }
+      } catch (e) {
+        if (bannerEl) {
+          pendingInboxMsg = msg;
+          bannerEl.classList.remove('hidden');
+        }
+        const t = I18N[currentLang] || I18N.ar;
+        showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
+      } finally {
+        if (accBtn) accBtn.disabled = false;
       }
     });
-    document.getElementById('btnDeclineChallenge').addEventListener('click', () => {
+    document.getElementById('btnDeclineChallenge').addEventListener('click', async () => {
+      const decBtn = document.getElementById('btnDeclineChallenge');
+      if (decBtn && decBtn.disabled) return;
       if (!navigator.onLine || !fbReady || !fbDb) {
         const t = I18N[currentLang] || I18N.ar;
         showLiveToastMsg(t.noInternetErr || 'لا يوجد اتصال بالإنترنت');
         return;
       }
+      if (challengeExpiryTimer) { clearTimeout(challengeExpiryTimer); challengeExpiryTimer = null; }
       document.getElementById('liveChallengeBanner').classList.add('hidden');
       const msg = pendingInboxMsg;
       pendingInboxMsg = null;
       if (!msg || !currentUser) return;
-      if (msg.type === 'challenge' && fbReady && fbDb) {
-        fbDb.ref('rooms/CHALLENGES/' + currentUser.uid).remove().catch(() => {});
-      } else {
-        declineFriendRequest(msg);
+      if (decBtn) decBtn.disabled = true;
+      try {
+        if (msg.type === 'challenge' && fbReady && fbDb) {
+          await fbDb.ref('rooms/CHALLENGES/' + currentUser.uid).remove().catch(() => {});
+          if (incomingFriendReqs.length > 0) {
+            const latest = incomingFriendReqs[0];
+            pendingInboxMsg = latest;
+            const t = I18N[currentLang] || I18N.ar;
+            const titleMap = { ar: 'طلب صداقة جديد', en: 'New Friend Request', fr: "Nouvelle demande d'ami", es: 'Nueva solicitud de amistad' };
+            setLiveBannerAvatar(latest.fromName, latest.fromPhoto);
+            document.getElementById('liveChallengeTitle').textContent = titleMap[currentLang] || titleMap.ar;
+            document.getElementById('liveChallengeSub').textContent = `${latest.fromName} • ${latest.fromElo} ${t.ratingUnit}`;
+            document.getElementById('liveChallengeBanner').classList.remove('hidden');
+          }
+        } else {
+          await declineFriendRequest(msg);
+        }
+      } finally {
+        if (decBtn) decBtn.disabled = false;
       }
     });
 
@@ -7208,7 +7431,18 @@
             ok = document.execCommand('copy');
             document.body.removeChild(ta);
           } catch (e) {}
-          if (ok) done();
+          if (ok) {
+            done();
+          } else {
+            const failMsg = { ar: 'تعذر النسخ التلقائي:', en: 'Copy manually:', fr: 'Copier manuellement:', es: 'Copia manual:' }[currentLang] || 'ID:';
+            const toast = document.getElementById('exitToast');
+            if (toast) {
+              toast.textContent = `${failMsg} ${pid}`;
+              toast.classList.remove('hidden');
+              if (window._yharezToastTimer) clearTimeout(window._yharezToastTimer);
+              window._yharezToastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+            }
+          }
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(pid).then(done).catch(legacyCopy);
@@ -7362,7 +7596,7 @@
 
       if (navHome) {
         navHome.addEventListener('click', () => {
-          ['homeMenuDrawer','leaderboardModal','spectateModal','friendsModal','profileModal','playerSearchModal','timeControlModal','botLadderModal','inspectOpponentModal'].forEach(mid => {
+          ['homeMenuDrawer','leaderboardModal','spectateModal','friendsModal','profileModal','playerSearchModal','timeControlModal','botLadderModal','inspectOpponentModal','onlineModal'].forEach(mid => {
             const el = document.getElementById(mid);
             if (el) el.classList.add('hidden');
           });
@@ -7574,10 +7808,10 @@
           return;
         }
 
-        // Sort online friends first
-        const sorted = [...friendsList].sort((a, b) => (b.online ? 1 : 0) - (a.online ? 1 : 0));
+        // Sort online friends first (then ELO desc)
+        const sorted = [...friendsList].sort((a, b) => ((b.online ? 1 : 0) - (a.online ? 1 : 0)) || ((b.elo || 1000) - (a.elo || 1000)));
         inlineList.innerHTML = sorted.map((f, idx) => {
-          const safeName = (f.name || 'Player').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+          const safeName = escapeHtml(f.name || 'Player');
           const initCh = (f.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
           const avHtml = f.photo
             ? `<img src="${escapeHtml(f.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
@@ -7612,7 +7846,7 @@
         inlineList.querySelectorAll('.invite-friend-btn-home').forEach(btn => {
           btn.addEventListener('click', () => {
             const uid = btn.getAttribute('data-invite-uid');
-            const modalBtn = document.querySelector(`#friendsListContainer .invite-friend-btn[data-invite-uid="${uid}"]`);
+            const modalBtn = Array.from(document.querySelectorAll('#friendsListContainer .invite-friend-btn')).find(el => el.getAttribute('data-invite-uid') === uid);
             if (modalBtn) modalBtn.click();
           });
         });
@@ -7624,6 +7858,7 @@
           prevApplyLanguage(lang, persist);
           applyStage1Labels();
           updateHomeStage1UI();
+          if (typeof applyPlayerSearchI18n === 'function') applyPlayerSearchI18n();
           if (typeof renderFriendsList === 'function') renderFriendsList();
           if (typeof renderFriendRequestsUI === 'function') renderFriendRequestsUI();
           const psModal = document.getElementById('playerSearchModal');
