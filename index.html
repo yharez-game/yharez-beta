@@ -272,6 +272,7 @@
     }
     .yh-corner-dot {
       position: absolute;
+      margin-top: 0 !important;
       width: 5px;
       height: 5px;
       border-radius: 9999px;
@@ -344,6 +345,7 @@
     }
     .yh-corner-dot-emerald {
       position: absolute;
+      margin-top: 0 !important;
       width: 5px;
       height: 5px;
       border-radius: 9999px;
@@ -926,12 +928,6 @@
   <!-- Online / Room Code Modal -->
   <div id="onlineModal" style="padding-top: max(1.25rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));" class="hidden fixed inset-0 yh-geo-full z-50 overflow-y-auto flex flex-col items-center px-5">
     <div class="w-full max-w-sm mx-auto flex flex-col items-center space-y-4 my-auto">
-      <!-- Minimal Top Back Button (matches Module 4) -->
-      <div class="w-full flex items-center justify-start -mb-4">
-        <button type="button" onclick="document.getElementById('onlineModalClose').click()" aria-label="Back" class="w-9 h-9 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-amber-400/25 text-amber-200 flex items-center justify-center transition active:scale-95">
-          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-      </div>
       <!-- Top Emblem & Title -->
       <div class="text-center space-y-1.5">
         <div class="flex justify-center">
@@ -1619,6 +1615,18 @@
 
       <p id="inspOppFeedback" class="hidden text-xs font-bold text-emerald-300 text-center bg-slate-900/90 border border-slate-800 rounded-xl py-2 px-3"></p>
 
+      <!-- Live Match Watch CTA (Appears automatically when this player is currently in a live match!) -->
+      <button id="btnWatchOppLive" type="button" class="hidden w-full mb-2 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 rounded-2xl px-4 py-3 flex items-center justify-between gap-2 shadow-[0_0_20px_rgba(16,185,129,0.16)] transition active:scale-[0.98]">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse shrink-0"></span>
+          <div class="text-start min-w-0">
+            <div data-i18n="watchLiveProfileBtn" class="text-xs font-black text-emerald-200 truncate">مشاهدة مباراته المباشرة</div>
+            <div id="watchOppLiveMeta" class="text-[10px] font-bold text-emerald-300/80 truncate" dir="ltr"></div>
+          </div>
+        </div>
+        <span data-i18n="watchBtn" class="px-3 py-1 rounded-lg bg-amber-400 text-[#070b14] text-[10px] font-black shrink-0">مشاهدة</span>
+      </button>
+
       <!-- Bottom Thumb-Zone Action Dock (Fitts's Law) -->
       <div id="inspOppActionDock" class="mt-auto pt-3 flex items-center gap-2">
         <button id="btnChallengeOpp" type="button" class="flex-1 gold-cta text-slate-950 font-black text-xs py-3.5 px-3 rounded-2xl flex items-center justify-center gap-1.5 shadow-lg transition active:scale-[0.98]">
@@ -1783,14 +1791,36 @@
     </div>
   </div>
 
-<!-- Live Spectate Modal -->
-  <div id="spectateModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h2 data-i18n="spectateBtn" class="text-base font-black text-amber-300">المشاهدة المباشرة</h2>
-        <button id="btnCloseSpectate" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
+<!-- Live Spectate Modal (Yharez Signature — 100% Pixel-Faithful) -->
+  <div id="spectateModal" style="padding-top: max(1.25rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));" class="hidden fixed inset-0 yh-geo-full z-50 overflow-y-auto flex flex-col items-center px-5">
+    <div class="w-full max-w-sm mx-auto flex flex-col items-center space-y-6 my-auto">
+      <!-- Top Emblem & Wordmark -->
+      <div class="text-center space-y-1.5">
+        <div class="flex justify-center">
+          <svg class="w-14 h-14 drop-shadow-[0_0_16px_rgba(226,184,87,0.38)]" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <rect x="19" y="19" width="42" height="42" stroke="#e2b857" stroke-width="2.1"/>
+            <rect x="19" y="19" width="42" height="42" transform="rotate(45 40 40)" stroke="#e2b857" stroke-width="2.1"/>
+            <path d="M40 22 L44.5 35.5 L58 40 L44.5 44.5 L40 58 L35.5 44.5 L22 40 L35.5 35.5 Z" stroke="#f0d78c" stroke-width="1.4" fill="rgba(226,184,87,0.12)"/>
+            <circle cx="40" cy="40" r="3" fill="#f0d78c"/>
+          </svg>
+        </div>
+        <div class="yharez-title-gold text-2xl font-black tracking-[0.22em] uppercase" dir="ltr">YHAREZ</div>
+        <h2 data-i18n="spectateBtn" class="text-[11px] font-extrabold tracking-[0.24em] text-amber-300/90 uppercase">المشاهدة المباشرة</h2>
       </div>
-      <div id="spectateList" class="max-h-64 overflow-y-auto space-y-2"></div>
+
+      <!-- Ornate Bento Live Matches Card -->
+      <div class="yh-ornate-card w-full p-4">
+        <span class="yh-corner-dot top-2 left-2"></span>
+        <span class="yh-corner-dot top-2 right-2"></span>
+        <span class="yh-corner-dot bottom-2 left-2"></span>
+        <span class="yh-corner-dot bottom-2 right-2"></span>
+        <div id="spectateList" class="relative z-10 max-h-72 overflow-y-auto space-y-2.5"></div>
+      </div>
+
+      <!-- Chamfered Close Button -->
+      <div class="yh-chamfer-dark-btn w-full">
+        <button id="btnCloseSpectate" type="button" data-i18n="close" class="yh-chamfer-dark-btn-inner py-3 text-xs font-extrabold tracking-wide text-amber-100 transition active:scale-[0.98]">إغلاق</button>
+      </div>
     </div>
   </div>
 
@@ -4421,7 +4451,7 @@
       return out;
     }
 
-    function publishLiveMatchIfReady(code, whiteName, blackName, tc) {
+    function publishLiveMatchIfReady(code, whiteName, blackName, tc, whiteUid, blackUid) {
       if (!fbReady || !fbDb || !code) return;
       try {
         const liveRef = fbDb.ref('rooms/LIVE_MATCHES/' + code);
@@ -4429,6 +4459,8 @@
           code,
           white: whiteName || 'White',
           black: blackName || 'Black',
+          whiteUid: whiteUid || (currentUser ? currentUser.uid : ''),
+          blackUid: blackUid || onlineOpponentUid || '',
           tc: tc || (typeof activeMatchTimeControl === 'string' ? activeMatchTimeControl : selectedTimeControl) || '5+0',
           ts: firebase.database.ServerValue.TIMESTAMP
         }).catch(() => {});
@@ -6318,7 +6350,7 @@
         usernameErrShort: 'كتب على الأقل حرفين.',
         leaderboardBtn: 'لوحة المتصدرين', puzzlesBtn: 'الألغاز اليومية', tutorialBtn: 'التدريب السريع',
         spectateBtn: 'المشاهدة المباشرة', themeLabel: 'ثيم الرقعة', audioLabel: 'الصوت والاهتزاز',
-        createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط', copyLinkBtn: 'نسخ الرابط', mmScreenSub: 'البحث عن خصم', roomCodeLabel: 'كود الغرفة', orDivider: 'أو', timeoutTitle: 'انتهى الوقت!', resignWinTitle: 'انسحاب الخصم!', disconnectWinTitle: 'انقطع الاتصال!', drawOfferedToast: 'تم إرسال عرض التعادل للخصم', noMovesToReplay: 'لا توجد حركات كافية لإعادة العرض', chatEmptyHint: 'لا توجد رسائل بعد...', backHomeBtn: 'العودة للرئيسية',
+        createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط', copyLinkBtn: 'نسخ الرابط', mmScreenSub: 'البحث عن خصم', roomCodeLabel: 'كود الغرفة', orDivider: 'أو', timeoutTitle: 'انتهى الوقت!', resignWinTitle: 'انسحاب الخصم!', disconnectWinTitle: 'انقطع الاتصال!', drawOfferedToast: 'تم إرسال عرض التعادل للخصم', noMovesToReplay: 'لا توجد حركات كافية لإعادة العرض', chatEmptyHint: 'لا توجد رسائل بعد...', backHomeBtn: 'العودة للرئيسية', watchLiveProfileBtn: 'مشاهدة مباراته المباشرة', finishMatchFirst: 'أنهِ مباراتك الحالية أولاً',
         waitingFriendPrivate: 'صيفط الرابط لصاحبك — غير يبرك عليه يدخل معاك مباشرة!',
         acceptBtn: 'قبول', declineBtn: 'رفض', tcTitle: 'اختر وقت المباراة',
         tcSub: 'السيرفر كيلاقيك مع خصم اختار نفس التوقيت.', tcBullet: 'رصاصة', tcBlitz: 'سريع',
@@ -6435,7 +6467,7 @@
         usernameErrShort: 'Enter at least 2 characters.',
         leaderboardBtn: 'Leaderboard', puzzlesBtn: 'Daily Puzzles', tutorialBtn: 'Quick Tutorial',
         spectateBtn: 'Live Spectate', themeLabel: 'Board Theme', audioLabel: 'Sound & Haptics',
-        createPrivateBtn: 'Create Private Room & Link', copyLinkBtn: 'Copy Link', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Room Code', orDivider: 'or', timeoutTitle: 'Time Out!', resignWinTitle: 'Opponent Resigned!', disconnectWinTitle: 'Opponent Disconnected!', drawOfferedToast: 'Draw offer sent to opponent', noMovesToReplay: 'Not enough moves to replay', chatEmptyHint: 'No messages yet...', backHomeBtn: 'Back to Home',
+        createPrivateBtn: 'Create Private Room & Link', copyLinkBtn: 'Copy Link', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Room Code', orDivider: 'or', timeoutTitle: 'Time Out!', resignWinTitle: 'Opponent Resigned!', disconnectWinTitle: 'Opponent Disconnected!', drawOfferedToast: 'Draw offer sent to opponent', noMovesToReplay: 'Not enough moves to replay', chatEmptyHint: 'No messages yet...', backHomeBtn: 'Back to Home', watchLiveProfileBtn: 'Watch Live Match', finishMatchFirst: 'Finish your current match first',
         waitingFriendPrivate: 'Send this link to your friend — one tap joins directly!',
         acceptBtn: 'Accept', declineBtn: 'Decline', tcTitle: 'Choose Time Control',
         tcSub: 'Matches you with an opponent on the same clock.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
@@ -6552,7 +6584,7 @@
         usernameErrShort: 'Entrez au moins 2 caractères.',
         leaderboardBtn: 'Classement', puzzlesBtn: 'Défis du jour', tutorialBtn: 'Tutoriel rapide',
         spectateBtn: 'Matchs en direct', themeLabel: 'Thème du plateau', audioLabel: 'Son & Vibrations',
-        createPrivateBtn: 'Créer salle privée & lien', copyLinkBtn: 'Copier lien', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Code de salle', orDivider: 'ou', timeoutTitle: 'Temps écoulé !', resignWinTitle: 'Abandon !', disconnectWinTitle: 'Déconnexion !', drawOfferedToast: 'Proposition de nulle envoyée', noMovesToReplay: 'Pas assez de coups pour revoir', chatEmptyHint: 'Aucun message...', backHomeBtn: 'Retour à l\'accueil',
+        createPrivateBtn: 'Créer salle privée & lien', copyLinkBtn: 'Copier lien', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Code de salle', orDivider: 'ou', timeoutTitle: 'Temps écoulé !', resignWinTitle: 'Abandon !', disconnectWinTitle: 'Déconnexion !', drawOfferedToast: 'Proposition de nulle envoyée', noMovesToReplay: 'Pas assez de coups pour revoir', chatEmptyHint: 'Aucun message...', backHomeBtn: 'Retour à l\'accueil', watchLiveProfileBtn: 'Regarder la partie en direct', finishMatchFirst: 'Terminez d\'abord votre partie en cours',
         waitingFriendPrivate: 'Partagez ce lien — un clic suffit pour rejoindre !',
         acceptBtn: 'Accepter', declineBtn: 'Refuser', tcTitle: 'Choisir la cadence',
         tcSub: 'Vous associe à un adversaire sur la même pendule.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
@@ -6670,7 +6702,7 @@
         usernameErrShort: 'Escribe al menos 2 caracteres.',
         leaderboardBtn: 'Clasificación', puzzlesBtn: 'Retos diarios', tutorialBtn: 'Tutorial rápido',
         spectateBtn: 'Ver en vivo', themeLabel: 'Tema del tablero', audioLabel: 'Sonido y vibración',
-        createPrivateBtn: 'Crear sala privada y enlace', copyLinkBtn: 'Copiar enlace', mmScreenSub: 'EMPAREJAMIENTO', roomCodeLabel: 'Código de sala', orDivider: 'o', timeoutTitle: '¡Tiempo agotado!', resignWinTitle: '¡Rendición!', disconnectWinTitle: '¡Desconexión!', drawOfferedToast: 'Oferta de tablas enviada', noMovesToReplay: 'No hay suficientes jugadas', chatEmptyHint: 'Sin mensajes aún...', backHomeBtn: 'Volver al inicio',
+        createPrivateBtn: 'Crear sala privada y enlace', copyLinkBtn: 'Copiar enlace', mmScreenSub: 'EMPAREJAMIENTO', roomCodeLabel: 'Código de sala', orDivider: 'o', timeoutTitle: '¡Tiempo agotado!', resignWinTitle: '¡Rendición!', disconnectWinTitle: '¡Desconexión!', drawOfferedToast: 'Oferta de tablas enviada', noMovesToReplay: 'No hay suficientes jugadas', chatEmptyHint: 'Sin mensajes aún...', backHomeBtn: 'Volver al inicio', watchLiveProfileBtn: 'Ver partida en directo', finishMatchFirst: 'Termina primero tu partida actual',
         waitingFriendPrivate: 'Envía este enlace a tu amigo para unirse al instante.',
         acceptBtn: 'Aceptar', declineBtn: 'Rechazar', tcTitle: 'Elegir control de tiempo',
         tcSub: 'Te empareja con un rival en el mismo reloj.', tcBullet: 'Bala', tcBlitz: 'Blitz',
@@ -6872,7 +6904,7 @@
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
         if (!yharezAudioCtx) yharezAudioCtx = new AC();
-        if (yharezAudioCtx.state === 'suspended') yharezAudioCtx.resume();
+        if (yharezAudioCtx.state === 'suspended') yharezAudioCtx.resume().catch(() => {});
         const now = yharezAudioCtx.currentTime;
         const osc = yharezAudioCtx.createOscillator();
         const gain = yharezAudioCtx.createGain();
@@ -7806,6 +7838,7 @@
         refreshInspectedOppFriendBtn();
       }
 
+      if (typeof checkInspectedPlayerLiveMatch === 'function') checkInspectedPlayerLiveMatch(inspectedPlayer);
       const inspModalEl = document.getElementById('inspectOpponentModal');
       inspModalEl.classList.remove('hidden');
       inspModalEl.scrollTop = 0;
@@ -8318,65 +8351,145 @@
         }
         list.innerHTML = arr.map(m => {
           const pairing = m.black ? `${escapeHtml(m.white || 'White')} vs ${escapeHtml(m.black)}` : escapeHtml(m.white || 'Live');
-          return `<div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
-            <div class="min-w-0 pe-2"><div class="text-xs font-extrabold text-amber-200 truncate">${pairing}</div><div class="text-[10px] text-slate-400">${escapeHtml(m.tc || '5+0')}</div></div>
-            <button type="button" data-spec-code="${escapeHtml(m.code || '')}" class="spec-watch-btn gold-cta text-slate-950 font-black text-[10px] px-3 py-1 rounded-lg shrink-0">${I18N[currentLang].watchBtn}</button>
+          const tcTxt = escapeHtml(m.tc === '0+0' ? '∞' : (m.tc || '5+0'));
+          return `<div class="flex items-center justify-between gap-2.5 bg-[#080d1a]/92 border border-amber-400/22 rounded-xl px-3.5 py-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse shrink-0"></span>
+              <div class="text-xs font-bold text-slate-100 truncate">${pairing} <span class="text-amber-300/75 font-mono">• ${tcTxt}</span></div>
+            </div>
+            <div class="yh-chamfer-gold-btn shrink-0">
+              <button type="button" data-spec-code="${escapeHtml(m.code || '')}" class="spec-watch-btn yh-chamfer-gold-btn-inner text-[#070b14] font-black text-[11px] px-3.5 py-1.5 transition active:scale-95">${I18N[currentLang].watchBtn}</button>
+            </div>
           </div>`;
         }).join('');
         list.querySelectorAll('.spec-watch-btn').forEach(b => {
-          b.addEventListener('click', () => {
-            const code = b.getAttribute('data-spec-code');
-            if (!code || !navigator.onLine || !fbReady || !fbDb) {
-              if (typeof showLiveToastMsg === 'function') showLiveToastMsg((I18N[currentLang] && I18N[currentLang].noInternetErr) || 'لا يوجد اتصال بالإنترنت');
-              return;
-            }
-            document.getElementById('spectateModal').classList.add('hidden');
-            detachOnlineRoom();
-            openGameScreen('spectate', false);
-            onlineLastSeq = 0;
-            onlineRoomRef = fbDb.ref('rooms/' + code);
-            onlineRoomRef.once('value').then((rSnap) => {
-              if (currentGameMode !== 'spectate') return;
-              const rVal = rSnap.val() || {};
-              const pls = rVal.players || {};
-              spectatePlayers = {
-                w: pls.w ? { name: pls.w.name || 'White', elo: pls.w.elo || 1000, photo: pls.w.photo || null } : null,
-                b: pls.b ? { name: pls.b.name || 'Black', elo: pls.b.elo || 1000, photo: pls.b.photo || null } : null
-              };
-              if (rVal.timeControl && rVal.timeControl !== '0+0') startMatchClock(rVal.timeControl);
-              updateMatchHUD();
-            }).catch(() => {});
-            onlineRoomRef.child('moves').orderByChild('seq').on('child_added', (s2) => {
-              const act = s2.val();
-              if (!act || !act.seq || act.seq <= onlineLastSeq) return;
-              onlineLastSeq = act.seq;
-              if (typeof act.wMs === 'number' && Number.isFinite(act.wMs)) clockWhiteMs = Math.max(0, act.wMs);
-              if (typeof act.bMs === 'number' && Number.isFinite(act.bMs)) clockBlackMs = Math.max(0, act.bMs);
-              lastClockTickAt = Date.now();
-              if (typeof updateClockDisplays === 'function') updateClockDisplays();
-              if (act.move && currentGameMode === 'spectate') commitMove(act.move, act.promoAction || 'AUTO', true);
-            });
-            onlineRoomRef.child('resign').on('value', (s3) => {
-              const loser = s3.val();
-              if (!loser || state.gameOver || currentGameMode !== 'spectate') return;
-              state.gameOver = true; state.winner = (loser === 'w') ? 'b' : 'w'; state.winReason = 'resign';
-              updateUI();
-            });
-            onlineRoomRef.child('drawOffer').on('value', (s4) => {
-              if (s4.val() !== 'ACCEPTED' || state.gameOver || currentGameMode !== 'spectate') return;
-              state.gameOver = true; state.winner = 'draw'; state.winReason = 'draw';
-              updateUI();
-            });
-            onlineRoomRef.child('timeout').on('value', (s5) => {
-              const info = s5.val();
-              if (!info || !info.winner || state.gameOver || currentGameMode !== 'spectate') return;
-              state.gameOver = true; state.winner = info.winner; state.winReason = 'timeout';
-              updateUI();
-            });
-          });
+          b.addEventListener('click', () => startSpectatingRoom(b.getAttribute('data-spec-code')));
         });
       } catch (e) { list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${I18N[currentLang].noLiveMatches}</p>`; }
     });
+    function startSpectatingRoom(code) {
+      if (!code || !navigator.onLine || !fbReady || !fbDb) {
+        if (typeof showLiveToastMsg === 'function') showLiveToastMsg((I18N[currentLang] && I18N[currentLang].noInternetErr) || 'لا يوجد اتصال بالإنترنت');
+        return;
+      }
+      if (currentGameMode === 'online' && onlineOpponentJoined && !state.gameOver && onlineRoomCode) {
+        if (typeof showLiveToastMsg === 'function') showLiveToastMsg((I18N[currentLang] && I18N[currentLang].finishMatchFirst) || 'أنهِ مباراتك الحالية أولاً');
+        return;
+      }
+      ['spectateModal','inspectOpponentModal','friendsModal','leaderboardModal','playerSearchModal','dmModal'].forEach(mid => {
+        const el = document.getElementById(mid);
+        if (el) el.classList.add('hidden');
+      });
+      detachOnlineRoom();
+      flipped = false;
+      openGameScreen('spectate', false);
+      onlineLastSeq = 0;
+      const targetRef = fbDb.ref('rooms/' + code);
+      onlineRoomRef = targetRef;
+      let specHasSyncedClocks = false;
+      targetRef.once('value').then((rSnap) => {
+        if (currentGameMode !== 'spectate' || onlineRoomRef !== targetRef) return;
+        const rVal = rSnap.val();
+        if (!rVal) {
+          if (typeof showLiveToastMsg === 'function') showLiveToastMsg((I18N[currentLang] && I18N[currentLang].noLiveMatches) || 'المباراة انتهت');
+          openHomeScreen();
+          return;
+        }
+        const pls = rVal.players || {};
+        spectatePlayers = {
+          w: pls.w ? { name: pls.w.name || 'White', elo: pls.w.elo || 1000, photo: pls.w.photo || null } : null,
+          b: pls.b ? { name: pls.b.name || 'Black', elo: pls.b.elo || 1000, photo: pls.b.photo || null } : null
+        };
+        if (rVal.timeControl && rVal.timeControl !== '0+0') {
+          const savedW = clockWhiteMs, savedB = clockBlackMs;
+          startMatchClock(rVal.timeControl);
+          if (specHasSyncedClocks) {
+            clockWhiteMs = savedW;
+            clockBlackMs = savedB;
+            lastClockTickAt = Date.now();
+            if (typeof updateClockDisplays === 'function') updateClockDisplays();
+          }
+        }
+        updateMatchHUD();
+      }).catch(() => {});
+      targetRef.child('moves').orderByChild('seq').on('child_added', (s2) => {
+        if (currentGameMode !== 'spectate' || onlineRoomRef !== targetRef) return;
+        const act = s2.val();
+        if (!act || !act.seq || act.seq <= onlineLastSeq) return;
+        onlineLastSeq = act.seq;
+        if (typeof act.wMs === 'number' && Number.isFinite(act.wMs)) { clockWhiteMs = Math.max(0, act.wMs); specHasSyncedClocks = true; }
+        if (typeof act.bMs === 'number' && Number.isFinite(act.bMs)) { clockBlackMs = Math.max(0, act.bMs); specHasSyncedClocks = true; }
+        lastClockTickAt = Date.now();
+        if (typeof updateClockDisplays === 'function') updateClockDisplays();
+        if (act.move) commitMove(act.move, act.promoAction || 'AUTO', true);
+      });
+      targetRef.child('resign').on('value', (s3) => {
+        if (currentGameMode !== 'spectate' || onlineRoomRef !== targetRef) return;
+        const loser = s3.val();
+        if (!loser || state.gameOver) return;
+        state.gameOver = true; state.winner = (loser === 'w') ? 'b' : 'w'; state.winReason = 'resign';
+        updateUI();
+      });
+      targetRef.child('drawOffer').on('value', (s4) => {
+        if (currentGameMode !== 'spectate' || onlineRoomRef !== targetRef) return;
+        if (s4.val() !== 'ACCEPTED' || state.gameOver) return;
+        state.gameOver = true; state.winner = 'draw'; state.winReason = 'draw';
+        updateUI();
+      });
+      targetRef.child('timeout').on('value', (s5) => {
+        if (currentGameMode !== 'spectate' || onlineRoomRef !== targetRef) return;
+        const info = s5.val();
+        if (!info || !info.winner || state.gameOver) return;
+        state.gameOver = true; state.winner = info.winner; state.winReason = 'timeout';
+        updateUI();
+      });
+    }
+
+    const btnWatchOppLiveEl = document.getElementById('btnWatchOppLive');
+    if (btnWatchOppLiveEl) {
+      btnWatchOppLiveEl.addEventListener('click', () => {
+        const code = btnWatchOppLiveEl.getAttribute('data-live-code');
+        if (code) startSpectatingRoom(code);
+      });
+    }
+
+    function checkInspectedPlayerLiveMatch(targetPlayer) {
+      const btn = document.getElementById('btnWatchOppLive');
+      const meta = document.getElementById('watchOppLiveMeta');
+      if (!btn) return;
+      btn.classList.add('hidden');
+      btn.removeAttribute('data-live-code');
+      if (!targetPlayer || !fbReady || !fbDb || !navigator.onLine) return;
+      if (currentUser && targetPlayer.uid && targetPlayer.uid === currentUser.uid) return;
+      if (currentGameMode === 'online' && onlineOpponentJoined && !state.gameOver) return;
+      const reqUid = targetPlayer.uid || '';
+      const reqName = (targetPlayer.name || '').trim().toLowerCase();
+      fbDb.ref('rooms/LIVE_MATCHES').once('value').then((snap) => {
+        if (!inspectedPlayer || (reqUid && inspectedPlayer.uid !== reqUid) || (!reqUid && (inspectedPlayer.name || '').trim().toLowerCase() !== reqName)) return;
+        const raw = snap.val() || {};
+        const sNow = Date.now() + (typeof fbServerTimeOffset === 'number' ? fbServerTimeOffset : 0);
+        const myUid = currentUser ? currentUser.uid : '';
+        const match = Object.values(raw).find(m => {
+          if (!m || !m.code || Math.max(0, sNow - (m.ts || 0)) >= 1800000) return false;
+          if (onlineRoomCode && m.code === onlineRoomCode) return false;
+          if (myUid && (m.whiteUid === myUid || m.blackUid === myUid)) return false;
+          if (reqUid && (m.whiteUid === reqUid || m.blackUid === reqUid)) return true;
+          const wn = (m.white || '').trim().toLowerCase();
+          const bn = (m.black || '').trim().toLowerCase();
+          return reqName && (wn === reqName || bn === reqName);
+        });
+        if (match) {
+          btn.setAttribute('data-live-code', match.code);
+          if (meta) {
+            const pair = match.black ? `${match.white || 'White'} vs ${match.black}` : (match.white || 'Live');
+            const tcTxt = match.tc === '0+0' ? '∞' : (match.tc || '5+0');
+            meta.textContent = `${pair} • ${tcTxt}`;
+          }
+          btn.classList.remove('hidden');
+        }
+      }).catch(() => {});
+    }
+
     document.getElementById('btnCloseSpectate').addEventListener('click', () => document.getElementById('spectateModal').classList.add('hidden'));
     document.getElementById('spectateModal').addEventListener('click', (e) => { if (e.target.id === 'spectateModal') e.currentTarget.classList.add('hidden'); });
 
@@ -9753,7 +9866,13 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && navigator.onLine) {
+              reg.update().catch(() => {});
+            }
+          });
+        }).catch(() => {});
       });
     }
 
