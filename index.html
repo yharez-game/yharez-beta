@@ -245,6 +245,67 @@
     .yh-oct-tile {
       clip-path: polygon(24% 0%, 76% 0%, 100% 24%, 100% 76%, 76% 100%, 24% 100%, 0% 76%, 0% 24%);
     }
+    /* === MODULE 4: YHAREZ PIXEL-FAITHFUL AUTH & ONBOARDING === */
+    .yh-geo-full {
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 50% 10%, rgba(226,184,87,0.13), transparent 46%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e2b857' stroke-opacity='0.065' stroke-width='0.9'%3E%3Cpath d='M32 2 Q38 26 62 32 Q38 38 32 62 Q26 38 2 32 Q26 26 32 2 Z'/%3E%3Ccircle cx='32' cy='32' r='3' stroke-opacity='0.045'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat, repeat;
+      background-size: 100% 420px, 64px 64px;
+      background-position: top center, top center;
+    }
+    .yh-ornate-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(16,24,42,0.94), rgba(10,15,28,0.98));
+      border: 1px solid rgba(226,184,87,0.34);
+      border-radius: 16px;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .yh-ornate-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.16);
+      pointer-events: none;
+    }
+    .yh-corner-dot {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #e2b857;
+      box-shadow: 0 0 6px rgba(226,184,87,0.65);
+      pointer-events: none;
+    }
+    .yh-chamfer-gold-btn {
+      position: relative;
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
+      background: linear-gradient(180deg, #f2d98d 0%, #d4a644 52%, #b58429 100%);
+      padding: 2px;
+      box-shadow: 0 8px 24px rgba(212,166,68,0.28);
+    }
+    .yh-chamfer-gold-btn-inner {
+      clip-path: polygon(9px 0%, calc(100% - 9px) 0%, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0% calc(100% - 9px), 0% 9px);
+      border: 1px solid rgba(7,11,20,0.42);
+      background: linear-gradient(180deg, #edd082 0%, #d8ac4b 55%, #bf8e2f 100%);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .yh-auth-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+    }
+    .yh-auth-tab-active {
+      background: linear-gradient(180deg, rgba(226,184,87,0.18), rgba(226,184,87,0.06));
+      border: 1px solid rgba(226,184,87,0.52);
+      color: #f3d78a;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center select-none bg-[#070b14]">
@@ -745,49 +806,85 @@
     </div>
   </div>
 
-  <!-- Full-Screen First-Time Onboarding Screen (Shown right after first Sign-In!) -->
-  <div id="onboardingScreen" class="hidden fixed inset-0 yharez-home-bg z-[65] overflow-y-auto flex flex-col items-center justify-center px-5 py-8">
-    <div class="w-full max-w-sm space-y-6 text-center">
-      <div class="space-y-1">
-        <div class="yharez-title-gold text-2xl font-black tracking-[0.14em]">YHAREZ</div>
-        <h2 data-i18n="onbTitle" class="text-lg font-black text-slate-100">إعداد ملفك الشخصي</h2>
-        <p data-i18n="onbSub" class="text-xs text-slate-400">اختار صورتك واسمك المستعار اللي غيبان للخصوم.</p>
+  <!-- Full-Screen First-Time Onboarding Screen (Yharez Pixel-Faithful Signature) -->
+  <div id="onboardingScreen" style="padding-top: max(1.5rem, env(safe-area-inset-top)); padding-bottom: max(1.75rem, env(safe-area-inset-bottom));" class="hidden fixed inset-0 yh-geo-full z-[65] overflow-y-auto flex flex-col items-center px-5">
+    <div class="w-full max-w-sm flex-1 flex flex-col justify-between gap-6 text-center my-auto">
+      <!-- Top Emblem & Wordmark -->
+      <div class="space-y-2 pt-2">
+        <div class="flex justify-center">
+          <svg class="w-16 h-16 drop-shadow-[0_0_16px_rgba(226,184,87,0.35)]" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <rect x="19" y="19" width="42" height="42" stroke="#e2b857" stroke-width="2.1"/>
+            <rect x="19" y="19" width="42" height="42" transform="rotate(45 40 40)" stroke="#e2b857" stroke-width="2.1"/>
+            <path d="M40 22 L44.5 35.5 L58 40 L44.5 44.5 L40 58 L35.5 44.5 L22 40 L35.5 35.5 Z" stroke="#f0d78c" stroke-width="1.4" fill="rgba(226,184,87,0.12)"/>
+            <circle cx="40" cy="40" r="3" fill="#f0d78c"/>
+          </svg>
+        </div>
+        <div class="inline-flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg>
+          <span class="yharez-title-gold text-2xl font-black tracking-[0.2em]">YHAREZ</span>
+        </div>
+        <h2 data-i18n="onbTitle" class="text-xs font-extrabold tracking-[0.18em] text-slate-300 uppercase">إعداد ملفك الشخصي</h2>
+        <p data-i18n="onbSub" class="text-[11px] text-slate-400">اختار صورتك واسمك المستعار اللي غيبان للخصوم.</p>
       </div>
 
+      <!-- Interlocking Double-Octagon Avatar Upload Frame -->
       <div class="flex flex-col items-center">
-        <button id="btnOnbAvatar" type="button" class="relative w-24 h-24 rounded-full bg-slate-900 border-2 border-amber-400/70 overflow-hidden flex items-center justify-center shadow-2xl transition active:scale-95">
-          <img id="onbAvatarImg" alt="" onerror="this.classList.add('hidden');var os=document.getElementById('onbAvatarSvg');if(os)os.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
-          <svg id="onbAvatarSvg" class="w-10 h-10 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-          <span class="absolute bottom-1 end-1 w-7 h-7 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-md">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        <button id="btnOnbAvatar" type="button" class="relative w-36 h-36 flex items-center justify-center transition active:scale-95">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+            <rect x="24" y="24" width="92" height="92" stroke="#e2b857" stroke-opacity="0.72" stroke-width="1.6"/>
+            <rect x="24" y="24" width="92" height="92" transform="rotate(45 70 70)" stroke="#e2b857" stroke-opacity="0.72" stroke-width="1.6"/>
+            <rect x="30" y="30" width="80" height="80" stroke="#e2b857" stroke-opacity="0.28" stroke-width="1"/>
+          </svg>
+          <div class="yh-oct-ring w-28 h-28 shadow-[0_0_28px_rgba(226,184,87,0.22)]">
+            <div class="yh-oct-inner relative flex-col gap-1 bg-gradient-to-b from-[#172033] to-[#0a1020]">
+              <img id="onbAvatarImg" alt="" onerror="this.classList.add('hidden');var os=document.getElementById('onbAvatarSvg');if(os)os.classList.remove('hidden');var ol=document.getElementById('onbUploadLbl');if(ol)ol.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
+              <svg id="onbAvatarSvg" class="w-12 h-12 text-slate-400/90" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4.2"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0z"/></svg>
+              <span id="onbUploadLbl" class="text-[9.5px] font-bold text-slate-300/90 tracking-wide">رفع صورة</span>
+            </div>
+          </div>
+          <span class="absolute bottom-2 end-2 w-9 h-9 yh-oct-ring flex items-center justify-center shadow-xl">
+            <span class="yh-oct-inner bg-[#0b1222]">
+              <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            </span>
           </span>
         </button>
       </div>
 
-      <div class="royal-card rounded-2xl p-4 space-y-3.5 text-start">
-        <div class="space-y-1.5">
-          <label for="onbUsernameInput" data-i18n="usernameLabel" class="block text-[11px] font-bold text-amber-200/85">الاسم المستعار</label>
-          <input id="onbUsernameInput" type="text" maxlength="14" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="w-full bg-slate-950 border border-amber-400/35 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
-          <p id="onbNameLockHint" class="text-[10.5px] font-bold text-amber-300/80 flex items-center gap-1.5 pt-0.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="onbNameLockHintTxt">تنبيه: الاسم يُختار مرة واحدة فقط ولا يمكن تغييره لاحقاً.</span></p>
+      <!-- Ornate Chamfered Bento Card -->
+      <div class="yh-ornate-card p-5 space-y-4 text-start">
+        <span class="yh-corner-dot top-2 start-2"></span>
+        <span class="yh-corner-dot top-2 end-2"></span>
+        <span class="yh-corner-dot bottom-2 start-2"></span>
+        <span class="yh-corner-dot bottom-2 end-2"></span>
+
+        <div class="space-y-1.5 relative z-10">
+          <label for="onbUsernameInput" data-i18n="usernameLabel" class="block text-xs font-extrabold text-slate-100">الاسم المستعار</label>
+          <input id="onbUsernameInput" type="text" maxlength="14" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="w-full bg-[#131b2c]/90 border border-slate-600/50 focus:border-amber-400/80 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-100 placeholder:text-slate-500 focus:outline-none transition" />
+          <p id="onbNameLockHint" class="text-[11px] font-bold text-amber-300/90 flex items-center gap-1.5 pt-0.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="onbNameLockHintTxt">تنبيه: الاسم يُختار مرة واحدة فقط ولا يمكن تغييره لاحقاً.</span></p>
           <p id="onbErrorMsg" class="hidden text-[11px] font-bold text-rose-400"></p>
         </div>
 
-        <div id="onbLangSwitcher" class="space-y-1.5">
-          <label for="onbLangSelect" data-i18n="langLabel" class="block text-[11px] font-bold text-amber-200/85">اللغة</label>
+        <div id="onbLangSwitcher" class="space-y-1.5 relative z-10">
+          <label for="onbLangSelect" data-i18n="langLabel" class="block text-xs font-extrabold text-slate-100">اللغة</label>
           <div class="relative flex items-center">
-            <svg class="w-4 h-4 text-amber-300 absolute start-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <select id="onbLangSelect" aria-label="Language" class="w-full appearance-none bg-slate-950 border border-amber-400/35 focus:border-amber-300 rounded-xl ps-10 pe-9 py-2.5 text-sm font-bold text-slate-100 focus:outline-none cursor-pointer transition">
+            <svg class="w-4 h-4 text-slate-300 absolute start-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <select id="onbLangSelect" aria-label="Language" class="w-full appearance-none bg-[#131b2c]/90 border border-slate-600/50 focus:border-amber-400/80 rounded-xl ps-10 pe-9 py-3 text-sm font-bold text-slate-100 focus:outline-none cursor-pointer transition">
               <option value="ar" class="bg-slate-900 text-slate-100">العربية</option>
               <option value="en" class="bg-slate-900 text-slate-100">English</option>
               <option value="fr" class="bg-slate-900 text-slate-100">Français</option>
               <option value="es" class="bg-slate-900 text-slate-100">Español</option>
             </select>
-            <svg class="w-4 h-4 text-amber-300/80 absolute end-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="w-4 h-4 text-slate-300 absolute end-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </div>
         </div>
       </div>
 
-      <button id="btnCompleteOnboarding" type="button" data-i18n="onbStartBtn" class="w-full gold-cta text-slate-950 font-black text-sm py-3.5 rounded-2xl shadow-xl transition active:scale-95">ابدأ اللعب</button>
+      <!-- Chamfered Brushed-Gold CTA -->
+      <div class="pt-1">
+        <button id="btnCompleteOnboarding" type="button" class="w-full yh-chamfer-gold-btn transition active:scale-[0.98]">
+          <span class="yh-chamfer-gold-btn-inner py-3.5 text-slate-950 font-black text-sm tracking-wide" data-i18n="onbStartBtn">ابدأ اللعب</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -795,42 +892,111 @@
   <div id="profileModal" class="hidden fixed inset-0 yharez-home-bg z-50 overflow-y-auto">
     <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
 
-    <!-- Guest Sign-In View (Centered Full Screen) -->
-    <div id="authGuestView" class="min-h-screen flex items-center justify-center p-5">
-      <div class="w-full max-w-sm bg-slate-900/95 border border-amber-400/40 rounded-3xl p-6 space-y-4 shadow-2xl text-center">
-        <div class="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 flex items-center justify-center">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-        </div>
-        <div>
-          <h2 data-i18n="accountTitle" class="text-lg font-black text-amber-300">حساب لاعب Yharez</h2>
-          <p data-i18n="accountSub" class="text-xs text-slate-400 mt-1">سجّل الدخول باش تفتح اللعب أونلاين وقائمة الأصدقاء.</p>
-        </div>
-
-        <button type="button" id="btnDemoGoogleLogin" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.01c-1.08.72-2.46 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.11A12 12 0 0 0 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.27V6.62H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l4-3.11z"/>
-            <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.62l4 3.11C6.23 6.88 8.88 4.77 12 4.77z"/>
-          </svg>
-          <span data-i18n="continueGoogle">متابعة بحساب Google</span>
-        </button>
-
-        <div id="authOrEmailDivider" class="flex items-center gap-2 text-[10px] text-slate-500 font-bold">
-          <span class="flex-1 h-px bg-slate-800"></span>
-          <span data-i18n="orEmail">أو بالإيميل واسم اللاعب</span>
-          <span class="flex-1 h-px bg-slate-800"></span>
+    <!-- Guest Sign-In View (Yharez Pixel-Faithful Signature) -->
+    <div id="authGuestView" style="padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));" class="min-h-screen w-full yh-geo-full flex flex-col items-center justify-center px-5">
+      <div class="w-full max-w-sm space-y-5">
+        <!-- Back Button Row -->
+        <div class="flex items-center justify-start">
+          <button type="button" id="btnProfileCloseGuest" aria-label="Back" class="w-9 h-9 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 text-amber-200 flex items-center justify-center transition active:scale-95">
+            <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
         </div>
 
-        <div class="space-y-2.5 text-start">
-          <input id="authNameInput" type="text" maxlength="14" placeholder="اسم اللاعب" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-amber-400" />
-          <input id="authEmailInput" type="email" placeholder="البريد الإلكتروني" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
-          <input id="authPassInput" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
-          <p id="authErrorMsg" class="hidden text-[11px] font-bold text-rose-400 text-center bg-rose-500/10 border border-rose-400/30 rounded-xl py-2 px-3"></p>
-          <button id="btnDemoEmailLogin" type="button" data-i18n="signInBtn" class="w-full py-3 rounded-xl gold-cta text-slate-950 font-black text-xs transition">دخول للحساب</button>
+        <!-- Top Emblem & Wordmark -->
+        <div class="text-center space-y-2 -mt-4">
+          <div class="flex justify-center">
+            <svg class="w-16 h-16 drop-shadow-[0_0_16px_rgba(226,184,87,0.35)]" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <rect x="19" y="19" width="42" height="42" stroke="#e2b857" stroke-width="2.1"/>
+              <rect x="19" y="19" width="42" height="42" transform="rotate(45 40 40)" stroke="#e2b857" stroke-width="2.1"/>
+              <path d="M40 22 L44.5 35.5 L58 40 L44.5 44.5 L40 58 L35.5 44.5 L22 40 L35.5 35.5 Z" stroke="#f0d78c" stroke-width="1.4" fill="rgba(226,184,87,0.12)"/>
+              <circle cx="40" cy="40" r="3" fill="#f0d78c"/>
+            </svg>
+          </div>
+          <div class="inline-flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg>
+            <span class="yharez-title-gold text-2xl font-black tracking-[0.2em]">YHAREZ</span>
+          </div>
+          <h2 id="authHeaderTitle" data-i18n="accountTitle" class="text-xs font-extrabold tracking-[0.18em] text-slate-300 uppercase">تسجيل الدخول</h2>
+          <p data-i18n="accountSub" class="sr-only">سجّل الدخول باش تفتح اللعب أونلاين وقائمة الأصدقاء.</p>
         </div>
 
-        <button type="button" id="btnProfileCloseGuest" data-i18n="close" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">إغلاق</button>
+        <!-- Ornate Chamfered Auth Bento Card -->
+        <div class="yh-ornate-card p-5 space-y-4">
+          <span class="yh-corner-dot top-2 start-2"></span>
+          <span class="yh-corner-dot top-2 end-2"></span>
+          <span class="yh-corner-dot bottom-2 start-2"></span>
+          <span class="yh-corner-dot bottom-2 end-2"></span>
+
+          <div class="relative z-10 space-y-4">
+            <!-- Google Button -->
+            <button type="button" id="btnDemoGoogleLogin" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.01c-1.08.72-2.46 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.11A12 12 0 0 0 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.27V6.62H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l4-3.11z"/>
+                <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.62l4 3.11C6.23 6.88 8.88 4.77 12 4.77z"/>
+              </svg>
+              <span data-i18n="continueGoogle">متابعة بحساب Google</span>
+            </button>
+
+            <!-- Divider -->
+            <div id="authOrEmailDivider" class="flex items-center gap-3 text-[11px] text-slate-400 font-bold">
+              <span class="flex-1 h-px bg-slate-700/70"></span>
+              <span id="authOrShort" data-i18n="orEmail">أو</span>
+              <span class="flex-1 h-px bg-slate-700/70"></span>
+            </div>
+
+            <!-- Segmented Tabs: Sign In / Create Account -->
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0c1220] border border-slate-700/60 gap-1">
+              <button id="tabAuthSignIn" type="button" class="yh-auth-tab yh-auth-tab-active py-2 rounded-lg text-xs font-extrabold transition">تسجيل الدخول</button>
+              <button id="tabAuthCreate" type="button" class="yh-auth-tab py-2 rounded-lg text-xs font-extrabold transition">إنشاء حساب</button>
+            </div>
+
+            <!-- Fields -->
+            <div class="space-y-3 text-start">
+              <div id="authNameWrap" class="hidden space-y-1.5">
+                <label for="authNameInput" id="authNameLbl" class="block text-xs font-bold text-slate-200">اسم اللاعب</label>
+                <div class="relative flex items-center">
+                  <svg class="w-4 h-4 text-slate-400 absolute start-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                  <input id="authNameInput" type="text" maxlength="14" placeholder="اسم اللاعب" class="w-full bg-[#131b2c]/90 border border-slate-600/50 focus:border-amber-400/80 rounded-xl ps-10 pe-3.5 py-3 text-xs font-bold text-slate-100 placeholder:text-slate-500 focus:outline-none transition" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="authEmailInput" id="authEmailLbl" class="block text-xs font-bold text-slate-200">البريد الإلكتروني</label>
+                <div class="relative flex items-center">
+                  <svg class="w-4 h-4 text-slate-400 absolute start-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <input id="authEmailInput" type="email" autocomplete="email" placeholder="البريد الإلكتروني" class="w-full bg-[#131b2c]/90 border border-slate-600/50 focus:border-amber-400/80 rounded-xl ps-10 pe-3.5 py-3 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none transition" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="authPassInput" id="authPassLbl" class="block text-xs font-bold text-slate-200">كلمة السر</label>
+                <div class="relative flex items-center">
+                  <input id="authPassInput" type="password" autocomplete="current-password" placeholder="كلمة السر (6 أحرف على الأقل)" class="w-full bg-[#131b2c]/90 border border-slate-600/50 focus:border-amber-400/80 rounded-xl ps-3.5 pe-10 py-3 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none transition" />
+                  <button id="btnToggleAuthPass" type="button" aria-label="Show password" class="absolute end-2.5 w-7 h-7 rounded-lg text-slate-400 hover:text-amber-200 flex items-center justify-center transition">
+                    <svg id="authPassEyeOpen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg id="authPassEyeOff" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="authForgotWrap" class="flex justify-start">
+                <button id="btnForgotPassword" type="button" class="text-[11px] font-bold text-amber-300/90 hover:text-amber-200 transition">نسيت كلمة السر؟</button>
+              </div>
+
+              <p id="authErrorMsg" class="hidden text-[11px] font-bold text-rose-400 text-center bg-rose-500/10 border border-rose-400/30 rounded-xl py-2 px-3"></p>
+
+              <!-- Chamfered Brushed-Gold CTA -->
+              <button id="btnDemoEmailLogin" type="button" class="w-full yh-chamfer-gold-btn transition active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed">
+                <span id="btnDemoEmailLoginTxt" class="yh-chamfer-gold-btn-inner py-3 text-slate-950 font-black text-sm tracking-wide" data-i18n="signInBtn">تسجيل الدخول</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Security Footer -->
+        <p id="authFooterNote" class="text-center text-[10.5px] text-slate-400 leading-relaxed px-2">بالمتابعة، يتم حفظ حسابك وتصنيفك بأمان على السيرفر.</p>
       </div>
     </div>
 
@@ -3676,7 +3842,8 @@
     function showAuthError(msg) {
       const el = document.getElementById('authErrorMsg');
       if (!el) return;
-      if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
+      el.className = 'hidden text-[11px] font-bold text-rose-400 text-center bg-rose-500/10 border border-rose-400/30 rounded-xl py-2 px-3';
+      if (!msg) { el.textContent = ''; return; }
       el.textContent = msg;
       el.classList.remove('hidden');
     }
@@ -4938,9 +5105,19 @@
     onlineModal.addEventListener('click', (e) => { if (e.target === onlineModal) onlineModal.classList.add('hidden'); });
 
     // Profile / Auth & Device Gallery Photo Upload Handlers
+    function resetAuthFormPrivacy() {
+      const p = document.getElementById('authPassInput');
+      if (p) { p.type = 'password'; if (!currentUser) p.value = ''; }
+      const eo = document.getElementById('authPassEyeOpen');
+      const ec = document.getElementById('authPassEyeOff');
+      if (eo) eo.classList.remove('hidden');
+      if (ec) ec.classList.add('hidden');
+      if (typeof showAuthError === 'function') showAuthError('');
+    }
     function openProfileModal() {
       const pev = document.getElementById('profileEditView');
       if (pev) pev.classList.add('hidden');
+      if (!currentUser) resetAuthFormPrivacy();
       renderProfileUI();
       profileModal.classList.remove('hidden');
       profileModal.scrollTop = 0;
@@ -5050,11 +5227,14 @@
       if (inp) inp.value = (currentUser.name && currentUser.name !== 'Player') ? currentUser.name : '';
       const img = document.getElementById('onbAvatarImg');
       const svg = document.getElementById('onbAvatarSvg');
+      const onbLbl = document.getElementById('onbUploadLbl');
       if (img && svg) {
         if (currentUser.photo) {
           img.src = currentUser.photo; img.classList.remove('hidden'); svg.classList.add('hidden');
+          if (onbLbl) onbLbl.classList.add('hidden');
         } else {
           img.removeAttribute('src'); img.classList.add('hidden'); svg.classList.remove('hidden');
+          if (onbLbl) onbLbl.classList.remove('hidden');
         }
       }
       const onbHintTxt = document.getElementById('onbNameLockHintTxt');
@@ -5184,7 +5364,8 @@
             renderProfileUI();
             const oi = document.getElementById('onbAvatarImg');
             const os = document.getElementById('onbAvatarSvg');
-            if (oi && os) { oi.src = dataUrl; oi.classList.remove('hidden'); os.classList.add('hidden'); }
+            const ol = document.getElementById('onbUploadLbl');
+            if (oi && os) { oi.src = dataUrl; oi.classList.remove('hidden'); os.classList.add('hidden'); if (ol) ol.classList.add('hidden'); }
           }
         };
         img.src = reader.result;
@@ -5248,6 +5429,12 @@
         if (sameLocal && sameLocal.setupDone) profile.setupDone = true;
         if (profile.setupDone) profile.nameLocked = true;
         window._yharezPendingEmailName = null;
+        const _pClr = document.getElementById('authPassInput');
+        if (_pClr) { _pClr.value = ''; _pClr.type = 'password'; }
+        const _eoClr = document.getElementById('authPassEyeOpen');
+        const _ecClr = document.getElementById('authPassEyeOff');
+        if (_eoClr) _eoClr.classList.remove('hidden');
+        if (_ecClr) _ecClr.classList.add('hidden');
         currentUser = profile;
         saveUserProfile();
         if (!dbReadFailed) syncUserToFirebase();
@@ -5256,10 +5443,153 @@
       });
     }
 
+    let authMode = 'signin';
+    function getAuthM4Copy() {
+      return {
+        ar: {
+          signInTab: 'تسجيل الدخول', createTab: 'إنشاء حساب', orShort: 'أو',
+          nameLbl: 'اسم اللاعب', emailLbl: 'البريد الإلكتروني', passLbl: 'كلمة السر',
+          forgot: 'نسيت كلمة السر؟', uploadAvatar: 'رفع صورة',
+          footer: 'بالمتابعة، يتم حفظ حسابك وتصنيفك بأمان على السيرفر.',
+          resetNeedEmail: 'أدخل بريدك الإلكتروني أولاً لإرسال رابط الاستعادة.',
+          resetSent: 'تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك ✓',
+          resetFail: 'تعذر إرسال رابط الاستعادة. تأكد من صحة البريد.',
+          wrongCreds: 'البريد الإلكتروني أو كلمة السر غير صحيحة.',
+          emailInUse: 'هذا البريد مسجل بالفعل. انتقل إلى تسجيل الدخول.'
+        },
+        en: {
+          signInTab: 'Sign In', createTab: 'Create Account', orShort: 'or',
+          nameLbl: 'Username', emailLbl: 'Email Address', passLbl: 'Password',
+          forgot: 'Forgot Password?', uploadAvatar: 'Upload Avatar',
+          footer: 'Your account & rating sync securely with Firebase.',
+          resetNeedEmail: 'Enter your email address first to reset your password.',
+          resetSent: 'Password reset link sent to your email ✓',
+          resetFail: 'Could not send reset email. Check the address.',
+          wrongCreds: 'Invalid email or password.',
+          emailInUse: 'This email is already registered. Switch to Sign In.'
+        },
+        fr: {
+          signInTab: 'Connexion', createTab: 'Créer un compte', orShort: 'ou',
+          nameLbl: 'Pseudo', emailLbl: 'Adresse e-mail', passLbl: 'Mot de passe',
+          forgot: 'Mot de passe oublié ?', uploadAvatar: 'Ajouter photo',
+          footer: 'Votre compte et votre classement sont synchronisés en sécurité.',
+          resetNeedEmail: "Entrez d'abord votre e-mail pour réinitialiser.",
+          resetSent: 'Lien de réinitialisation envoyé par e-mail ✓',
+          resetFail: "Impossible d'envoyer le lien. Vérifiez l'adresse.",
+          wrongCreds: 'E-mail ou mot de passe incorrect.',
+          emailInUse: 'Cet e-mail est déjà utilisé. Passez à Connexion.'
+        },
+        es: {
+          signInTab: 'Iniciar sesión', createTab: 'Crear cuenta', orShort: 'o',
+          nameLbl: 'Usuario', emailLbl: 'Correo electrónico', passLbl: 'Contraseña',
+          forgot: '¿Olvidaste tu contraseña?', uploadAvatar: 'Subir foto',
+          footer: 'Tu cuenta y tu rango se sincronizan de forma segura.',
+          resetNeedEmail: 'Introduce primero tu correo para restablecer la contraseña.',
+          resetSent: 'Enlace de recuperación enviado a tu correo ✓',
+          resetFail: 'No se pudo enviar el enlace. Revisa el correo.',
+          wrongCreds: 'Correo o contraseña incorrectos.',
+          emailInUse: 'Este correo ya está registrado. Cambia a Iniciar sesión.'
+        }
+      }[currentLang] || {
+        signInTab: 'تسجيل الدخول', createTab: 'إنشاء حساب', orShort: 'أو',
+        nameLbl: 'اسم اللاعب', emailLbl: 'البريد الإلكتروني', passLbl: 'كلمة السر',
+        forgot: 'نسيت كلمة السر؟', uploadAvatar: 'رفع صورة',
+        footer: 'بالمتابعة، يتم حفظ حسابك وتصنيفك بأمان على السيرفر.',
+        resetNeedEmail: 'أدخل بريدك الإلكتروني أولاً لإرسال رابط الاستعادة.',
+        resetSent: 'تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك ✓',
+        resetFail: 'تعذر إرسال رابط الاستعادة. تأكد من صحة البريد.',
+        wrongCreds: 'البريد الإلكتروني أو كلمة السر غير صحيحة.',
+        emailInUse: 'هذا البريد مسجل بالفعل. انتقل إلى تسجيل الدخول.'
+      };
+    }
+    function applyAuthModeUI(mode) {
+      authMode = mode === 'create' ? 'create' : 'signin';
+      const c = getAuthM4Copy();
+      const tabIn = document.getElementById('tabAuthSignIn');
+      const tabCr = document.getElementById('tabAuthCreate');
+      const nameWrap = document.getElementById('authNameWrap');
+      const forgotWrap = document.getElementById('authForgotWrap');
+      const submitTxt = document.getElementById('btnDemoEmailLoginTxt');
+      const hdr = document.getElementById('authHeaderTitle');
+      const passEl = document.getElementById('authPassInput');
+      if (tabIn) tabIn.className = 'yh-auth-tab py-2 rounded-lg text-xs font-extrabold transition' + (authMode === 'signin' ? ' yh-auth-tab-active' : '');
+      if (tabCr) tabCr.className = 'yh-auth-tab py-2 rounded-lg text-xs font-extrabold transition' + (authMode === 'create' ? ' yh-auth-tab-active' : '');
+      if (nameWrap) nameWrap.classList.toggle('hidden', authMode !== 'create');
+      if (forgotWrap) forgotWrap.classList.toggle('hidden', authMode !== 'signin');
+      if (submitTxt) submitTxt.textContent = authMode === 'create' ? c.createTab : c.signInTab;
+      if (hdr) hdr.textContent = authMode === 'create' ? c.createTab : c.signInTab;
+      if (passEl) passEl.setAttribute('autocomplete', authMode === 'create' ? 'new-password' : 'current-password');
+    }
+    function applyModule4I18n() {
+      const c = getAuthM4Copy();
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('tabAuthSignIn', c.signInTab);
+      setT('tabAuthCreate', c.createTab);
+      setT('authOrShort', c.orShort);
+      setT('authNameLbl', c.nameLbl);
+      setT('authEmailLbl', c.emailLbl);
+      setT('authPassLbl', c.passLbl);
+      setT('btnForgotPassword', c.forgot);
+      setT('onbUploadLbl', c.uploadAvatar);
+      setT('authFooterNote', c.footer);
+      applyAuthModeUI(authMode);
+    }
+    const tabAuthSignInEl = document.getElementById('tabAuthSignIn');
+    const tabAuthCreateEl = document.getElementById('tabAuthCreate');
+    if (tabAuthSignInEl) tabAuthSignInEl.addEventListener('click', () => { showAuthError(''); applyAuthModeUI('signin'); });
+    if (tabAuthCreateEl) tabAuthCreateEl.addEventListener('click', () => { showAuthError(''); applyAuthModeUI('create'); });
+
+    const btnToggleAuthPassEl = document.getElementById('btnToggleAuthPass');
+    if (btnToggleAuthPassEl) {
+      btnToggleAuthPassEl.addEventListener('click', () => {
+        const inp = document.getElementById('authPassInput');
+        const eo = document.getElementById('authPassEyeOpen');
+        const ec = document.getElementById('authPassEyeOff');
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        if (eo) eo.classList.toggle('hidden', show);
+        if (ec) ec.classList.toggle('hidden', !show);
+      });
+    }
+
+    const btnForgotPasswordEl = document.getElementById('btnForgotPassword');
+    if (btnForgotPasswordEl) {
+      btnForgotPasswordEl.addEventListener('click', async () => {
+        if (btnForgotPasswordEl.disabled) return;
+        const c = getAuthM4Copy();
+        const emailVal = (document.getElementById('authEmailInput').value || '').trim();
+        const errEl = document.getElementById('authErrorMsg');
+        if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          showAuthError(c.resetNeedEmail);
+          return;
+        }
+        if (!fbReady || !fbAuth) {
+          showAuthError((I18N[currentLang] || I18N.en).authErrNet);
+          return;
+        }
+        btnForgotPasswordEl.disabled = true;
+        try {
+          await fbAuth.sendPasswordResetEmail(emailVal);
+          if (errEl) {
+            errEl.textContent = c.resetSent;
+            errEl.className = 'text-[11px] font-bold text-emerald-300 text-center bg-emerald-500/10 border border-emerald-400/30 rounded-xl py-2 px-3';
+            errEl.classList.remove('hidden');
+          }
+        } catch (e) {
+          showAuthError(c.resetFail);
+        } finally {
+          btnForgotPasswordEl.disabled = false;
+        }
+      });
+    }
+
     const btnDemoGoogleLoginEl = document.getElementById('btnDemoGoogleLogin');
     btnDemoGoogleLoginEl.addEventListener('click', async () => {
       if (btnDemoGoogleLoginEl.disabled) return;
       showAuthError('');
+      const errEl = document.getElementById('authErrorMsg');
+      if (errEl) errEl.className = 'hidden text-[11px] font-bold text-rose-400 text-center bg-rose-500/10 border border-rose-400/30 rounded-xl py-2 px-3';
       if (!fbReady || !fbAuth) {
         showAuthError((I18N[currentLang] || I18N.en).authErrNet);
         return;
@@ -5279,7 +5609,9 @@
         }
         showAuthError('');
       } catch (err) {
-        if (err && err.code === 'auth/unauthorized-domain') {
+        if (err && (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request')) {
+          showAuthError('');
+        } else if (err && err.code === 'auth/unauthorized-domain') {
           showAuthError((I18N[currentLang] || I18N.en).authErrDomain);
         } else if (err && err.code === 'auth/popup-blocked') {
           showAuthError((I18N[currentLang] || I18N.en).authErrPopup);
@@ -5295,10 +5627,13 @@
     btnDemoEmailLoginEl.addEventListener('click', async () => {
       if (btnDemoEmailLoginEl.disabled) return;
       showAuthError('');
+      const c = getAuthM4Copy();
+      const errEl = document.getElementById('authErrorMsg');
+      if (errEl) errEl.className = 'hidden text-[11px] font-bold text-rose-400 text-center bg-rose-500/10 border border-rose-400/30 rounded-xl py-2 px-3';
       const nameVal = sanitizeUsername(document.getElementById('authNameInput').value) || 'Player';
       const emailVal = document.getElementById('authEmailInput').value.trim();
       const passVal = document.getElementById('authPassInput').value;
-      if (!emailVal || !passVal || passVal.length < 6) {
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) || !passVal || passVal.length < 6) {
         showAuthError((I18N[currentLang] || I18N.en).authErrInvalid);
         return;
       }
@@ -5308,21 +5643,24 @@
       }
       btnDemoEmailLoginEl.disabled = true;
       try {
-        await fbAuth.signInWithEmailAndPassword(emailVal, passVal);
-        showAuthError('');
-      } catch (err) {
-        if (err && (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential')) {
-          try {
-            window._yharezPendingEmailName = nameVal !== 'Player' ? nameVal : null;
-            const cred2 = await fbAuth.createUserWithEmailAndPassword(emailVal, passVal);
-            await cred2.user.updateProfile({ displayName: nameVal });
-            showAuthError('');
-          } catch (err2) {
-            window._yharezPendingEmailName = null;
-            showAuthError((I18N[currentLang] || I18N.en).authErrCreate + (err2.message || err2.code || ''));
-          }
+        if (authMode === 'create') {
+          window._yharezPendingEmailName = nameVal !== 'Player' ? nameVal : null;
+          const cred2 = await fbAuth.createUserWithEmailAndPassword(emailVal, passVal);
+          if (nameVal !== 'Player') await cred2.user.updateProfile({ displayName: nameVal }).catch(() => {});
+          showAuthError('');
         } else {
-          showAuthError((I18N[currentLang] || I18N.en).authErrLogin + (err.message || err.code || ''));
+          await fbAuth.signInWithEmailAndPassword(emailVal, passVal);
+          showAuthError('');
+        }
+      } catch (err) {
+        window._yharezPendingEmailName = null;
+        if (err && err.code === 'auth/email-already-in-use') {
+          showAuthError(c.emailInUse);
+        } else if (err && (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found')) {
+          showAuthError(c.wrongCreds);
+        } else {
+          const baseErr = authMode === 'create' ? (I18N[currentLang] || I18N.en).authErrCreate : (I18N[currentLang] || I18N.en).authErrLogin;
+          showAuthError(baseErr + (err.message || err.code || ''));
         }
       } finally {
         btnDemoEmailLoginEl.disabled = false;
@@ -5902,6 +6240,7 @@
         const eb = document.getElementById('editNameLockedBadgeTxt'); if (eb) eb.textContent = lc.badge;
         const en = document.getElementById('editNameLockNote'); if (en) en.textContent = lc.note;
       }
+      if (typeof applyModule4I18n === 'function') applyModule4I18n();
 
       renderProfileUI();
     }
