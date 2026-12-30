@@ -1795,7 +1795,7 @@
   </div>
 
   <!-- Game Screen Wrapper (Ultra-Clean Mobile Layout — NO Sound Icon, NO Mode Dropdown!) -->
-  <div id="gameScreen" class="hidden yharez-home-bg w-full min-h-screen flex flex-col items-center px-3 pt-3 pb-14 sm:pb-5">
+  <div id="gameScreen" style="padding-top: max(0.75rem, env(safe-area-inset-top)); padding-bottom: max(1.25rem, env(safe-area-inset-bottom));" class="hidden yharez-home-bg w-full min-h-screen flex flex-col items-center px-3">
 
     <!-- Slim Single-Row Top Bar -->
     <header class="w-full max-w-[520px] flex items-center justify-between gap-2 mb-2.5">
@@ -1914,7 +1914,7 @@
       </div>
 
       <!-- Game Over Overlay -->
-      <div id="gameOverModal" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm rounded-xl flex items-center justify-center p-4 z-20">
+      <div id="gameOverModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-[48] overflow-y-auto">
         <div class="bg-slate-900 border border-amber-400/60 rounded-2xl p-5 text-center shadow-2xl w-full max-w-xs">
           <div id="gameOverIcon" class="w-14 h-14 mx-auto mb-2 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-300 flex items-center justify-center"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
           <h2 id="gameOverTitle" class="text-xl font-extrabold text-amber-400 mb-1">كش مات!</h2>
@@ -2942,7 +2942,7 @@
       hintMove = null;
       const wasCapture = (move.kind === 'capture' || move.kind === 'sideBreak' || move.kind === 'standoff');
       if (typeof trackMoveAchievements === 'function') trackMoveAchievements(move, promoAction);
-      if (clockIncMs > 0) {
+      if (clockIncMs > 0 && !isRemote) {
         if (moverColor === 'w') clockWhiteMs += clockIncMs;
         else clockBlackMs += clockIncMs;
       }
@@ -3712,15 +3712,19 @@
       const bName = t ? t.blackName : 'الأسود';
       const inChk = isInCheck(state.board, state.turn, state.avengeSquare);
       if (state.gameOver) {
+        if (typeof onMatchEndedCleanup === 'function') onMatchEndedCleanup();
         const winName = state.winner === 'w' ? wName : bName;
-        statusText.textContent = state.winner === 'draw'
-          ? (t ? t.drawTitle : 'تعادل!')
-          : (t ? t.checkmateWin(winName) : `كش مات! ${winName} ربح`);
+        const reason = state.winReason || (state.winner === 'draw' ? 'draw' : 'checkmate');
+        let goTitle = t ? t.checkmateTitle : 'كش مات!';
+        if (state.winner === 'draw') goTitle = t ? t.drawTitle : 'تعادل!';
+        else if (reason === 'timeout') goTitle = (t && t.timeoutTitle) || 'انتهى الوقت!';
+        else if (reason === 'resign') goTitle = (t && t.resignWinTitle) || 'انسحاب الخصم!';
+        else if (reason === 'disconnect') goTitle = (t && t.disconnectWinTitle) || 'انقطع الاتصال!';
+        statusText.textContent = state.winner === 'draw' ? goTitle : `${goTitle} — ${winName}`;
         gameOverModal.classList.remove('hidden');
-        /* SVG icon already styled */
-        gameOverTitle.textContent = state.winner === 'draw' ? (t ? t.drawTitle : 'تعادل!') : (t ? t.checkmateTitle : 'كش مات!');
+        gameOverTitle.textContent = goTitle;
         const baseSub = state.winner === 'draw'
-          ? (t ? t.drawSub : 'لا توجد حركات قانونية')
+          ? (t ? t.drawSub : 'انتهت المباراة بالتعادل')
           : (t ? t.winSub(winName) : `${winName} فاز بالمباراة`);
         if (currentGameMode === 'online' && typeof state.lastGerDelta === 'number' && currentUser) {
           const sign = state.lastGerDelta > 0 ? '+' : '';
@@ -3728,6 +3732,12 @@
           gameOverSub.textContent = `${baseSub} • ${sign}${state.lastGerDelta} ${unit} (${currentUser.elo})`;
         } else {
           gameOverSub.textContent = baseSub;
+        }
+        const playAgainBtn = document.getElementById('btnPlayAgain');
+        if (playAgainBtn) {
+          playAgainBtn.textContent = (currentGameMode === 'online' || currentGameMode === 'spectate')
+            ? ((t && t.backHomeBtn) || 'العودة للرئيسية')
+            : ((t && t.playAgain) || 'لعب ماتش جديد');
         }
       } else {
         gameOverModal.classList.add('hidden');
@@ -4139,6 +4149,8 @@
     document.getElementById('btnFlip').addEventListener('click', () => {
       flipped = !flipped;
       drawBoard();
+      if (typeof updateMatchHUD === 'function') updateMatchHUD();
+      if (typeof updateClockDisplays === 'function') updateClockDisplays();
     });
 
 
@@ -4357,7 +4369,7 @@
     function detachRoomChildListeners(ref) {
       if (!ref) return;
       try {
-        ['players/b', 'lastAction', 'moves', 'chat', 'drawOffer', 'resign', 'presence/w', 'presence/b'].forEach(ch => {
+        ['players/b', 'lastAction', 'moves', 'chat', 'drawOffer', 'resign', 'timeout', 'presence/w', 'presence/b'].forEach(ch => {
           try { ref.child(ch).off(); } catch (_) {}
         });
         ref.off();
@@ -4396,6 +4408,7 @@
       onlineOpponentName = '';
       onlineOpponentElo = 1000;
       onlineOpponentUid = ''; onlineOpponentPhoto = null;
+      if (typeof spectatePlayers !== 'undefined') spectatePlayers = { w: null, b: null };
       if (typeof stopMatchClock === 'function') stopMatchClock();
       if (typeof clearDisconnectTimer === 'function') clearDisconnectTimer();
       onlineLastSeq = 0;
@@ -4479,6 +4492,8 @@
         if (act.byColor === onlineMyColor) return;
         if (typeof act.wMs === 'number' && Number.isFinite(act.wMs)) clockWhiteMs = Math.max(0, act.wMs);
         if (typeof act.bMs === 'number' && Number.isFinite(act.bMs)) clockBlackMs = Math.max(0, act.bMs);
+        lastClockTickAt = Date.now();
+        if (typeof updateClockDisplays === 'function') updateClockDisplays();
         if (act.move && currentGameMode === 'online') {
           commitMove(act.move, act.promoAction || 'AUTO', true);
         }
@@ -4834,6 +4849,7 @@
       const dob = document.getElementById('drawOfferBanner'); if (dob) dob.classList.add('hidden');
       const dcb = document.getElementById('disconnectBanner'); if (dcb) dcb.classList.add('hidden');
       const cud = document.getElementById('chatUnreadDot'); if (cud) cud.classList.add('hidden');
+      const cml = document.getElementById('chatMessagesList'); if (cml) cml.innerHTML = '';
       if (mode !== 'pvp') {
       }
       if (mode) currentGameMode = mode;
@@ -6302,7 +6318,7 @@
         usernameErrShort: 'كتب على الأقل حرفين.',
         leaderboardBtn: 'لوحة المتصدرين', puzzlesBtn: 'الألغاز اليومية', tutorialBtn: 'التدريب السريع',
         spectateBtn: 'المشاهدة المباشرة', themeLabel: 'ثيم الرقعة', audioLabel: 'الصوت والاهتزاز',
-        createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط', copyLinkBtn: 'نسخ الرابط', mmScreenSub: 'البحث عن خصم', roomCodeLabel: 'كود الغرفة', orDivider: 'أو',
+        createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط', copyLinkBtn: 'نسخ الرابط', mmScreenSub: 'البحث عن خصم', roomCodeLabel: 'كود الغرفة', orDivider: 'أو', timeoutTitle: 'انتهى الوقت!', resignWinTitle: 'انسحاب الخصم!', disconnectWinTitle: 'انقطع الاتصال!', drawOfferedToast: 'تم إرسال عرض التعادل للخصم', noMovesToReplay: 'لا توجد حركات كافية لإعادة العرض', chatEmptyHint: 'لا توجد رسائل بعد...', backHomeBtn: 'العودة للرئيسية',
         waitingFriendPrivate: 'صيفط الرابط لصاحبك — غير يبرك عليه يدخل معاك مباشرة!',
         acceptBtn: 'قبول', declineBtn: 'رفض', tcTitle: 'اختر وقت المباراة',
         tcSub: 'السيرفر كيلاقيك مع خصم اختار نفس التوقيت.', tcBullet: 'رصاصة', tcBlitz: 'سريع',
@@ -6419,7 +6435,7 @@
         usernameErrShort: 'Enter at least 2 characters.',
         leaderboardBtn: 'Leaderboard', puzzlesBtn: 'Daily Puzzles', tutorialBtn: 'Quick Tutorial',
         spectateBtn: 'Live Spectate', themeLabel: 'Board Theme', audioLabel: 'Sound & Haptics',
-        createPrivateBtn: 'Create Private Room & Link', copyLinkBtn: 'Copy Link', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Room Code', orDivider: 'or',
+        createPrivateBtn: 'Create Private Room & Link', copyLinkBtn: 'Copy Link', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Room Code', orDivider: 'or', timeoutTitle: 'Time Out!', resignWinTitle: 'Opponent Resigned!', disconnectWinTitle: 'Opponent Disconnected!', drawOfferedToast: 'Draw offer sent to opponent', noMovesToReplay: 'Not enough moves to replay', chatEmptyHint: 'No messages yet...', backHomeBtn: 'Back to Home',
         waitingFriendPrivate: 'Send this link to your friend — one tap joins directly!',
         acceptBtn: 'Accept', declineBtn: 'Decline', tcTitle: 'Choose Time Control',
         tcSub: 'Matches you with an opponent on the same clock.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
@@ -6536,7 +6552,7 @@
         usernameErrShort: 'Entrez au moins 2 caractères.',
         leaderboardBtn: 'Classement', puzzlesBtn: 'Défis du jour', tutorialBtn: 'Tutoriel rapide',
         spectateBtn: 'Matchs en direct', themeLabel: 'Thème du plateau', audioLabel: 'Son & Vibrations',
-        createPrivateBtn: 'Créer salle privée & lien', copyLinkBtn: 'Copier lien', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Code de salle', orDivider: 'ou',
+        createPrivateBtn: 'Créer salle privée & lien', copyLinkBtn: 'Copier lien', mmScreenSub: 'MATCHMAKING', roomCodeLabel: 'Code de salle', orDivider: 'ou', timeoutTitle: 'Temps écoulé !', resignWinTitle: 'Abandon !', disconnectWinTitle: 'Déconnexion !', drawOfferedToast: 'Proposition de nulle envoyée', noMovesToReplay: 'Pas assez de coups pour revoir', chatEmptyHint: 'Aucun message...', backHomeBtn: 'Retour à l\'accueil',
         waitingFriendPrivate: 'Partagez ce lien — un clic suffit pour rejoindre !',
         acceptBtn: 'Accepter', declineBtn: 'Refuser', tcTitle: 'Choisir la cadence',
         tcSub: 'Vous associe à un adversaire sur la même pendule.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
@@ -6654,7 +6670,7 @@
         usernameErrShort: 'Escribe al menos 2 caracteres.',
         leaderboardBtn: 'Clasificación', puzzlesBtn: 'Retos diarios', tutorialBtn: 'Tutorial rápido',
         spectateBtn: 'Ver en vivo', themeLabel: 'Tema del tablero', audioLabel: 'Sonido y vibración',
-        createPrivateBtn: 'Crear sala privada y enlace', copyLinkBtn: 'Copiar enlace', mmScreenSub: 'EMPAREJAMIENTO', roomCodeLabel: 'Código de sala', orDivider: 'o',
+        createPrivateBtn: 'Crear sala privada y enlace', copyLinkBtn: 'Copiar enlace', mmScreenSub: 'EMPAREJAMIENTO', roomCodeLabel: 'Código de sala', orDivider: 'o', timeoutTitle: '¡Tiempo agotado!', resignWinTitle: '¡Rendición!', disconnectWinTitle: '¡Desconexión!', drawOfferedToast: 'Oferta de tablas enviada', noMovesToReplay: 'No hay suficientes jugadas', chatEmptyHint: 'Sin mensajes aún...', backHomeBtn: 'Volver al inicio',
         waitingFriendPrivate: 'Envía este enlace a tu amigo para unirse al instante.',
         acceptBtn: 'Aceptar', declineBtn: 'Rechazar', tcTitle: 'Elegir control de tiempo',
         tcSub: 'Te empareja con un rival en el mismo reloj.', tcBullet: 'Bala', tcBlitz: 'Blitz',
@@ -7165,8 +7181,21 @@
       return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
     }
 
+    let spectatePlayers = { w: null, b: null };
+
+    function onMatchEndedCleanup() {
+      if (typeof stopMatchClock === 'function') stopMatchClock();
+      if (typeof clearDisconnectTimer === 'function') clearDisconnectTimer();
+      ['drawOfferBanner', 'disconnectBanner', 'chatModal', 'resignConfirmModal', 'promoModal', 'swapDropModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
     function stopMatchClock() {
       if (clockInterval) { clearInterval(clockInterval); clockInterval = null; }
+      clockIncMs = 0;
+      lastClockTickAt = 0;
       const oc = document.getElementById('oppClockBox');
       const mc = document.getElementById('myClockBox');
       if (oc) oc.classList.add('hidden');
@@ -7199,9 +7228,19 @@
         else clockBlackMs = Math.max(0, clockBlackMs - dt);
         updateClockDisplays();
         if (clockWhiteMs <= 0 || clockBlackMs <= 0) {
+          if (currentGameMode === 'spectate') {
+            clearInterval(clockInterval); clockInterval = null;
+            return;
+          }
+          const loser = (clockWhiteMs <= 0) ? 'w' : 'b';
+          const winner = (loser === 'w') ? 'b' : 'w';
+          if (currentGameMode === 'online' && onlineRoomRef && onlineMyColor) {
+            onlineRoomRef.child('timeout').set({ loser, winner, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+          }
           stopMatchClock();
           state.gameOver = true;
-          state.winner = (clockWhiteMs <= 0) ? 'b' : 'w';
+          state.winner = winner;
+          state.winReason = 'timeout';
           recordLocalMatchStats(state.winner);
           updateUI();
         }
@@ -7209,20 +7248,30 @@
     }
 
     function updateClockDisplays() {
-      const mySide = (currentGameMode === 'online' && onlineMyColor) ? onlineMyColor : (flipped ? 'b' : 'w');
-      const myMs = mySide === 'w' ? clockWhiteMs : clockBlackMs;
-      const oppMs = mySide === 'w' ? clockBlackMs : clockWhiteMs;
+      const bottomSide = flipped ? 'b' : 'w';
+      const myMs = bottomSide === 'w' ? clockWhiteMs : clockBlackMs;
+      const oppMs = bottomSide === 'w' ? clockBlackMs : clockWhiteMs;
       const oc = document.getElementById('oppClockBox');
       const mc = document.getElementById('myClockBox');
+      const oppActive = !state.gameOver && state.turn !== bottomSide;
+      const myActive = !state.gameOver && state.turn === bottomSide;
+      const oppLow = oppActive && oppMs > 0 && oppMs <= 20000;
+      const myLow = myActive && myMs > 0 && myMs <= 20000;
       if (oc) {
         oc.textContent = formatClock(oppMs);
-        oc.classList.toggle('border-amber-400', state.turn !== mySide);
-        oc.classList.toggle('text-amber-300', state.turn !== mySide);
+        oc.classList.toggle('border-amber-400', oppActive && !oppLow);
+        oc.classList.toggle('text-amber-300', oppActive && !oppLow);
+        oc.classList.toggle('border-rose-400', oppLow);
+        oc.classList.toggle('text-rose-300', oppLow);
+        oc.classList.toggle('animate-pulse', oppLow);
       }
       if (mc) {
         mc.textContent = formatClock(myMs);
-        mc.classList.toggle('border-amber-400', state.turn === mySide);
-        mc.classList.toggle('text-amber-300', state.turn === mySide);
+        mc.classList.toggle('border-amber-400', myActive && !myLow);
+        mc.classList.toggle('text-amber-300', myActive && !myLow);
+        mc.classList.toggle('border-rose-400', myLow);
+        mc.classList.toggle('text-rose-300', myLow);
+        mc.classList.toggle('animate-pulse', myLow);
       }
     }
 
@@ -7235,70 +7284,83 @@
       if (pb) pb.classList.toggle('hidden', isEd);
       if (isEd) return;
 
-      const mySide = (currentGameMode === 'online' && onlineMyColor) ? onlineMyColor : (flipped ? 'b' : 'w');
-      const oppSide = mySide === 'w' ? 'b' : 'w';
+      const bottomSide = flipped ? 'b' : 'w';
+      const topSide = bottomSide === 'w' ? 'b' : 'w';
 
-      // Names, Ranks & Ger
-      const myName = currentUser ? currentUser.name : (mySide === 'w' ? t.whiteName : t.blackName);
-      const myGer = currentUser ? (currentUser.elo || 1000) : 1000;
-      const myRk = getGerRank(myGer);
-      let oppName = t.blackName, oppGer = 1000, oppAvatar = 'B';
-      if (currentGameMode === 'online') {
-        oppName = onlineOpponentName || (oppSide === 'w' ? t.whiteName : t.blackName);
-        oppGer = onlineOpponentElo || 1000;
-        oppAvatar = oppName.charAt(0).toUpperCase();
-      } else if (currentGameMode === 'ai') {
-        const bNames = { 1: t.botNovice, 2: t.botGuard, 3: t.botCmdr, 4: t.botSultan };
-        oppName = bNames[currentBotLevel] || 'Bot';
-        oppGer = BOT_LEVEL_GER[currentBotLevel] || 1100;
-        oppAvatar = 'B';
-      } else {
-        oppName = oppSide === 'w' ? t.whiteName : t.blackName;
-        oppAvatar = oppSide === 'w' ? 'W' : 'B';
-      }
-      const oppRk = getGerRank(oppGer);
-
-      const oppAvEl = document.getElementById('oppAvatarBadge');
-      const myAvEl = document.getElementById('myAvatarBadge');
       const botSvg = '<svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/></svg>';
       const userSvg = '<svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
 
-      if (currentGameMode === 'ai') {
-        oppAvEl.innerHTML = botSvg;
-      } else if (currentGameMode === 'online' && typeof onlineOpponentPhoto !== 'undefined' && onlineOpponentPhoto) {
-        const _oppInit = (oppName || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
-        oppAvEl.innerHTML = `<img src="${escapeHtml(onlineOpponentPhoto)}" alt="" onerror="this.parentElement.textContent='${_oppInit}'" class="w-full h-full object-cover" />`;
-      } else {
-        oppAvEl.textContent = oppAvatar;
-      }
-      document.getElementById('oppNameText').textContent = oppName;
-      document.getElementById('oppGerText').textContent = `${oppGer} ${t.ratingUnit}`;
+      const resolveSideInfo = (side) => {
+        if (currentGameMode === 'spectate') {
+          const sp = spectatePlayers && spectatePlayers[side];
+          const nm = (sp && sp.name) ? sp.name : (side === 'w' ? t.whiteName : t.blackName);
+          return { name: nm, ger: (sp && sp.elo) ? sp.elo : 1000, photo: (sp && sp.photo) || null, isBot: false, fallbackChar: nm.charAt(0).toUpperCase() };
+        }
+        if (currentGameMode === 'online' && onlineMyColor) {
+          if (side === onlineMyColor) {
+            const nm = currentUser ? currentUser.name : (side === 'w' ? t.whiteName : t.blackName);
+            return { name: nm, ger: currentUser ? (currentUser.elo || 1000) : 1000, photo: (currentUser && currentUser.photo) || null, isBot: false, fallbackChar: nm.charAt(0).toUpperCase() };
+          }
+          const nm = onlineOpponentName || (side === 'w' ? t.whiteName : t.blackName);
+          return { name: nm, ger: onlineOpponentElo || 1000, photo: (typeof onlineOpponentPhoto !== 'undefined' && onlineOpponentPhoto) ? onlineOpponentPhoto : null, isBot: false, fallbackChar: nm.charAt(0).toUpperCase() };
+        }
+        if (currentGameMode === 'ai') {
+          if (side === 'b') {
+            const bNames = { 1: t.botNovice, 2: t.botGuard, 3: t.botCmdr, 4: t.botSultan };
+            return { name: bNames[currentBotLevel] || 'Bot', ger: BOT_LEVEL_GER[currentBotLevel] || 1100, photo: null, isBot: true, fallbackChar: 'B' };
+          }
+          const nm = currentUser ? currentUser.name : t.whiteName;
+          return { name: nm, ger: currentUser ? (currentUser.elo || 1000) : 1000, photo: (currentUser && currentUser.photo) || null, isBot: false, fallbackChar: 'W' };
+        }
+        // PvP local: clean side identity even when flipped
+        if (side === 'w') {
+          const nm = currentUser ? currentUser.name : t.whiteName;
+          return { name: nm, ger: currentUser ? (currentUser.elo || 1000) : 1000, photo: (currentUser && currentUser.photo) || null, isBot: false, fallbackChar: 'W' };
+        }
+        return { name: t.blackName, ger: 1000, photo: null, isBot: false, fallbackChar: 'B' };
+      };
 
-      if (currentUser && currentUser.photo) {
-        const _myInit = (myName || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
-        myAvEl.innerHTML = `<img src="${escapeHtml(currentUser.photo)}" alt="" onerror="this.parentElement.textContent='${_myInit}'" class="w-full h-full object-cover" />`;
-      } else {
-        myAvEl.innerHTML = userSvg;
-      }
-      document.getElementById('myNameText').textContent = myName;
-      document.getElementById('myGerText').textContent = `${myGer} ${t.ratingUnit}`;
+      const topInfo = resolveSideInfo(topSide);
+      const botInfo = resolveSideInfo(bottomSide);
 
-      // Clean Material Advantage Indicator (No ugly PPQP letter clutter!)
+      const renderAv = (el, info, useUserIcon) => {
+        if (!el) return;
+        if (info.isBot) {
+          el.innerHTML = botSvg;
+        } else if (info.photo) {
+          const init = (info.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
+          el.innerHTML = `<img src="${escapeHtml(info.photo)}" alt="" onerror="this.parentElement.textContent='${init}'" class="w-full h-full object-cover" />`;
+        } else if (useUserIcon) {
+          el.innerHTML = userSvg;
+        } else {
+          el.textContent = info.fallbackChar;
+        }
+      };
+
+      renderAv(document.getElementById('oppAvatarBadge'), topInfo, false);
+      document.getElementById('oppNameText').textContent = topInfo.name;
+      document.getElementById('oppGerText').textContent = `${topInfo.ger} ${t.ratingUnit}`;
+
+      renderAv(document.getElementById('myAvatarBadge'), botInfo, true);
+      document.getElementById('myNameText').textContent = botInfo.name;
+      document.getElementById('myGerText').textContent = `${botInfo.ger} ${t.ratingUnit}`;
+
+      // Clean Material Advantage Indicator aligned with topSide / bottomSide
       const vals = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 0 };
       let wMat = 0, bMat = 0;
       for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
         const p = state.board[r][c];
         if (p) { if (p.color === 'w') wMat += vals[p.type] || 0; else bMat += vals[p.type] || 0; }
       }
-      const myDiff = (mySide === 'w' ? (wMat - bMat) : (bMat - wMat));
+      const botDiff = (bottomSide === 'w' ? (wMat - bMat) : (bMat - wMat));
       const matUnit = (currentLang === 'ar') ? 'قطع' : 'pts';
-      document.getElementById('myCapturedRow').textContent = myDiff > 0 ? `+${myDiff} ${matUnit}` : '';
-      document.getElementById('oppCapturedRow').textContent = myDiff < 0 ? `+${-myDiff} ${matUnit}` : '';
+      document.getElementById('myCapturedRow').textContent = botDiff > 0 ? `+${botDiff} ${matUnit}` : '';
+      document.getElementById('oppCapturedRow').textContent = botDiff < 0 ? `+${-botDiff} ${matUnit}` : '';
 
       // Eval Bar (White advantage %)
       const evBar = document.getElementById('evalBarWhite');
       if (evBar && (currentGameMode !== 'online' || replayMode)) {
-        const ev = -evaluateBoard(state); // positive = white better
+        const ev = -evaluateBoard(state);
         const pct = Math.max(6, Math.min(94, 50 + (ev / 18)));
         evBar.style.width = `${pct.toFixed(1)}%`;
       }
@@ -7372,40 +7434,52 @@
         startMatchClock(matchTc);
       }
 
-      // Disconnect timer listener
+      // Disconnect timer listener (wall-clock accurate + guards gameOver)
       onlineRoomRef.child('presence/' + oppColor).on('value', (snap) => {
         if (!onlineOpponentJoined || state.gameOver || currentGameMode !== 'online') return;
         if (snap.val() === false) {
           clearDisconnectTimer();
-          let left = 30;
+          const disconnectEndAt = Date.now() + 30000;
           const b = document.getElementById('disconnectBanner');
-          if (b) { b.textContent = I18N[currentLang].disconnectWarn(left); b.classList.remove('hidden'); }
-          disconnectInterval = setInterval(() => {
-            left--;
-            if (b) b.textContent = I18N[currentLang].disconnectWarn(left);
+          const tickDisc = () => {
+            if (state.gameOver || currentGameMode !== 'online' || !onlineOpponentJoined) {
+              clearDisconnectTimer();
+              return;
+            }
+            const left = Math.max(0, Math.ceil((disconnectEndAt - Date.now()) / 1000));
+            if (b) { b.textContent = I18N[currentLang].disconnectWarn(left); b.classList.remove('hidden'); }
             if (left <= 0) {
               clearDisconnectTimer();
+              if (onlineRoomRef) onlineRoomRef.child('resign').set(oppColor).catch(() => {});
               state.gameOver = true;
               state.winner = myColor;
+              state.winReason = 'disconnect';
               recordLocalMatchStats(state.winner);
               updateUI();
             }
-          }, 1000);
+          };
+          tickDisc();
+          disconnectInterval = setInterval(tickDisc, 500);
         } else {
           clearDisconnectTimer();
         }
       });
 
-      // Chat listener
+      // Chat listener (with empty state & break-words)
       const chatList = document.getElementById('chatMessagesList');
-      if (chatList) chatList.innerHTML = '';
+      if (chatList) {
+        const emptyHint = (I18N[currentLang] && I18N[currentLang].chatEmptyHint) || 'لا توجد رسائل بعد...';
+        chatList.innerHTML = `<p id="chatEmptyPlaceholder" class="text-[11px] text-slate-500 text-center py-8">${escapeHtml(emptyHint)}</p>`;
+      }
       onlineRoomRef.child('chat').on('child_added', (snap) => {
         const m = snap.val();
         if (!m || !chatList) return;
+        const emp = document.getElementById('chatEmptyPlaceholder');
+        if (emp) emp.remove();
         const isMe = (m.uid === (currentUser && currentUser.uid));
         const div = document.createElement('div');
         div.className = `flex ${isMe ? 'justify-end' : 'justify-start'}`;
-        div.innerHTML = `<div class="max-w-[82%] px-2.5 py-1.5 rounded-xl ${isMe ? 'bg-amber-500/20 text-amber-100 border border-amber-400/30' : 'bg-slate-800 text-slate-200'}"><span class="text-[9px] font-bold text-slate-400 block">${escapeHtml(m.name || '')}</span>${escapeHtml(m.text || '')}</div>`;
+        div.innerHTML = `<div class="max-w-[82%] break-words px-2.5 py-1.5 rounded-xl ${isMe ? 'bg-amber-500/20 text-amber-100 border border-amber-400/30' : 'bg-slate-800 text-slate-200'}"><span class="text-[9px] font-bold text-slate-400 block">${escapeHtml(m.name || '')}</span>${escapeHtml(m.text || '')}</div>`;
         chatList.appendChild(div);
         chatList.scrollTop = chatList.scrollHeight;
         const cm = document.getElementById('chatModal');
@@ -7414,41 +7488,65 @@
         }
       });
 
-      // Draw offer & Resign listeners
+      // Draw offer, Resign & Timeout listeners
       onlineRoomRef.child('drawOffer').on('value', (snap) => {
+        if (typeof replayMode !== 'undefined' && replayMode) return;
         const v = snap.val();
         const banner = document.getElementById('drawOfferBanner');
-        if (!v) { if (banner) banner.classList.add('hidden'); return; }
+        if (!v || v === 'DECLINED') { if (banner) banner.classList.add('hidden'); return; }
         if (v === 'ACCEPTED' && !state.gameOver) {
           if (banner) banner.classList.add('hidden');
-          state.gameOver = true; state.winner = 'draw';
+          state.gameOver = true; state.winner = 'draw'; state.winReason = 'draw';
           recordLocalMatchStats('draw'); updateUI();
-        } else if (v !== myColor && v !== 'DECLINED' && !state.gameOver) {
+        } else if (v !== myColor && !state.gameOver) {
           if (banner) banner.classList.remove('hidden');
         }
       });
 
       onlineRoomRef.child('resign').on('value', (snap) => {
+        if (typeof replayMode !== 'undefined' && replayMode) return;
         const loser = snap.val();
         if (!loser || state.gameOver) return;
         state.gameOver = true;
         state.winner = (loser === 'w') ? 'b' : 'w';
+        if (!state.winReason) state.winReason = 'resign';
+        recordLocalMatchStats(state.winner);
+        updateUI();
+      });
+
+      onlineRoomRef.child('timeout').on('value', (snap) => {
+        if (typeof replayMode !== 'undefined' && replayMode) return;
+        const info = snap.val();
+        if (!info || !info.winner || state.gameOver) return;
+        state.gameOver = true;
+        state.winner = info.winner;
+        state.winReason = 'timeout';
         recordLocalMatchStats(state.winner);
         updateUI();
       });
     };
 
-    // Chat UI handlers
+    // Chat UI handlers (auto-scroll, backdrop click, 900ms anti-spam)
+    let lastMatchChatSentAt = 0;
     document.getElementById('btnOnlineChat').addEventListener('click', () => {
       document.getElementById('chatUnreadDot').classList.add('hidden');
-      document.getElementById('chatModal').classList.remove('hidden');
+      const cm = document.getElementById('chatModal');
+      if (cm) cm.classList.remove('hidden');
+      const cl = document.getElementById('chatMessagesList');
+      if (cl) setTimeout(() => { cl.scrollTop = cl.scrollHeight; }, 30);
     });
     document.getElementById('btnCloseChat').addEventListener('click', () => {
       document.getElementById('chatModal').classList.add('hidden');
     });
+    document.getElementById('chatModal').addEventListener('click', (e) => {
+      if (e.target.id === 'chatModal') e.currentTarget.classList.add('hidden');
+    });
     function sendMatchChat(txt) {
+      const nowMs = Date.now();
+      if (nowMs - lastMatchChatSentAt < 900) return;
       const cleanTxt = stripEmojis(txt).trim().slice(0, 120);
       if (!cleanTxt || !onlineRoomRef || !currentUser || currentGameMode !== 'online' || !onlineMyColor) return;
+      lastMatchChatSentAt = nowMs;
       onlineRoomRef.child('chat').push({ uid: currentUser.uid, name: currentUser.name, text: cleanTxt, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
     }
     const doSendChat = () => {
@@ -7466,13 +7564,23 @@
       b.addEventListener('click', () => sendMatchChat(b.getAttribute('data-quick-chat')));
     });
 
-    // Draw & Resign UI handlers
+    // Draw & Resign UI handlers (guarded on onlineOpponentJoined, cooldown, re-offer reset, offline resign fallback, backdrop click)
+    let lastDrawOfferAt = 0;
     document.getElementById('btnOnlineDraw').addEventListener('click', () => {
-      if (!onlineRoomRef || !onlineMyColor || state.gameOver) return;
-      onlineRoomRef.child('drawOffer').set(onlineMyColor).catch(() => {});
+      if (!onlineRoomRef || !onlineMyColor || !onlineOpponentJoined || state.gameOver) return;
+      const nowMs = Date.now();
+      if (nowMs - lastDrawOfferAt < 3000) return;
+      lastDrawOfferAt = nowMs;
+      onlineRoomRef.child('drawOffer').set(null).then(() => {
+        if (onlineRoomRef && !state.gameOver) onlineRoomRef.child('drawOffer').set(onlineMyColor).catch(() => {});
+      }).catch(() => {});
+      if (typeof showLiveToastMsg === 'function') {
+        const t = I18N[currentLang] || I18N.ar;
+        showLiveToastMsg(t.drawOfferedToast || 'تم إرسال عرض التعادل للخصم');
+      }
     });
     document.getElementById('btnAcceptDraw').addEventListener('click', () => {
-      if (!onlineRoomRef) return;
+      if (!onlineRoomRef || state.gameOver) return;
       onlineRoomRef.child('drawOffer').set('ACCEPTED').catch(() => {});
     });
     document.getElementById('btnDeclineDraw').addEventListener('click', () => {
@@ -7481,14 +7589,36 @@
     });
     document.getElementById('btnOnlineResign').addEventListener('click', () => {
       if (state.gameOver) return;
+      if (currentGameMode === 'online' && !onlineOpponentJoined) {
+        openHomeScreen();
+        return;
+      }
       document.getElementById('resignConfirmModal').classList.remove('hidden');
     });
     document.getElementById('btnCancelResign').addEventListener('click', () => {
       document.getElementById('resignConfirmModal').classList.add('hidden');
     });
+    document.getElementById('resignConfirmModal').addEventListener('click', (e) => {
+      if (e.target.id === 'resignConfirmModal') e.currentTarget.classList.add('hidden');
+    });
     document.getElementById('btnConfirmResign').addEventListener('click', () => {
       document.getElementById('resignConfirmModal').classList.add('hidden');
-      if (onlineRoomRef && onlineMyColor) onlineRoomRef.child('resign').set(onlineMyColor).catch(() => {});
+      if (state.gameOver) return;
+      if (currentGameMode === 'online' && !onlineOpponentJoined) {
+        openHomeScreen();
+        return;
+      }
+      if (onlineRoomRef && onlineMyColor) {
+        if (!navigator.onLine) {
+          state.gameOver = true;
+          state.winner = (onlineMyColor === 'w') ? 'b' : 'w';
+          state.winReason = 'resign';
+          recordLocalMatchStats(state.winner);
+          updateUI();
+          return;
+        }
+        onlineRoomRef.child('resign').set(onlineMyColor).catch(() => {});
+      }
     });
 
     // Universal Inspect Player Modal (Works for Live Match Opponent + Top 100 Leaderboard!)
@@ -7727,7 +7857,9 @@
     }
 
     document.getElementById('btnInspectOpponent').addEventListener('click', () => {
-      if (currentGameMode !== 'online' || !onlineOpponentName) return;
+      if (currentGameMode !== 'online' || !onlineOpponentJoined || !onlineOpponentName) return;
+      const topSide = flipped ? 'w' : 'b';
+      if (onlineMyColor && topSide === onlineMyColor) return;
       openInspectPlayer({ uid: onlineOpponentUid, name: onlineOpponentName, elo: onlineOpponentElo || 1000, photo: onlineOpponentPhoto || null });
     });
     document.getElementById('btnCloseInspectOpp').addEventListener('click', () => {
@@ -8015,18 +8147,44 @@
     let replayMode = false, replayFrames = [], replayIdx = 0;
     document.getElementById('btnStartReplay').addEventListener('click', () => {
       replayFrames = [...historyStack, cloneState(state)];
-      if (replayFrames.length < 2) return;
+      if (replayFrames.length < 2) {
+        if (typeof showLiveToastMsg === 'function') {
+          const t = I18N[currentLang] || I18N.ar;
+          showLiveToastMsg(t.noMovesToReplay || 'لا توجد حركات كافية لإعادة العرض');
+        }
+        return;
+      }
+      if (currentGameMode === 'online' || currentGameMode === 'spectate') detachOnlineRoom();
       replayMode = true;
       replayIdx = 0;
       gameOverModal.classList.add('hidden');
       document.getElementById('replayDock').classList.remove('hidden');
       document.getElementById('matchBottomDock').classList.add('hidden');
+      updateModeBadge();
       renderReplayStep();
     });
     function renderReplayStep() {
       state = cloneState(replayFrames[replayIdx]);
       state.gameOver = false;
       document.getElementById('repStepText').textContent = `${replayIdx}/${replayFrames.length - 1}`;
+      if (typeof moveCountEl !== 'undefined' && moveCountEl) moveCountEl.textContent = `${state.moveHistory ? state.moveHistory.length : replayIdx}`;
+      if (typeof moveLogEl !== 'undefined' && moveLogEl && state.moveHistory) {
+        const t = I18N[currentLang] || I18N.ar;
+        if (state.moveHistory.length === 0) {
+          moveLogEl.innerHTML = `<span class="text-slate-500">${t.matchStart || 'الماتش عاد بدا...'}</span>`;
+        } else {
+          const chrono = [...state.moveHistory].reverse();
+          const pairs = [];
+          for (let i = 0; i < chrono.length; i += 2) {
+            const num = Math.floor(i / 2) + 1;
+            const wMv = escapeHtml(chrono[i] || '');
+            const bMv = chrono[i + 1] ? ` ${escapeHtml(chrono[i + 1])}` : '';
+            pairs.push(`<span class="text-amber-300/75 font-bold">${num}.</span> <span class="text-slate-200">${wMv}${bMv}</span>`);
+          }
+          moveLogEl.innerHTML = pairs.join('<span class="text-slate-700 px-1">•</span>');
+          moveLogEl.scrollLeft = moveLogEl.scrollWidth;
+        }
+      }
       drawBoard();
       updateMatchHUD();
     }
@@ -8035,9 +8193,10 @@
     document.getElementById('btnRepNext').addEventListener('click', () => { if (replayIdx < replayFrames.length - 1) { replayIdx++; renderReplayStep(); } });
     document.getElementById('btnRepExit').addEventListener('click', () => {
       replayMode = false;
-      state = cloneState(replayFrames[replayFrames.length - 1]);
+      if (replayFrames.length > 0) state = cloneState(replayFrames[replayFrames.length - 1]);
       document.getElementById('replayDock').classList.add('hidden');
       document.getElementById('matchBottomDock').classList.remove('hidden');
+      updateModeBadge();
       updateUI(); drawBoard();
     });
 
@@ -8049,17 +8208,17 @@
       gr.addColorStop(0, '#070b16'); gr.addColorStop(1, '#111c33');
       c.fillStyle = gr; c.fillRect(0, 0, 720, 400);
       c.strokeStyle = '#f59e0b'; c.lineWidth = 4; c.strokeRect(18, 18, 684, 364);
-      c.fillStyle = '#fbbf24'; c.font = '900 44px Inter, sans-serif'; c.textAlign = 'center';
-      c.fillText('YHAREZ', 360, 105);
-      c.fillStyle = '#cbd5e1'; c.font = '700 20px Inter, sans-serif';
-      c.fillText(I18N[currentLang].tagline, 360, 140);
-      c.fillStyle = '#ffffff'; c.font = '900 32px Inter, sans-serif';
-      c.fillText(gameOverTitle.textContent, 360, 215);
-      c.fillStyle = '#fde68a'; c.font = '700 22px Inter, sans-serif';
-      c.fillText(gameOverSub.textContent, 360, 260);
+      c.fillStyle = '#fbbf24'; c.font = '900 44px Cinzel, Georgia, serif'; c.textAlign = 'center';
+      c.fillText('YHAREZ', 360, 105, 640);
+      c.fillStyle = '#cbd5e1'; c.font = '700 20px Cairo, Inter, sans-serif';
+      c.fillText(I18N[currentLang].tagline, 360, 140, 640);
+      c.fillStyle = '#ffffff'; c.font = '900 32px Cairo, Inter, sans-serif';
+      c.fillText(gameOverTitle.textContent, 360, 215, 640);
+      c.fillStyle = '#fde68a'; c.font = '700 22px Cairo, Inter, sans-serif';
+      c.fillText(gameOverSub.textContent, 360, 260, 640);
       if (currentUser) {
-        c.fillStyle = '#94a3b8'; c.font = '700 18px Inter, sans-serif';
-        c.fillText(`${currentUser.name} • ${currentUser.elo} ${I18N[currentLang].ratingUnit}`, 360, 320);
+        c.fillStyle = '#94a3b8'; c.font = '700 18px Cairo, Inter, sans-serif';
+        c.fillText(`${currentUser.name} • ${currentUser.elo} ${I18N[currentLang].ratingUnit}`, 360, 320, 640);
       }
       cv.toBlob(async (blob) => {
         if (!blob) return;
@@ -8176,11 +8335,43 @@
             openGameScreen('spectate', false);
             onlineLastSeq = 0;
             onlineRoomRef = fbDb.ref('rooms/' + code);
+            onlineRoomRef.once('value').then((rSnap) => {
+              if (currentGameMode !== 'spectate') return;
+              const rVal = rSnap.val() || {};
+              const pls = rVal.players || {};
+              spectatePlayers = {
+                w: pls.w ? { name: pls.w.name || 'White', elo: pls.w.elo || 1000, photo: pls.w.photo || null } : null,
+                b: pls.b ? { name: pls.b.name || 'Black', elo: pls.b.elo || 1000, photo: pls.b.photo || null } : null
+              };
+              if (rVal.timeControl && rVal.timeControl !== '0+0') startMatchClock(rVal.timeControl);
+              updateMatchHUD();
+            }).catch(() => {});
             onlineRoomRef.child('moves').orderByChild('seq').on('child_added', (s2) => {
               const act = s2.val();
               if (!act || !act.seq || act.seq <= onlineLastSeq) return;
               onlineLastSeq = act.seq;
+              if (typeof act.wMs === 'number' && Number.isFinite(act.wMs)) clockWhiteMs = Math.max(0, act.wMs);
+              if (typeof act.bMs === 'number' && Number.isFinite(act.bMs)) clockBlackMs = Math.max(0, act.bMs);
+              lastClockTickAt = Date.now();
+              if (typeof updateClockDisplays === 'function') updateClockDisplays();
               if (act.move && currentGameMode === 'spectate') commitMove(act.move, act.promoAction || 'AUTO', true);
+            });
+            onlineRoomRef.child('resign').on('value', (s3) => {
+              const loser = s3.val();
+              if (!loser || state.gameOver || currentGameMode !== 'spectate') return;
+              state.gameOver = true; state.winner = (loser === 'w') ? 'b' : 'w'; state.winReason = 'resign';
+              updateUI();
+            });
+            onlineRoomRef.child('drawOffer').on('value', (s4) => {
+              if (s4.val() !== 'ACCEPTED' || state.gameOver || currentGameMode !== 'spectate') return;
+              state.gameOver = true; state.winner = 'draw'; state.winReason = 'draw';
+              updateUI();
+            });
+            onlineRoomRef.child('timeout').on('value', (s5) => {
+              const info = s5.val();
+              if (!info || !info.winner || state.gameOver || currentGameMode !== 'spectate') return;
+              state.gameOver = true; state.winner = info.winner; state.winReason = 'timeout';
+              updateUI();
             });
           });
         });
