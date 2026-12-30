@@ -711,6 +711,15 @@
 
       <!-- Friends List Container -->
       <div id="friendsListContainer" class="flex-1 min-h-0 max-h-60 overflow-y-auto space-y-2 pe-0.5"></div>
+
+      <!-- Blocked Users Management Section (Hidden when empty) -->
+      <div id="blockedUsersSection" class="hidden pt-2 border-t border-slate-800/80 space-y-2">
+        <div class="flex items-center justify-between">
+          <span id="blockedUsersTitle" class="text-[11px] font-black text-rose-300/90">المحظورون</span>
+          <span id="blockedUsersCountPill" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300">0</span>
+        </div>
+        <div id="blockedUsersList" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+      </div>
     </div>
   </div>
 
@@ -1264,7 +1273,21 @@
           </div>
           <div class="text-[10px] font-bold text-slate-500 tracking-widest uppercase mt-0.5">YHAREZ</div>
         </div>
-        <div class="w-10"></div>
+        <div class="relative w-10 flex justify-end">
+          <button id="btnInspOppMore" type="button" aria-label="More options" class="hidden w-10 h-10 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-amber-200 flex items-center justify-center transition active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+          </button>
+          <div id="inspOppMoreMenu" class="hidden absolute top-12 end-0 w-44 rounded-2xl bg-[#0d1528] border border-amber-400/35 shadow-2xl p-1.5 space-y-1 z-30">
+            <button id="btnMenuUnfriendOpp" type="button" class="hidden w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-extrabold text-amber-200 hover:bg-slate-800/90 transition text-start">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              <span id="btnMenuUnfriendOppTxt">إلغاء الصداقة</span>
+            </button>
+            <button id="btnMenuBlockOpp" type="button" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-extrabold text-rose-300 hover:bg-rose-500/15 transition text-start">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              <span id="btnMenuBlockOppTxt">حظر اللاعب</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Duelist Hero Card -->
@@ -1341,12 +1364,121 @@
       <p id="inspOppFeedback" class="hidden text-xs font-bold text-emerald-300 text-center bg-slate-900/90 border border-slate-800 rounded-xl py-2 px-3"></p>
 
       <!-- Bottom Thumb-Zone Action Dock (Fitts's Law) -->
-      <div id="inspOppActionDock" class="mt-auto pt-3 flex items-center gap-2.5">
-        <button id="btnChallengeOpp" type="button" class="flex-1 gold-cta text-slate-950 font-black text-xs py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.98]">
+      <div id="inspOppActionDock" class="mt-auto pt-3 flex items-center gap-2">
+        <button id="btnChallengeOpp" type="button" class="flex-1 gold-cta text-slate-950 font-black text-xs py-3.5 px-3 rounded-2xl flex items-center justify-center gap-1.5 shadow-lg transition active:scale-[0.98]">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4"/><path d="M7 17l-3 3"/><path d="M3 19l2 2"/></svg>
           <span id="btnChallengeOppLabel">تحدي</span>
         </button>
-        <button id="btnAddOppFriend" type="button" data-i18n="addFriendReqBtn" class="flex-1 bg-slate-900/90 hover:bg-slate-800 text-amber-200 border border-amber-400/35 font-black text-xs py-3.5 px-4 rounded-2xl transition active:scale-[0.98]">طلب صداقة</button>
+        <button id="btnMessageOpp" type="button" aria-label="Message" title="رسالة" class="w-12 h-12 shrink-0 bg-slate-900/95 hover:bg-slate-800 text-amber-300 border border-amber-400/45 rounded-2xl flex items-center justify-center shadow-lg transition active:scale-[0.95]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </button>
+        <button id="btnAddOppFriend" type="button" data-i18n="addFriendReqBtn" class="flex-1 bg-slate-900/90 hover:bg-slate-800 text-amber-200 border border-amber-400/35 font-black text-xs py-3.5 px-3 rounded-2xl transition active:scale-[0.98] truncate">طلب صداقة</button>
+        <button id="btnUnblockOpp" type="button" class="hidden w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/45 font-black text-xs py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          <span id="btnUnblockOppTxt">إلغاء الحظر</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Direct Messages Modal (Yharez Signature Inbox + 1-on-1 Live Chat) -->
+  <div id="dmModal" class="hidden fixed inset-0 z-[68] bg-[#070b14] yh-geo-full flex flex-col overflow-hidden">
+    <!-- VIEW 1: DM Inbox -->
+    <div id="dmInboxView" class="flex-1 flex flex-col w-full max-w-md mx-auto h-full overflow-hidden">
+      <div style="padding-top: max(1rem, env(safe-area-inset-top));" class="px-4 pb-3 flex items-center justify-between gap-2 shrink-0 border-b border-slate-800/70">
+        <button id="btnCloseDm" type="button" aria-label="Back" class="w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 flex items-center justify-center transition active:scale-95 shrink-0">
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="text-center min-w-0">
+          <div class="flex items-center justify-center gap-1.5 text-[10px] font-black tracking-[0.22em] text-amber-300/90 uppercase">
+            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 14.8 9.2 22 12 14.8 14.8 12 22 9.2 14.8 2 12 9.2 9.2Z"/></svg>
+            <span id="dmInboxBrandTitle">الرسائل</span>
+          </div>
+          <div id="dmInboxSubtitle" class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mt-0.5">YHAREZ</div>
+        </div>
+        <button id="btnDmOpenFriends" type="button" aria-label="Friends" class="w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/35 text-amber-300 flex items-center justify-center transition active:scale-95 shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        </button>
+      </div>
+
+      <!-- Quick Requests Shortcut Banner (shown only when pending friend requests exist) -->
+      <div id="dmFriendReqBanner" class="hidden px-4 pt-3 shrink-0">
+        <button id="btnDmGoFriendReqs" type="button" class="w-full yh-bento-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 border-amber-400/35 hover:border-amber-400/60 transition active:scale-[0.99]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0 animate-pulse"></span>
+            <span id="dmFriendReqBannerText" class="text-xs font-extrabold text-amber-200 truncate">طلبات صداقة معلّقة</span>
+          </div>
+          <span id="dmFriendReqBannerCount" class="text-[10px] font-black bg-rose-500 text-white rounded-full px-2 py-0.5 shrink-0">0</span>
+        </button>
+      </div>
+
+      <!-- Conversations List -->
+      <div id="dmInboxList" class="flex-1 overflow-y-auto px-4 py-3 space-y-2 pb-6"></div>
+
+      <!-- Empty State -->
+      <div id="dmInboxEmpty" class="hidden flex-1 flex flex-col items-center justify-center px-6 text-center pb-12">
+        <div class="w-16 h-16 yh-oct-ring mb-3">
+          <div class="yh-oct-inner bg-slate-900/95 text-amber-300/80">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+        </div>
+        <div id="dmEmptyTitle" class="text-sm font-black text-slate-200">لا توجد محادثات بعد</div>
+        <p id="dmEmptySub" class="text-xs text-slate-400 mt-1 max-w-[240px]">افتح ملف أي لاعب أو صديق واضغط على زر الرسالة لبدء محادثة مباشرة.</p>
+        <button id="btnDmFindPlayers" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/40 text-amber-300 font-black text-xs transition active:scale-95">البحث عن لاعبين</button>
+      </div>
+    </div>
+
+    <!-- VIEW 2: 1-on-1 Live Thread -->
+    <div id="dmThreadView" class="hidden flex-1 flex flex-col w-full max-w-md mx-auto h-full overflow-hidden">
+      <div style="padding-top: max(0.875rem, env(safe-area-inset-top));" class="px-3.5 pb-2.5 flex items-center justify-between gap-2 shrink-0 border-b border-slate-800/80 bg-[#070b14]/95">
+        <button id="btnDmBackInbox" type="button" aria-label="Back to Inbox" class="w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 flex items-center justify-center transition active:scale-95 shrink-0">
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="btnDmPeerHeader" type="button" class="flex-1 min-w-0 flex items-center gap-2.5 text-start hover:opacity-90 transition">
+          <div class="relative w-10 h-10 shrink-0">
+            <div class="yh-oct-ring w-full h-full">
+              <div id="dmPeerAvatar" class="yh-oct-inner text-amber-300 font-black text-sm">P</div>
+            </div>
+            <span id="dmPeerOnlineDot" class="absolute -bottom-0.5 -end-0.5 w-3 h-3 rounded-full bg-slate-500 ring-2 ring-[#070b14]"></span>
+          </div>
+          <div class="min-w-0">
+            <div id="dmPeerName" class="text-sm font-black text-slate-100 truncate">Player</div>
+            <div id="dmPeerStatus" class="text-[10px] font-bold text-slate-400 truncate">غير متصل</div>
+          </div>
+        </button>
+        <button id="btnDmChallengePeer" type="button" aria-label="Challenge" class="w-9 h-9 rounded-xl gold-cta text-slate-950 flex items-center justify-center shadow transition active:scale-95 shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4"/><path d="M7 17l-3 3"/><path d="M3 19l2 2"/></svg>
+        </button>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="dmMessagesList" class="flex-1 overflow-y-auto px-3.5 py-3 space-y-2"></div>
+
+      <!-- Composer Dock (Safe-Area Aware) -->
+      <div class="px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-800/80 bg-[#080d18]/95 shrink-0">
+        <div class="flex items-center gap-2">
+          <input id="dmMessageInput" type="text" maxlength="300" autocomplete="off" placeholder="اكتب رسالة..." class="flex-1 bg-slate-950/95 border border-slate-700/80 rounded-2xl px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400 transition" />
+          <button id="btnDmSend" type="button" aria-label="Send" class="w-10 h-10 shrink-0 gold-cta text-slate-950 rounded-2xl flex items-center justify-center shadow transition active:scale-95 disabled:opacity-50">
+            <svg class="w-4 h-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social Action Confirmation Modal (Unfriend / Block) -->
+  <div id="socialConfirmModal" class="hidden fixed inset-0 z-[78] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs yh-bento-hero rounded-2xl p-5 space-y-4 shadow-2xl text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/15 border border-rose-400/40 text-rose-300 flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="space-y-1.5">
+        <h3 id="socialConfirmTitle" class="text-sm font-black text-slate-100">تأكيد</h3>
+        <p id="socialConfirmDesc" class="text-xs text-slate-400 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <button id="btnSocialConfirmCancel" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition active:scale-95">إلغاء</button>
+        <button id="btnSocialConfirmOk" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs shadow transition active:scale-95 disabled:opacity-50">تأكيد</button>
       </div>
     </div>
   </div>
@@ -4234,9 +4366,23 @@
             showFriendsFeedback(t ? t.noInternetErr : 'لا يوجد اتصال بالإنترنت', true);
             return;
           }
+          if (typeof window.isUserBlocked === 'function' && window.isUserBlocked(fuid)) {
+            const bm = { ar: 'لقد قمت بحظر هذا اللاعب. ألغِ الحظر أولاً.', en: 'You blocked this player. Unblock them first.', fr: 'Vous avez bloqué ce joueur.', es: 'Bloqueaste a este jugador.' };
+            showFriendsFeedback(bm[currentLang] || bm.ar, true);
+            return;
+          }
           btn.disabled = true;
+          let createdInvCode = null;
           try {
+            if (typeof window.isBlockedByUser === 'function' && await window.isBlockedByUser(fuid)) {
+              btn.disabled = false;
+              const bm2 = { ar: 'لا يمكنك دعوة هذا اللاعب', en: 'You cannot invite this player', fr: 'Impossible d\'inviter ce joueur', es: 'No puedes invitar a este jugador' };
+              showFriendsFeedback(bm2[currentLang] || bm2.ar, true);
+              return;
+            }
+            if (!currentUser) { btn.disabled = false; return; }
             const code = generateRoomCode();
+            createdInvCode = code;
             await fbDb.ref('rooms/' + code).set({
               createdAt: firebase.database.ServerValue.TIMESTAMP,
               hostUid: currentUser.uid,
@@ -4272,6 +4418,7 @@
               btn.disabled = false;
             }, 600);
           } catch (e) {
+            if (createdInvCode && fbDb) fbDb.ref('rooms/' + createdInvCode).remove().catch(() => {});
             btn.disabled = false;
             showFriendsFeedback(t ? t.noInternetErr : 'لا يوجد اتصال بالإنترنت', true);
           }
@@ -4487,6 +4634,14 @@
       if (!targetUid || targetUid === currentUser.uid) {
         return { ok: false, msg: t.playerNotFoundErr || 'اللاعب غير موجود' };
       }
+      if (typeof window.isUserBlocked === 'function' && window.isUserBlocked(targetUid)) {
+        const bm = { ar: 'لقد قمت بحظر هذا اللاعب. ألغِ الحظر أولاً.', en: 'You blocked this player. Unblock them first.', fr: 'Vous avez bloqué ce joueur. Débloquez-le d\'abord.', es: 'Bloqueaste a este jugador. Desbloquéalo primero.' };
+        return { ok: false, msg: bm[currentLang] || bm.ar };
+      }
+      if (typeof window.isBlockedByUser === 'function' && await window.isBlockedByUser(targetUid)) {
+        const bm2 = { ar: 'لا يمكنك إرسال طلب صداقة لهذا اللاعب', en: 'You cannot send a friend request to this player', fr: 'Impossible d\'envoyer une demande à ce joueur', es: 'No puedes enviar una solicitud a este jugador' };
+        return { ok: false, msg: bm2[currentLang] || bm2.ar };
+      }
       if (friendsList.some(f => f.uid === targetUid)) {
         return { ok: false, msg: t.alreadyFriendsErr || 'موجود أصلاً فـ قائمة الأصدقاء' };
       }
@@ -4664,11 +4819,15 @@
         const avHtml = p.photo
           ? `<img src="${escapeHtml(p.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-200',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
           : `<span class="text-sm font-black text-amber-200">${initCh}</span>`;
+        const isBlockedSearch = Boolean(typeof window.isUserBlocked === 'function' && window.isUserBlocked(p.uid));
         const isFriend = friendUids.has(p.uid);
         const hasIncoming = incomingUids.has(p.uid);
         const isSent = sentFriendRequestUids.has(p.uid);
+        const blkPillMap = { ar: 'محظور', en: 'Blocked', fr: 'Bloqué', es: 'Bloqueado' };
         let actionBtnHtml = '';
-        if (isFriend) {
+        if (isBlockedSearch) {
+          actionBtnHtml = `<span class="text-[10px] font-black text-rose-300 bg-rose-500/15 border border-rose-400/35 px-2.5 py-1.5 rounded-xl shrink-0">${blkPillMap[currentLang] || blkPillMap.ar}</span>`;
+        } else if (isFriend) {
           actionBtnHtml = `<span class="text-[10px] font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1.5 rounded-xl shrink-0">${c.alreadyFriend}</span>`;
         } else if (hasIncoming) {
           actionBtnHtml = `<button type="button" data-search-add-idx="${idx}" class="search-add-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] px-3 py-1.5 rounded-xl transition shrink-0">${acceptLabel}</button>`;
@@ -6241,6 +6400,7 @@
         const en = document.getElementById('editNameLockNote'); if (en) en.textContent = lc.note;
       }
       if (typeof applyModule4I18n === 'function') applyModule4I18n();
+      if (typeof applyDmI18n === 'function') applyDmI18n();
 
       renderProfileUI();
     }
@@ -6925,9 +7085,35 @@
     let inspectedPlayer = null;
     function refreshInspectedOppFriendBtn() {
       const addBtn = document.getElementById('btnAddOppFriend');
-      if (!addBtn || !inspectedPlayer || !inspectedPlayer.uid || !currentUser || currentUser.uid === inspectedPlayer.uid) return;
+      const chalBtn = document.getElementById('btnChallengeOpp');
+      const msgBtn = document.getElementById('btnMessageOpp');
+      const unblkBtn = document.getElementById('btnUnblockOpp');
+      const moreBtn = document.getElementById('btnInspOppMore');
+      const unfrMenuBtn = document.getElementById('btnMenuUnfriendOpp');
+      const blkMenuTxt = document.getElementById('btnMenuBlockOppTxt');
+      if (!addBtn || !inspectedPlayer || !inspectedPlayer.uid || !currentUser || currentUser.uid === inspectedPlayer.uid) {
+        if (moreBtn) moreBtn.classList.add('hidden');
+        return;
+      }
+      if (moreBtn) moreBtn.classList.remove('hidden');
       const t = I18N[currentLang] || I18N.ar;
+      const isBlocked = Boolean(typeof window.isUserBlocked === 'function' && window.isUserBlocked(inspectedPlayer.uid));
       const alreadyFriend = Boolean((friendsList || []).some(f => f.uid === inspectedPlayer.uid));
+      const inActiveOnlineGame = Boolean(currentGameMode === 'online' && !document.getElementById('gameScreen').classList.contains('hidden'));
+      const blkLabels = { ar: { blk: 'حظر اللاعب', unblk: 'إلغاء الحظر' }, en: { blk: 'Block Player', unblk: 'Unblock Player' }, fr: { blk: 'Bloquer', unblk: 'Débloquer' }, es: { blk: 'Bloquear', unblk: 'Desbloquear' } }[currentLang] || { blk: 'حظر اللاعب', unblk: 'إلغاء الحظر' };
+      if (unfrMenuBtn) unfrMenuBtn.classList.toggle('hidden', !alreadyFriend || isBlocked);
+      if (blkMenuTxt) blkMenuTxt.textContent = isBlocked ? blkLabels.unblk : blkLabels.blk;
+      if (isBlocked) {
+        if (chalBtn) chalBtn.classList.add('hidden');
+        if (msgBtn) msgBtn.classList.add('hidden');
+        addBtn.classList.add('hidden');
+        if (unblkBtn) unblkBtn.classList.remove('hidden');
+        return;
+      }
+      if (unblkBtn) unblkBtn.classList.add('hidden');
+      if (msgBtn) msgBtn.classList.remove('hidden');
+      if (chalBtn) chalBtn.classList.toggle('hidden', inActiveOnlineGame);
+      addBtn.classList.remove('hidden');
       const hasIncomingReq = Boolean(typeof incomingFriendReqs !== 'undefined' && incomingFriendReqs.some(r => r.fromUid === inspectedPlayer.uid));
       const alreadySent = Boolean(typeof sentFriendRequestUids !== 'undefined' && sentFriendRequestUids.has(inspectedPlayer.uid));
       const sc = typeof getPlayerSearchCopy === 'function' ? getPlayerSearchCopy() : { alreadyFriend: 'صديقك ✓', sentBtn: 'تم الإرسال ✓' };
@@ -7067,6 +7253,10 @@
       const isSelf = !!(currentUser && inspectedPlayer.uid && currentUser.uid === inspectedPlayer.uid);
       const hideActions = isSelf || !currentUser || !inspectedPlayer.uid;
       const inActiveOnlineGame = Boolean(currentGameMode === 'online' && !document.getElementById('gameScreen').classList.contains('hidden'));
+      const moreBtnEl = document.getElementById('btnInspOppMore');
+      const moreMenuEl = document.getElementById('inspOppMoreMenu');
+      if (moreMenuEl) moreMenuEl.classList.add('hidden');
+      if (moreBtnEl) moreBtnEl.classList.toggle('hidden', hideActions);
       if (dockEl) dockEl.classList.toggle('hidden', hideActions);
       if (chalBtn) {
         chalBtn.disabled = false;
@@ -7117,6 +7307,7 @@
             renderInspectedBentoStats(liveW, liveL, liveD, liveElo, gIdx >= 0 ? (gIdx + 1) : null);
             const livePhoto = uVal.photo || lbVal.photo || null;
             if (livePhoto) {
+              inspectedPlayer.photo = livePhoto;
               const initCh = (inspectedPlayer.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
               avEl.innerHTML = `<img src="${escapeHtml(livePhoto)}" alt="" onerror="this.parentElement.textContent='${initCh}'" class="w-full h-full object-cover" />`;
             }
@@ -7131,6 +7322,7 @@
     });
     document.getElementById('btnCloseInspectOpp').addEventListener('click', () => {
       document.getElementById('inspectOpponentModal').classList.add('hidden');
+      const mm = document.getElementById('inspOppMoreMenu'); if (mm) mm.classList.add('hidden');
     });
     const inspOppIdBtnEl = document.getElementById('inspOppIdBtn');
     if (inspOppIdBtnEl) {
@@ -7169,12 +7361,16 @@
       });
     }
     document.getElementById('inspectOpponentModal').addEventListener('click', (e) => {
-      if (e.target.id === 'inspectOpponentModal') document.getElementById('inspectOpponentModal').classList.add('hidden');
+      if (e.target.id === 'inspectOpponentModal') {
+        document.getElementById('inspectOpponentModal').classList.add('hidden');
+        const mm = document.getElementById('inspOppMoreMenu'); if (mm) mm.classList.add('hidden');
+      }
     });
     const btnChallengeOppEl = document.getElementById('btnChallengeOpp');
     if (btnChallengeOppEl) {
       btnChallengeOppEl.addEventListener('click', async () => {
         if (btnChallengeOppEl.disabled) return;
+        if (typeof window.closeDmModal === 'function') window.closeDmModal();
         const target = inspectedPlayer;
         const t = I18N[currentLang] || I18N.ar;
         const fb = document.getElementById('inspOppFeedback');
@@ -7186,7 +7382,19 @@
           }
           return;
         }
+        if (typeof window.isUserBlocked === 'function' && window.isUserBlocked(target.uid)) {
+          const bm = { ar: 'لقد قمت بحظر هذا اللاعب. ألغِ الحظر أولاً.', en: 'You blocked this player. Unblock them first.', fr: 'Vous avez bloqué ce joueur.', es: 'Bloqueaste a este jugador.' };
+          showLiveToastMsg(bm[currentLang] || bm.ar);
+          return;
+        }
         btnChallengeOppEl.disabled = true;
+        if (typeof window.isBlockedByUser === 'function' && await window.isBlockedByUser(target.uid)) {
+          btnChallengeOppEl.disabled = false;
+          const bm2 = { ar: 'لا يمكنك تحدي هذا اللاعب', en: 'You cannot challenge this player', fr: 'Impossible de défier ce joueur', es: 'No puedes retar a este jugador' };
+          showLiveToastMsg(bm2[currentLang] || bm2.ar);
+          return;
+        }
+        if (!currentUser) { btnChallengeOppEl.disabled = false; return; }
         let createdChalCode = null;
         try {
           const code = generateRoomCode();
@@ -7559,11 +7767,16 @@
         homeBadge.classList.toggle('hidden', count === 0);
       }
       if (menuDot) menuDot.classList.toggle('hidden', count === 0);
-      const navMsgDot = document.getElementById('navMsgBadge');
-      if (navMsgDot) {
-        navMsgDot.textContent = count > 9 ? '9+' : String(count);
-        navMsgDot.classList.toggle('hidden', count === 0);
+      if (typeof window.updateNavMsgBadge === 'function') {
+        window.updateNavMsgBadge();
+      } else {
+        const navMsgDot = document.getElementById('navMsgBadge');
+        if (navMsgDot) {
+          navMsgDot.textContent = count > 9 ? '9+' : String(count);
+          navMsgDot.classList.toggle('hidden', count === 0);
+        }
       }
+      if (typeof window.syncDmFriendReqBanner === 'function') window.syncDmFriendReqBanner();
       if (drawerBadge) {
         if (count > 0) {
           drawerBadge.textContent = `+${count}`;
@@ -7720,8 +7933,11 @@
         fbDb.ref('rooms/FRIENDS/' + activeSocialUid).off();
         fbDb.ref('rooms/FRIEND_REQUESTS/' + activeSocialUid).off();
         fbDb.ref('rooms/CHALLENGES/' + activeSocialUid).off();
+        fbDb.ref('rooms/DM_INBOX/' + activeSocialUid).off();
+        fbDb.ref('rooms/BLOCKS/' + activeSocialUid).off();
         fbDb.ref('rooms/ONLINE_USERS/' + activeSocialUid).remove().catch(() => {});
       } catch (e) {}
+      if (typeof window.cleanupDmState === 'function') window.cleanupDmState();
       activeSocialUid = null;
     }
 
@@ -7734,10 +7950,11 @@
           pendingInboxMsg = null;
           lastPlayerSearchResults = [];
           window._yharezOnlineMap = {};
-          ['liveChallengeBanner', 'playerSearchModal', 'friendsModal', 'inspectOpponentModal'].forEach(mid => {
+          ['liveChallengeBanner', 'playerSearchModal', 'friendsModal', 'inspectOpponentModal', 'dmModal'].forEach(mid => {
             const el = document.getElementById(mid);
             if (el) el.classList.add('hidden');
           });
+          if (typeof window.cleanupDmState === 'function') window.cleanupDmState();
           renderFriendRequestsUI();
           renderFriendsList();
           if (typeof window.updateHomeLiveOnlinePill === 'function') window.updateHomeLiveOnlinePill();
@@ -7756,6 +7973,8 @@
         }
         activeSocialUid = u.uid;
         if (typeof loadSentFriendRequests === 'function') loadSentFriendRequests(u.uid);
+        if (typeof window.attachBlockedUsersListener === 'function') window.attachBlockedUsersListener(u.uid);
+        if (typeof window.attachDmInboxListener === 'function') window.attachDmInboxListener(u.uid);
         try {
           const cachedF = localStorage.getItem('yharez_friends_v3_' + u.uid);
           const parsedF = cachedF ? JSON.parse(cachedF) : [];
@@ -7799,6 +8018,7 @@
               lastPlayerSearchResults.forEach(p => { p.online = !!window._yharezOnlineMap[p.uid]; });
               renderPlayerSearchResultsList(lastPlayerSearchResults);
             }
+            if (typeof window.refreshDmOnlineIndicators === 'function') window.refreshDmOnlineIndicators();
             const inspM = document.getElementById('inspectOpponentModal');
             if (inspM && !inspM.classList.contains('hidden') && inspectedPlayer && inspectedPlayer.uid) {
               const liveOn = Boolean(window._yharezOnlineMap[inspectedPlayer.uid]);
@@ -7898,7 +8118,8 @@
             fromPhoto: (val && val.fromPhoto) || null,
             ts: (val && val.ts) || 0
           })).filter((req) => {
-            if (req.fromUid === u.uid || friendUidSet.has(req.fromUid)) {
+            const isBlk = Boolean(typeof window.isUserBlocked === 'function' && window.isUserBlocked(req.fromUid));
+            if (req.fromUid === u.uid || friendUidSet.has(req.fromUid) || isBlk) {
               fbDb.ref('rooms/FRIEND_REQUESTS/' + u.uid + '/' + req.fromUid).remove().catch(() => {});
               return false;
             }
@@ -7962,7 +8183,9 @@
           const ch = snap.val();
           const serverNow = Date.now() + fbServerTimeOffset;
           const ageMs = ch && ch.ts ? Math.max(0, serverNow - ch.ts) : 0;
-          if (!ch || !ch.roomCode || ageMs > 120000) {
+          const isChBlocked = Boolean(ch && ch.fromUid && typeof window.isUserBlocked === 'function' && window.isUserBlocked(ch.fromUid));
+          if (!ch || !ch.roomCode || ageMs > 120000 || isChBlocked) {
+            if (isChBlocked) fbDb.ref('rooms/CHALLENGES/' + u.uid).remove().catch(() => {});
             dismissChallengeAndRestoreReq();
             return;
           }
@@ -8202,7 +8425,30 @@
           return;
         }
         // 1. Topmost overlay modals (strictly ordered by z-index)
-        const topModals = ['inspectOpponentModal', 'resignConfirmModal', 'chatModal', 'playerSearchModal'];
+        if (isVisible('socialConfirmModal')) {
+          if (typeof window.closeSocialConfirmModal === 'function') window.closeSocialConfirmModal();
+          else document.getElementById('socialConfirmModal').classList.add('hidden');
+          pushNavGuard();
+          return;
+        }
+        if (isVisible('inspectOpponentModal')) {
+          document.getElementById('inspectOpponentModal').classList.add('hidden');
+          const mm = document.getElementById('inspOppMoreMenu'); if (mm) mm.classList.add('hidden');
+          pushNavGuard();
+          return;
+        }
+        if (isVisible('dmModal')) {
+          if (isVisible('dmThreadView') && typeof window.backToDmInbox === 'function') {
+            window.backToDmInbox();
+          } else if (typeof window.closeDmModal === 'function') {
+            window.closeDmModal();
+          } else {
+            document.getElementById('dmModal').classList.add('hidden');
+          }
+          pushNavGuard();
+          return;
+        }
+        const topModals = ['resignConfirmModal', 'chatModal', 'playerSearchModal'];
         for (const mid of topModals) {
           if (isVisible(mid)) {
             document.getElementById(mid).classList.add('hidden');
@@ -8280,8 +8526,24 @@
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if (isVisible('onboardingScreen') || isVisible('promoModal') || isVisible('swapDropModal')) return;
+        if (isVisible('socialConfirmModal')) {
+          if (typeof window.closeSocialConfirmModal === 'function') window.closeSocialConfirmModal();
+          else document.getElementById('socialConfirmModal').classList.add('hidden');
+          return;
+        }
+        if (isVisible('inspectOpponentModal')) {
+          document.getElementById('inspectOpponentModal').classList.add('hidden');
+          const mm = document.getElementById('inspOppMoreMenu'); if (mm) mm.classList.add('hidden');
+          return;
+        }
+        if (isVisible('dmModal')) {
+          if (isVisible('dmThreadView') && typeof window.backToDmInbox === 'function') window.backToDmInbox();
+          else if (typeof window.closeDmModal === 'function') window.closeDmModal();
+          else document.getElementById('dmModal').classList.add('hidden');
+          return;
+        }
         const escOrder = [
-          'inspectOpponentModal', 'resignConfirmModal', 'chatModal', 'playerSearchModal',
+          'resignConfirmModal', 'chatModal', 'playerSearchModal',
           'gameOverModal', 'leaderboardModal', 'spectateModal',
           'botLadderModal', 'timeControlModal', 'onlineModal', 'friendsModal', 'homeMenuDrawer'
         ];
@@ -8539,7 +8801,8 @@
 
       if (navHome) {
         navHome.addEventListener('click', () => {
-          ['homeMenuDrawer','leaderboardModal','spectateModal','friendsModal','profileModal','playerSearchModal','timeControlModal','botLadderModal','inspectOpponentModal','onlineModal'].forEach(mid => {
+          if (typeof window.closeDmModal === 'function') window.closeDmModal();
+          ['homeMenuDrawer','leaderboardModal','spectateModal','friendsModal','profileModal','playerSearchModal','timeControlModal','botLadderModal','inspectOpponentModal','onlineModal','dmModal'].forEach(mid => {
             const el = document.getElementById(mid);
             if (el) el.classList.add('hidden');
           });
@@ -8555,8 +8818,7 @@
       if (navMessages) {
         navMessages.addEventListener('click', () => {
           if (!currentUser) { openProfileModal(); return; }
-          const fo = document.getElementById('homeOpenFriends');
-          if (fo) fo.click();
+          if (typeof window.openDmInbox === 'function') window.openDmInbox();
         });
       }
       if (navProfile) {
@@ -8711,13 +8973,9 @@
         }
         updateHomeLiveOnlinePill();
 
-        // Sync bottom nav messages badge with friend requests badge
-        const reqBadge = document.getElementById('homeFriendsReqBadge');
-        const navBadge = document.getElementById('navMsgBadge');
-        if (reqBadge && navBadge) {
-          const n = parseInt(reqBadge.textContent || '0', 10) || 0;
-          navBadge.textContent = n > 9 ? '9+' : String(n);
-          navBadge.classList.toggle('hidden', n === 0 || reqBadge.classList.contains('hidden'));
+        // Sync bottom nav messages badge (unread DMs + incoming friend requests)
+        if (typeof window.updateNavMsgBadge === 'function') {
+          window.updateNavMsgBadge();
         }
 
         syncHomeTimeControlPills();
@@ -8840,6 +9098,1065 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+
+    // =========================================================================
+    // DIRECT MESSAGING (DM) ENGINE (V110)
+    // =========================================================================
+    (function initDirectMessagingSystem() {
+      const DM_I18N = {
+        ar: {
+          title: 'الرسائل',
+          emptyTitle: 'لا توجد محادثات بعد',
+          emptySub: 'افتح ملف أي لاعب أو صديق واضغط على زر الرسالة لبدء محادثة مباشرة.',
+          findPlayers: 'البحث عن لاعبين',
+          placeholder: 'اكتب رسالة...',
+          online: 'متصل الآن',
+          offline: 'غير متصل',
+          youPrefix: 'أنت: ',
+          emptyThread: 'ابدأ المحادثة بأول رسالة',
+          friendReqsBanner: 'طلبات صداقة معلّقة',
+          newMsgFrom: (n) => `رسالة جديدة من ${n}`,
+          offlineErr: 'لا يوجد اتصال بالإنترنت',
+          sendFail: 'تعذّر إرسال الرسالة، حاول مجدداً',
+          msgBtnTitle: 'رسالة',
+          challengeTitle: 'تحدي'
+        },
+        en: {
+          title: 'Messages',
+          emptyTitle: 'No messages yet',
+          emptySub: 'Open any player or friend profile and tap the message button to start a chat.',
+          findPlayers: 'Find Players',
+          placeholder: 'Write a message...',
+          online: 'Online',
+          offline: 'Offline',
+          youPrefix: 'You: ',
+          emptyThread: 'Start the conversation with your first message',
+          friendReqsBanner: 'Pending Friend Requests',
+          newMsgFrom: (n) => `New message from ${n}`,
+          offlineErr: 'No internet connection',
+          sendFail: 'Could not send message, try again',
+          msgBtnTitle: 'Message',
+          challengeTitle: 'Challenge'
+        },
+        fr: {
+          title: 'Messages',
+          emptyTitle: 'Aucun message pour le moment',
+          emptySub: 'Ouvrez le profil d\'un joueur ou d\'un ami et appuyez sur le bouton message pour discuter.',
+          findPlayers: 'Chercher des joueurs',
+          placeholder: 'Écrire un message...',
+          online: 'En ligne',
+          offline: 'Hors ligne',
+          youPrefix: 'Vous : ',
+          emptyThread: 'Commencez la conversation avec votre premier message',
+          friendReqsBanner: 'Demandes d\'ami en attente',
+          newMsgFrom: (n) => `Nouveau message de ${n}`,
+          offlineErr: 'Aucune connexion Internet',
+          sendFail: 'Impossible d\'envoyer le message, réessayez',
+          msgBtnTitle: 'Message',
+          challengeTitle: 'Défier'
+        },
+        es: {
+          title: 'Mensajes',
+          emptyTitle: 'Aún no hay mensajes',
+          emptySub: 'Abre el perfil de cualquier jugador o amigo y pulsa el botón de mensaje para chatear.',
+          findPlayers: 'Buscar jugadores',
+          placeholder: 'Escribe un mensaje...',
+          online: 'En línea',
+          offline: 'Desconectado',
+          youPrefix: 'Tú: ',
+          emptyThread: 'Inicia la conversación con tu primer mensaje',
+          friendReqsBanner: 'Solicitudes de amistad pendientes',
+          newMsgFrom: (n) => `Nuevo mensaje de ${n}`,
+          offlineErr: 'Sin conexión a Internet',
+          sendFail: 'No se pudo enviar el mensaje, inténtalo de nuevo',
+          msgBtnTitle: 'Mensaje',
+          challengeTitle: 'Retar'
+        }
+      };
+
+      function getDmT() {
+        return DM_I18N[currentLang] || DM_I18N.ar;
+      }
+
+      let dmInboxItems = [];
+      let dmInboxListenerUid = null;
+      let dmInboxInitLoaded = false;
+      const notifiedDmKeys = new Set();
+
+      let activeDmPeer = null;
+      let activeDmThreadRef = null;
+      let activeDmMessages = [];
+      let dmSending = false;
+
+      function getDmThreadId(uidA, uidB) {
+        return [String(uidA), String(uidB)].sort().join('__');
+      }
+
+      function formatDmTime(ts) {
+        if (!ts || !Number.isFinite(Number(ts))) return '';
+        try {
+          const d = new Date(Number(ts));
+          const now = new Date();
+          const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+          const loc = currentLang === 'ar' ? 'ar-MA' : (currentLang === 'fr' ? 'fr-FR' : (currentLang === 'es' ? 'es-ES' : 'en-US'));
+          if (sameDay) {
+            return d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+          }
+          return d.toLocaleDateString(loc, { month: 'short', day: 'numeric' });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function getInitialChar(name) {
+        return (name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
+      }
+
+      function detachActiveDmThread() {
+        if (activeDmThreadRef) {
+          try { activeDmThreadRef.off(); } catch (e) {}
+          activeDmThreadRef = null;
+        }
+        activeDmPeer = null;
+        activeDmMessages = [];
+        dmSending = false;
+        const sendBtn = document.getElementById('btnDmSend');
+        if (sendBtn) sendBtn.disabled = false;
+      }
+
+      window.updateNavMsgBadge = function() {
+        const navBadge = document.getElementById('navMsgBadge');
+        if (!navBadge) return;
+        const unreadDm = dmInboxItems.reduce((acc, it) => acc + ((it.unread && !(typeof window.isUserBlocked === 'function' && window.isUserBlocked(it.peerUid))) ? 1 : 0), 0);
+        const reqCount = Array.isArray(incomingFriendReqs) ? incomingFriendReqs.length : 0;
+        const total = unreadDm + reqCount;
+        navBadge.textContent = total > 9 ? '9+' : String(total);
+        navBadge.classList.toggle('hidden', total === 0);
+      };
+
+      window.syncDmFriendReqBanner = function() {
+        const banner = document.getElementById('dmFriendReqBanner');
+        const txt = document.getElementById('dmFriendReqBannerText');
+        const cnt = document.getElementById('dmFriendReqBannerCount');
+        if (!banner) return;
+        const reqCount = Array.isArray(incomingFriendReqs) ? incomingFriendReqs.length : 0;
+        banner.classList.toggle('hidden', reqCount === 0);
+        if (txt) txt.textContent = getDmT().friendReqsBanner;
+        if (cnt) cnt.textContent = reqCount > 9 ? '9+' : String(reqCount);
+      };
+
+      window.applyDmI18n = function() {
+        const t = getDmT();
+        const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setT('dmInboxBrandTitle', t.title);
+        setT('dmEmptyTitle', t.emptyTitle);
+        setT('dmEmptySub', t.emptySub);
+        setT('btnDmFindPlayers', t.findPlayers);
+        setT('dmFriendReqBannerText', t.friendReqsBanner);
+        const inp = document.getElementById('dmMessageInput');
+        if (inp) inp.placeholder = t.placeholder;
+        const msgOpp = document.getElementById('btnMessageOpp');
+        if (msgOpp) { msgOpp.title = t.msgBtnTitle; msgOpp.setAttribute('aria-label', t.msgBtnTitle); }
+        const chalPeer = document.getElementById('btnDmChallengePeer');
+        if (chalPeer) { chalPeer.title = t.challengeTitle; chalPeer.setAttribute('aria-label', t.challengeTitle); }
+        if (activeDmPeer) updateDmPeerHeaderOnline();
+        const modal = document.getElementById('dmModal');
+        if (modal && !modal.classList.contains('hidden')) {
+          renderDmInboxList();
+          if (activeDmPeer) renderDmMessages();
+        }
+      };
+
+      function updateDmPeerHeaderOnline() {
+        if (!activeDmPeer) return;
+        const t = getDmT();
+        const isOn = Boolean(window._yharezOnlineMap && window._yharezOnlineMap[activeDmPeer.uid]);
+        const dot = document.getElementById('dmPeerOnlineDot');
+        const st = document.getElementById('dmPeerStatus');
+        if (dot) dot.className = `absolute -bottom-0.5 -end-0.5 w-3 h-3 rounded-full ${isOn ? 'bg-emerald-400' : 'bg-slate-500'} ring-2 ring-[#070b14]`;
+        if (st) {
+          st.textContent = isOn ? t.online : t.offline;
+          st.className = `text-[10px] font-bold truncate ${isOn ? 'text-emerald-400' : 'text-slate-400'}`;
+        }
+      }
+
+      window.refreshDmOnlineIndicators = function() {
+        const modal = document.getElementById('dmModal');
+        if (!modal || modal.classList.contains('hidden')) return;
+        if (activeDmPeer) updateDmPeerHeaderOnline();
+        const inboxView = document.getElementById('dmInboxView');
+        if (inboxView && !inboxView.classList.contains('hidden')) {
+          renderDmInboxList();
+        }
+      };
+
+      window.renderDmInboxList = renderDmInboxList;
+      function renderDmInboxList() {
+        const listEl = document.getElementById('dmInboxList');
+        const emptyEl = document.getElementById('dmInboxEmpty');
+        if (!listEl || !emptyEl) return;
+        window.syncDmFriendReqBanner();
+
+        const visibleItems = dmInboxItems.filter((it) => !(typeof window.isUserBlocked === 'function' && window.isUserBlocked(it.peerUid)));
+        if (!visibleItems.length) {
+          listEl.innerHTML = '';
+          listEl.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+
+        const t = getDmT();
+        const omap = window._yharezOnlineMap || {};
+        listEl.innerHTML = visibleItems.map((item) => {
+          const idx = dmInboxItems.indexOf(item);
+          const safeName = escapeHtml(item.peerName || 'Player');
+          const initCh = getInitialChar(item.peerName);
+          const isOn = Boolean(omap[item.peerUid]);
+          const isMine = currentUser && item.lastFromUid === currentUser.uid;
+          const previewRaw = (isMine ? t.youPrefix : '') + (item.lastText || '');
+          const safePreview = escapeHtml(previewRaw);
+          const timeStr = escapeHtml(formatDmTime(item.ts));
+          const avInner = item.peerPhoto
+            ? `<img src="${escapeHtml(item.peerPhoto)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-300',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+            : initCh;
+          const cardBorder = item.unread ? 'border-amber-400/50 bg-slate-900/95' : 'border-slate-800/80';
+          return `<button type="button" data-dm-idx="${idx}" class="dm-inbox-row w-full yh-bento-card ${cardBorder} rounded-2xl p-3 flex items-center gap-3 text-start transition active:scale-[0.99] hover:border-amber-400/40">
+            <div class="relative w-12 h-12 shrink-0">
+              <div class="yh-oct-ring w-full h-full ${item.unread ? 'shadow-[0_0_12px_rgba(226,184,87,0.45)]' : 'opacity-80'}">
+                <div class="yh-oct-inner text-amber-300 font-black text-sm">${avInner}</div>
+              </div>
+              <span class="absolute -bottom-0.5 -end-0.5 w-3 h-3 rounded-full ${isOn ? 'bg-emerald-400' : 'bg-slate-500'} ring-2 ring-[#0b1222]"></span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black ${item.unread ? 'text-amber-200' : 'text-slate-100'} truncate">${safeName}</span>
+                <span class="text-[10px] font-bold ${item.unread ? 'text-amber-300' : 'text-slate-500'} shrink-0 tabular-nums">${timeStr}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-0.5">
+                <p class="text-[11px] ${item.unread ? 'text-slate-100 font-bold' : 'text-slate-400'} truncate">${safePreview}</p>
+                ${item.unread ? '<span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0 shadow-[0_0_8px_rgba(251,191,36,0.75)]"></span>' : ''}
+              </div>
+            </div>
+          </button>`;
+        }).join('');
+
+        listEl.querySelectorAll('.dm-inbox-row').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-dm-idx'));
+            const it = dmInboxItems[idx];
+            if (!it || !it.peerUid) return;
+            window.openDmThread({
+              uid: it.peerUid,
+              name: it.peerName || 'Player',
+              photo: it.peerPhoto || null,
+              elo: typeof it.peerElo === 'number' ? it.peerElo : 1000
+            });
+          });
+        });
+      }
+
+      function renderDmMessages() {
+        const listEl = document.getElementById('dmMessagesList');
+        if (!listEl) return;
+        const t = getDmT();
+        if (!activeDmMessages.length) {
+          listEl.innerHTML = `<div class="h-full flex items-center justify-center text-center px-6"><p class="text-xs font-bold text-slate-500">${escapeHtml(t.emptyThread)}</p></div>`;
+          return;
+        }
+        listEl.innerHTML = activeDmMessages.map((m) => {
+          const isMe = Boolean(currentUser && m.fromUid === currentUser.uid);
+          const safeText = escapeHtml(m.text || '');
+          const timeStr = escapeHtml(formatDmTime(m.ts));
+          if (isMe) {
+            return `<div class="flex justify-end">
+              <div class="max-w-[80%] rounded-2xl rounded-ee-md bg-amber-400/15 border border-amber-400/40 px-3 py-2">
+                <p class="text-xs text-slate-100 leading-relaxed break-words whitespace-pre-wrap">${safeText}</p>
+                <div class="text-[9px] text-amber-300/75 text-end mt-1 tabular-nums">${timeStr}</div>
+              </div>
+            </div>`;
+          }
+          return `<div class="flex justify-start">
+            <div class="max-w-[80%] rounded-2xl rounded-es-md bg-slate-900/95 border border-slate-800 px-3 py-2">
+              <p class="text-xs text-slate-200 leading-relaxed break-words whitespace-pre-wrap">${safeText}</p>
+              <div class="text-[9px] text-slate-500 text-end mt-1 tabular-nums">${timeStr}</div>
+            </div>
+          </div>`;
+        }).join('');
+        listEl.scrollTop = listEl.scrollHeight;
+      }
+
+      window.openDmInbox = function() {
+        if (!currentUser) { openProfileModal(); return; }
+        detachActiveDmThread();
+        const modal = document.getElementById('dmModal');
+        const inboxV = document.getElementById('dmInboxView');
+        const threadV = document.getElementById('dmThreadView');
+        if (!modal || !inboxV || !threadV) return;
+        threadV.classList.add('hidden');
+        inboxV.classList.remove('hidden');
+        modal.classList.remove('hidden');
+        window.applyDmI18n();
+        renderDmInboxList();
+      };
+
+      window.backToDmInbox = function() {
+        detachActiveDmThread();
+        const inboxV = document.getElementById('dmInboxView');
+        const threadV = document.getElementById('dmThreadView');
+        if (threadV) threadV.classList.add('hidden');
+        if (inboxV) inboxV.classList.remove('hidden');
+        renderDmInboxList();
+      };
+
+      window.getActiveDmPeerUid = function() { return activeDmPeer ? activeDmPeer.uid : null; };
+      window.closeDmModal = function() {
+        detachActiveDmThread();
+        const modal = document.getElementById('dmModal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      window.openDmThread = function(peer) {
+        if (!currentUser) { openProfileModal(); return; }
+        if (!peer || !peer.uid || peer.uid === currentUser.uid) return;
+        if (typeof window.isUserBlocked === 'function' && window.isUserBlocked(peer.uid)) {
+          const bm = { ar: 'لقد قمت بحظر هذا اللاعب. ألغِ الحظر أولاً.', en: 'You blocked this player. Unblock them first.', fr: 'Vous avez bloqué ce joueur.', es: 'Bloqueaste a este jugador.' };
+          showLiveToastMsg(bm[currentLang] || bm.ar);
+          return;
+        }
+        detachActiveDmThread();
+
+        const inspM = document.getElementById('inspectOpponentModal');
+        if (inspM) inspM.classList.add('hidden');
+
+        activeDmPeer = {
+          uid: String(peer.uid),
+          name: (peer.name || 'Player').trim() || 'Player',
+          photo: peer.photo || null,
+          elo: typeof peer.elo === 'number' ? peer.elo : 1000
+        };
+
+        const modal = document.getElementById('dmModal');
+        const inboxV = document.getElementById('dmInboxView');
+        const threadV = document.getElementById('dmThreadView');
+        if (!modal || !inboxV || !threadV) return;
+
+        inboxV.classList.add('hidden');
+        threadV.classList.remove('hidden');
+        modal.classList.remove('hidden');
+
+        const nameEl = document.getElementById('dmPeerName');
+        const avEl = document.getElementById('dmPeerAvatar');
+        if (nameEl) nameEl.textContent = activeDmPeer.name;
+        if (avEl) {
+          const initCh = getInitialChar(activeDmPeer.name);
+          if (activeDmPeer.photo) {
+            avEl.innerHTML = `<img src="${escapeHtml(activeDmPeer.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-sm font-black text-amber-300',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`;
+          } else {
+            avEl.textContent = initCh;
+          }
+        }
+        updateDmPeerHeaderOnline();
+        const dmChalBtn = document.getElementById('btnDmChallengePeer');
+        if (dmChalBtn) {
+          const inLiveOnline = Boolean(currentGameMode === 'online' && !document.getElementById('gameScreen').classList.contains('hidden'));
+          dmChalBtn.classList.toggle('hidden', inLiveOnline);
+        }
+        window.applyDmI18n();
+
+        const inp = document.getElementById('dmMessageInput');
+        if (inp) inp.value = '';
+
+        // Immediately clear stale messages from any previous thread (prevents flash on slow network)
+        const msgListEl = document.getElementById('dmMessagesList');
+        if (msgListEl) msgListEl.innerHTML = '';
+
+        if (!fbReady || !fbDb) {
+          renderDmMessages();
+          return;
+        }
+
+        const markPeerReadIfNeeded = (pUid) => {
+          const entry = dmInboxItems.find((x) => x.peerUid === pUid);
+          if (entry && entry.unread && currentUser) {
+            entry.unread = false;
+            window.updateNavMsgBadge();
+            fbDb.ref('rooms/DM_INBOX/' + currentUser.uid + '/' + pUid + '/unread').set(false).catch(() => {});
+          }
+        };
+
+        markPeerReadIfNeeded(activeDmPeer.uid);
+
+        const reqPeerUid = activeDmPeer.uid;
+        const threadId = getDmThreadId(currentUser.uid, reqPeerUid);
+        activeDmThreadRef = fbDb.ref('rooms/DMS/' + threadId + '/messages').limitToLast(60);
+        activeDmThreadRef.on('value', (snap) => {
+          if (!activeDmPeer || activeDmPeer.uid !== reqPeerUid) return;
+          const raw = snap.val() || {};
+          activeDmMessages = Object.entries(raw)
+            .map(([id, m]) => ({ id, ...(m || {}) }))
+            .filter((m) => m && typeof m.text === 'string' && m.text.trim().length > 0)
+            .sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0));
+          renderDmMessages();
+          const mEl = document.getElementById('dmModal');
+          const tEl = document.getElementById('dmThreadView');
+          if (mEl && !mEl.classList.contains('hidden') && tEl && !tEl.classList.contains('hidden')) {
+            markPeerReadIfNeeded(reqPeerUid);
+          }
+        });
+      };
+
+      async function sendDmMessage() {
+        if (dmSending || !currentUser || !activeDmPeer || !activeDmPeer.uid) return;
+        const inp = document.getElementById('dmMessageInput');
+        const sendBtn = document.getElementById('btnDmSend');
+        if (!inp) return;
+        const cleaned = stripEmojis(inp.value || '').trim().slice(0, 300);
+        if (!cleaned) return;
+        const t = getDmT();
+        if (!navigator.onLine || !fbReady || !fbDb) {
+          showLiveToastMsg(t.offlineErr);
+          return;
+        }
+        if (typeof window.isUserBlocked === 'function' && window.isUserBlocked(activeDmPeer.uid)) {
+          const bm = { ar: 'لقد قمت بحظر هذا اللاعب. ألغِ الحظر أولاً.', en: 'You blocked this player. Unblock them first.', fr: 'Vous avez bloqué ce joueur.', es: 'Bloqueaste a este jugador.' };
+          showLiveToastMsg(bm[currentLang] || bm.ar);
+          return;
+        }
+        dmSending = true;
+        if (sendBtn) sendBtn.disabled = true;
+        const targetPeer = { ...activeDmPeer };
+        if (typeof window.isBlockedByUser === 'function' && await window.isBlockedByUser(targetPeer.uid)) {
+          dmSending = false;
+          if (sendBtn) sendBtn.disabled = false;
+          const bm2 = { ar: 'لا يمكنك مراسلة هذا اللاعب', en: 'You cannot message this player', fr: 'Impossible d\'envoyer un message à ce joueur', es: 'No puedes enviar mensajes a este jugador' };
+          showLiveToastMsg(bm2[currentLang] || bm2.ar);
+          return;
+        }
+        if (!currentUser || !activeDmPeer || activeDmPeer.uid !== targetPeer.uid) {
+          dmSending = false;
+          if (sendBtn) sendBtn.disabled = false;
+          return;
+        }
+        const threadId = getDmThreadId(currentUser.uid, targetPeer.uid);
+        const tsServer = firebase.database.ServerValue.TIMESTAMP;
+        const myName = (currentUser.name || 'Player').trim() || 'Player';
+        const myElo = (typeof currentUser.elo === 'number' && Number.isFinite(currentUser.elo)) ? currentUser.elo : 1000;
+        const preview = cleaned.slice(0, 80);
+        try {
+          await Promise.all([
+            fbDb.ref('rooms/DMS/' + threadId + '/messages').push({
+              fromUid: currentUser.uid,
+              fromName: myName,
+              text: cleaned,
+              ts: tsServer
+            }),
+            fbDb.ref('rooms/DM_INBOX/' + currentUser.uid + '/' + targetPeer.uid).set({
+              peerUid: targetPeer.uid,
+              peerName: targetPeer.name,
+              peerPhoto: targetPeer.photo || null,
+              peerElo: targetPeer.elo || 1000,
+              lastText: preview,
+              lastFromUid: currentUser.uid,
+              ts: tsServer,
+              unread: false
+            }),
+            fbDb.ref('rooms/DM_INBOX/' + targetPeer.uid + '/' + currentUser.uid).set({
+              peerUid: currentUser.uid,
+              peerName: myName,
+              peerPhoto: currentUser.photo || null,
+              peerElo: myElo,
+              lastText: preview,
+              lastFromUid: currentUser.uid,
+              ts: tsServer,
+              unread: true
+            })
+          ]);
+          inp.value = '';
+          inp.focus();
+        } catch (e) {
+          showLiveToastMsg(t.sendFail);
+        } finally {
+          dmSending = false;
+          if (sendBtn) sendBtn.disabled = false;
+        }
+      }
+
+      window.attachDmInboxListener = function(uid) {
+        if (!uid || !fbReady || !fbDb) return;
+        if (dmInboxListenerUid) {
+          try { fbDb.ref('rooms/DM_INBOX/' + dmInboxListenerUid).off(); } catch (e) {}
+        }
+        dmInboxListenerUid = uid;
+        dmInboxInitLoaded = false;
+        notifiedDmKeys.clear();
+
+        fbDb.ref('rooms/DM_INBOX/' + uid).on('value', (snap) => {
+          if (activeSocialUid !== uid) return;
+          const raw = snap.val() || {};
+          const items = Object.entries(raw)
+            .map(([pUid, val]) => ({
+              peerUid: (val && val.peerUid) || pUid,
+              peerName: (val && val.peerName) || 'Player',
+              peerPhoto: (val && val.peerPhoto) || null,
+              peerElo: (val && typeof val.peerElo === 'number') ? val.peerElo : 1000,
+              lastText: (val && val.lastText) || '',
+              lastFromUid: (val && val.lastFromUid) || '',
+              ts: (val && Number(val.ts)) || 0,
+              unread: Boolean(val && val.unread)
+            }))
+            .filter((it) => it.peerUid && it.peerUid !== uid)
+            .sort((a, b) => b.ts - a.ts);
+
+          if (dmInboxInitLoaded) {
+            const dmModalEl = document.getElementById('dmModal');
+            const dmThreadEl = document.getElementById('dmThreadView');
+            const viewingThreadUid = (dmModalEl && !dmModalEl.classList.contains('hidden') && dmThreadEl && !dmThreadEl.classList.contains('hidden') && activeDmPeer)
+              ? activeDmPeer.uid : null;
+            items.forEach((it) => {
+              if (typeof window.isUserBlocked === 'function' && window.isUserBlocked(it.peerUid)) return;
+              if (it.unread && it.lastFromUid !== uid && it.peerUid !== viewingThreadUid) {
+                const key = it.peerUid + '_' + it.ts;
+                if (!notifiedDmKeys.has(key)) {
+                  notifiedDmKeys.add(key);
+                  playNotifyChime();
+                  showLiveToastMsg(getDmT().newMsgFrom(it.peerName || 'Player'));
+                }
+              }
+            });
+          } else {
+            items.forEach((it) => {
+              if (it.unread) notifiedDmKeys.add(it.peerUid + '_' + it.ts);
+            });
+            dmInboxInitLoaded = true;
+          }
+
+          dmInboxItems = items;
+          window.updateNavMsgBadge();
+          const modal = document.getElementById('dmModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            renderDmInboxList();
+          }
+        });
+      };
+
+      window.cleanupDmState = function() {
+        detachActiveDmThread();
+        if (dmInboxListenerUid && fbReady && fbDb) {
+          try { fbDb.ref('rooms/DM_INBOX/' + dmInboxListenerUid).off(); } catch (e) {}
+        }
+        dmInboxListenerUid = null;
+        dmInboxInitLoaded = false;
+        dmInboxItems = [];
+        notifiedDmKeys.clear();
+        window.updateNavMsgBadge();
+      };
+
+      // Wire buttons
+      const btnMsgOpp = document.getElementById('btnMessageOpp');
+      if (btnMsgOpp) {
+        btnMsgOpp.addEventListener('click', () => {
+          if (!currentUser) { openProfileModal(); return; }
+          if (!inspectedPlayer || !inspectedPlayer.uid || inspectedPlayer.uid === currentUser.uid) return;
+          window.openDmThread({
+            uid: inspectedPlayer.uid,
+            name: inspectedPlayer.name || 'Player',
+            photo: inspectedPlayer.photo || null,
+            elo: inspectedPlayer.elo || 1000
+          });
+        });
+      }
+
+      const btnCloseDm = document.getElementById('btnCloseDm');
+      if (btnCloseDm) btnCloseDm.addEventListener('click', () => window.closeDmModal());
+
+      const btnDmBackInbox = document.getElementById('btnDmBackInbox');
+      if (btnDmBackInbox) btnDmBackInbox.addEventListener('click', () => window.backToDmInbox());
+
+      const btnDmOpenFriends = document.getElementById('btnDmOpenFriends');
+      if (btnDmOpenFriends) {
+        btnDmOpenFriends.addEventListener('click', () => {
+          window.closeDmModal();
+          const fo = document.getElementById('homeOpenFriends');
+          if (fo) fo.click();
+        });
+      }
+
+      const btnDmGoFriendReqs = document.getElementById('btnDmGoFriendReqs');
+      if (btnDmGoFriendReqs) {
+        btnDmGoFriendReqs.addEventListener('click', () => {
+          window.closeDmModal();
+          const fo = document.getElementById('homeOpenFriends');
+          if (fo) fo.click();
+        });
+      }
+
+      const btnDmFindPlayers = document.getElementById('btnDmFindPlayers');
+      if (btnDmFindPlayers) {
+        btnDmFindPlayers.addEventListener('click', () => {
+          window.closeDmModal();
+          if (typeof openPlayerSearchModal === 'function') openPlayerSearchModal();
+        });
+      }
+
+      const btnDmPeerHeader = document.getElementById('btnDmPeerHeader');
+      if (btnDmPeerHeader) {
+        btnDmPeerHeader.addEventListener('click', () => {
+          if (!activeDmPeer || !activeDmPeer.uid) return;
+          openInspectPlayer({
+            uid: activeDmPeer.uid,
+            name: activeDmPeer.name,
+            photo: activeDmPeer.photo,
+            elo: activeDmPeer.elo
+          });
+        });
+      }
+
+      const btnDmChallengePeer = document.getElementById('btnDmChallengePeer');
+      if (btnDmChallengePeer) {
+        btnDmChallengePeer.addEventListener('click', () => {
+          if (!activeDmPeer || !activeDmPeer.uid) return;
+          const peerSnap = { ...activeDmPeer };
+          window.closeDmModal();
+          openInspectPlayer(peerSnap);
+          const chalBtn = document.getElementById('btnChallengeOpp');
+          if (chalBtn && !chalBtn.classList.contains('hidden') && !chalBtn.disabled) {
+            chalBtn.click();
+          }
+        });
+      }
+
+      const btnDmSend = document.getElementById('btnDmSend');
+      if (btnDmSend) btnDmSend.addEventListener('click', () => sendDmMessage());
+
+      const dmInp = document.getElementById('dmMessageInput');
+      if (dmInp) {
+        dmInp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendDmMessage();
+          }
+        });
+      }
+
+      window.applyDmI18n();
+    })();
+
+    // =========================================================================
+    // UNFRIEND + BLOCK / UNBLOCK SYSTEM (V111)
+    // =========================================================================
+    (function initSocialModerationSystem() {
+      const MOD_I18N = {
+        ar: {
+          unfriend: 'إلغاء الصداقة',
+          block: 'حظر اللاعب',
+          unblock: 'إلغاء الحظر',
+          blockedTitle: 'المحظورون',
+          cancel: 'إلغاء',
+          confirm: 'تأكيد',
+          unfriendTitle: 'إلغاء الصداقة؟',
+          unfriendDesc: (n) => `سيتم حذف ${n} من قائمة أصدقائك لدى الطرفين.`,
+          blockTitle: 'حظر اللاعب؟',
+          blockDesc: (n) => `لن يتمكن ${n} من مراسلتك أو إرسال طلبات صداقة أو تحديات، وسيتم إلغاء الصداقة إن وجدت.`,
+          unfriendedToast: (n) => `تم إلغاء الصداقة مع ${n} ✓`,
+          blockedToast: (n) => `تم حظر ${n} ✓`,
+          unblockedToast: (n) => `تم إلغاء الحظر عن ${n} ✓`,
+          errOffline: 'لا يوجد اتصال بالإنترنت'
+        },
+        en: {
+          unfriend: 'Unfriend',
+          block: 'Block Player',
+          unblock: 'Unblock',
+          blockedTitle: 'Blocked Players',
+          cancel: 'Cancel',
+          confirm: 'Confirm',
+          unfriendTitle: 'Unfriend player?',
+          unfriendDesc: (n) => `${n} will be removed from both of your friends lists.`,
+          blockTitle: 'Block player?',
+          blockDesc: (n) => `${n} won't be able to message, add, or challenge you, and any friendship will be removed.`,
+          unfriendedToast: (n) => `Removed ${n} from friends ✓`,
+          blockedToast: (n) => `Blocked ${n} ✓`,
+          unblockedToast: (n) => `Unblocked ${n} ✓`,
+          errOffline: 'No internet connection'
+        },
+        fr: {
+          unfriend: 'Retirer des amis',
+          block: 'Bloquer',
+          unblock: 'Débloquer',
+          blockedTitle: 'Joueurs bloqués',
+          cancel: 'Annuler',
+          confirm: 'Confirmer',
+          unfriendTitle: 'Retirer cet ami ?',
+          unfriendDesc: (n) => `${n} sera retiré de vos listes d'amis respectives.`,
+          blockTitle: 'Bloquer ce joueur ?',
+          blockDesc: (n) => `${n} ne pourra plus vous écrire, vous ajouter ou vous défier.`,
+          unfriendedToast: (n) => `${n} retiré de vos amis ✓`,
+          blockedToast: (n) => `${n} a été bloqué ✓`,
+          unblockedToast: (n) => `${n} a été débloqué ✓`,
+          errOffline: 'Aucune connexion Internet'
+        },
+        es: {
+          unfriend: 'Eliminar amigo',
+          block: 'Bloquear',
+          unblock: 'Desbloquear',
+          blockedTitle: 'Jugadores bloqueados',
+          cancel: 'Cancelar',
+          confirm: 'Confirmar',
+          unfriendTitle: '¿Eliminar amigo?',
+          unfriendDesc: (n) => `${n} será eliminado de ambas listas de amigos.`,
+          blockTitle: '¿Bloquear jugador?',
+          blockDesc: (n) => `${n} no podrá enviarte mensajes, solicitudes ni retos.`,
+          unfriendedToast: (n) => `Se eliminó a ${n} de tus amigos ✓`,
+          blockedToast: (n) => `${n} ha sido bloqueado ✓`,
+          unblockedToast: (n) => `${n} ha sido desbloqueado ✓`,
+          errOffline: 'Sin conexión a Internet'
+        }
+      };
+
+      function getModT() {
+        return MOD_I18N[currentLang] || MOD_I18N.ar;
+      }
+
+      let blockedUsersMap = {};
+      let blockedListenerUid = null;
+      let pendingConfirmAction = null;
+
+      window.isUserBlocked = function(uid) {
+        return Boolean(uid && blockedUsersMap && blockedUsersMap[String(uid)]);
+      };
+
+      window.isBlockedByUser = async function(targetUid) {
+        if (!targetUid || !currentUser || !fbReady || !fbDb) return false;
+        try {
+          const snap = await fbDb.ref('rooms/BLOCKS/' + targetUid + '/' + currentUser.uid).once('value');
+          return Boolean(snap.val());
+        } catch (e) {
+          return false;
+        }
+      };
+
+      function renderBlockedUsersList() {
+        const sec = document.getElementById('blockedUsersSection');
+        const list = document.getElementById('blockedUsersList');
+        const pill = document.getElementById('blockedUsersCountPill');
+        const titleEl = document.getElementById('blockedUsersTitle');
+        if (!sec || !list) return;
+        const t = getModT();
+        if (titleEl) titleEl.textContent = t.blockedTitle;
+        const arr = Object.values(blockedUsersMap || {}).sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+        if (pill) pill.textContent = String(arr.length);
+        sec.classList.toggle('hidden', arr.length === 0);
+        if (!arr.length) { list.innerHTML = ''; return; }
+
+        list.innerHTML = arr.map((u, idx) => {
+          const safeName = escapeHtml(u.name || 'Player');
+          const initCh = (u.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
+          const avHtml = u.photo
+            ? `<img src="${escapeHtml(u.photo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-[11px] font-black text-rose-300',textContent:'${initCh}'}))" class="w-full h-full object-cover" />`
+            : initCh;
+          return `<div class="flex items-center justify-between gap-2 bg-slate-950/90 border border-rose-500/25 rounded-xl px-2.5 py-2">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <div class="w-7 h-7 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-300 font-black text-[10px] flex items-center justify-center shrink-0 overflow-hidden">${avHtml}</div>
+              <span class="text-xs font-extrabold text-slate-200 truncate">${safeName}</span>
+            </div>
+            <button type="button" data-unblock-uid="${escapeHtml(u.uid)}" data-unblock-name="${safeName}" class="unblock-user-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/30 font-bold text-[10px] shrink-0 transition active:scale-95">${escapeHtml(t.unblock)}</button>
+          </div>`;
+        }).join('');
+
+        list.querySelectorAll('.unblock-user-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (btn.disabled) return;
+            const uid = btn.getAttribute('data-unblock-uid');
+            const name = btn.getAttribute('data-unblock-name') || 'Player';
+            btn.disabled = true;
+            try { await window.unblockPlayer(uid, name); } finally { btn.disabled = false; }
+          });
+        });
+      }
+
+      function applyModI18n() {
+        const t = getModT();
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('btnMenuUnfriendOppTxt', t.unfriend);
+        setT('btnUnblockOppTxt', t.unblock);
+        setT('blockedUsersTitle', t.blockedTitle);
+        setT('btnSocialConfirmCancel', t.cancel);
+        renderBlockedUsersList();
+        if (typeof refreshInspectedOppFriendBtn === 'function') refreshInspectedOppFriendBtn();
+      }
+      window.applyModI18n = applyModI18n;
+
+      const prevApplyDm = window.applyDmI18n;
+      window.applyDmI18n = function() {
+        if (typeof prevApplyDm === 'function') prevApplyDm();
+        applyModI18n();
+      };
+
+      function openSocialConfirm(title, desc, confirmLabel, onConfirm) {
+        const modal = document.getElementById('socialConfirmModal');
+        const tEl = document.getElementById('socialConfirmTitle');
+        const dEl = document.getElementById('socialConfirmDesc');
+        const okBtn = document.getElementById('btnSocialConfirmOk');
+        const cancelBtn = document.getElementById('btnSocialConfirmCancel');
+        if (!modal || !okBtn) return;
+        const t = getModT();
+        if (tEl) tEl.textContent = title;
+        if (dEl) dEl.textContent = desc;
+        okBtn.textContent = confirmLabel || t.confirm;
+        okBtn.disabled = false;
+        if (cancelBtn) cancelBtn.textContent = t.cancel;
+        pendingConfirmAction = onConfirm;
+        modal.classList.remove('hidden');
+      }
+
+      window.unfriendPlayer = async function(targetUid, targetName) {
+        const t = getModT();
+        if (!navigator.onLine || !fbReady || !fbDb || !currentUser || !targetUid || targetUid === currentUser.uid) {
+          showLiveToastMsg(t.errOffline);
+          return false;
+        }
+        try {
+          await Promise.all([
+            fbDb.ref('rooms/FRIENDS/' + currentUser.uid + '/' + targetUid).remove(),
+            fbDb.ref('rooms/FRIENDS/' + targetUid + '/' + currentUser.uid).remove()
+          ]);
+          showLiveToastMsg(t.unfriendedToast(targetName || 'Player'));
+          if (typeof refreshInspectedOppFriendBtn === 'function') refreshInspectedOppFriendBtn();
+          return true;
+        } catch (e) {
+          showLiveToastMsg(t.errOffline);
+          return false;
+        }
+      };
+
+      window.blockPlayer = async function(targetUid, targetName, targetPhoto) {
+        const t = getModT();
+        if (!navigator.onLine || !fbReady || !fbDb || !currentUser || !targetUid || targetUid === currentUser.uid) {
+          showLiveToastMsg(t.errOffline);
+          return false;
+        }
+        try {
+          const ops = [
+            fbDb.ref('rooms/BLOCKS/' + currentUser.uid + '/' + targetUid).set({
+              uid: targetUid,
+              name: targetName || 'Player',
+              photo: targetPhoto || null,
+              ts: firebase.database.ServerValue.TIMESTAMP
+            }),
+            fbDb.ref('rooms/FRIENDS/' + currentUser.uid + '/' + targetUid).remove(),
+            fbDb.ref('rooms/FRIENDS/' + targetUid + '/' + currentUser.uid).remove(),
+            fbDb.ref('rooms/FRIEND_REQUESTS/' + currentUser.uid + '/' + targetUid).remove(),
+            fbDb.ref('rooms/FRIEND_REQUESTS/' + targetUid + '/' + currentUser.uid).remove()
+          ];
+          if (pendingInboxMsg && pendingInboxMsg.fromUid === targetUid) {
+            ops.push(fbDb.ref('rooms/CHALLENGES/' + currentUser.uid).remove());
+          }
+          await Promise.all(ops);
+          if (typeof sentFriendRequestUids !== 'undefined' && sentFriendRequestUids.has(targetUid)) {
+            sentFriendRequestUids.delete(targetUid);
+            if (typeof saveSentFriendRequests === 'function') saveSentFriendRequests();
+          }
+          if (typeof window.getActiveDmPeerUid === 'function' && window.getActiveDmPeerUid() === targetUid) {
+            if (typeof window.backToDmInbox === 'function') window.backToDmInbox();
+          }
+          showLiveToastMsg(t.blockedToast(targetName || 'Player'));
+          return true;
+        } catch (e) {
+          showLiveToastMsg(t.errOffline);
+          return false;
+        }
+      };
+
+      window.unblockPlayer = async function(targetUid, targetName) {
+        const t = getModT();
+        if (!navigator.onLine || !fbReady || !fbDb || !currentUser || !targetUid) {
+          showLiveToastMsg(t.errOffline);
+          return false;
+        }
+        try {
+          await fbDb.ref('rooms/BLOCKS/' + currentUser.uid + '/' + targetUid).remove();
+          showLiveToastMsg(t.unblockedToast(targetName || 'Player'));
+          return true;
+        } catch (e) {
+          showLiveToastMsg(t.errOffline);
+          return false;
+        }
+      };
+
+      window.attachBlockedUsersListener = function(uid) {
+        if (!uid || !fbReady || !fbDb) return;
+        if (blockedListenerUid) {
+          try { fbDb.ref('rooms/BLOCKS/' + blockedListenerUid).off(); } catch (e) {}
+        }
+        blockedListenerUid = uid;
+        fbDb.ref('rooms/BLOCKS/' + uid).on('value', (snap) => {
+          if (activeSocialUid !== uid) return;
+          const raw = snap.val() || {};
+          const nextMap = {};
+          Object.entries(raw).forEach(([bUid, val]) => {
+            if (bUid && bUid !== uid) {
+              nextMap[bUid] = {
+                uid: (val && val.uid) || bUid,
+                name: (val && val.name) || 'Player',
+                photo: (val && val.photo) || null,
+                ts: (val && Number(val.ts)) || 0
+              };
+            }
+          });
+          blockedUsersMap = nextMap;
+          // Purge any already-arrived friend requests or live challenges from blocked users (handles async login race)
+          if (Array.isArray(incomingFriendReqs) && incomingFriendReqs.length > 0) {
+            const beforeLen = incomingFriendReqs.length;
+            incomingFriendReqs = incomingFriendReqs.filter((r) => {
+              if (r && r.fromUid && nextMap[r.fromUid]) {
+                fbDb.ref('rooms/FRIEND_REQUESTS/' + uid + '/' + r.fromUid).remove().catch(() => {});
+                return false;
+              }
+              return true;
+            });
+            if (incomingFriendReqs.length !== beforeLen && typeof renderFriendRequestsUI === 'function') {
+              renderFriendRequestsUI();
+            }
+          }
+          if (pendingInboxMsg && pendingInboxMsg.fromUid && nextMap[pendingInboxMsg.fromUid]) {
+            if (pendingInboxMsg.type === 'challenge') {
+              fbDb.ref('rooms/CHALLENGES/' + uid).remove().catch(() => {});
+            }
+            const lcb = document.getElementById('liveChallengeBanner');
+            if (lcb) lcb.classList.add('hidden');
+            pendingInboxMsg = null;
+          }
+          renderBlockedUsersList();
+          if (typeof refreshInspectedOppFriendBtn === 'function') refreshInspectedOppFriendBtn();
+          if (typeof window.updateNavMsgBadge === 'function') window.updateNavMsgBadge();
+          const psM = document.getElementById('playerSearchModal');
+          if (psM && !psM.classList.contains('hidden') && lastPlayerSearchResults && lastPlayerSearchResults.length > 0 && typeof renderPlayerSearchResultsList === 'function') {
+            renderPlayerSearchResultsList(lastPlayerSearchResults);
+          }
+          const dmM = document.getElementById('dmModal');
+          if (dmM && !dmM.classList.contains('hidden') && typeof window.renderDmInboxList === 'function') {
+            window.renderDmInboxList();
+          }
+        });
+      };
+
+      window.closeSocialConfirmModal = function() {
+        pendingConfirmAction = null;
+        const m = document.getElementById('socialConfirmModal');
+        if (m) m.classList.add('hidden');
+      };
+
+      const prevCleanupDm = window.cleanupDmState;
+      window.cleanupDmState = function() {
+        if (typeof prevCleanupDm === 'function') prevCleanupDm();
+        if (blockedListenerUid && fbReady && fbDb) {
+          try { fbDb.ref('rooms/BLOCKS/' + blockedListenerUid).off(); } catch (e) {}
+        }
+        blockedListenerUid = null;
+        blockedUsersMap = {};
+        pendingConfirmAction = null;
+        const cModal = document.getElementById('socialConfirmModal');
+        if (cModal) cModal.classList.add('hidden');
+        renderBlockedUsersList();
+      };
+
+      // Wire More Menu & Action Buttons on #inspectOpponentModal
+      const moreBtn = document.getElementById('btnInspOppMore');
+      const moreMenu = document.getElementById('inspOppMoreMenu');
+      if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          moreMenu.classList.toggle('hidden');
+        });
+        document.addEventListener('click', (e) => {
+          if (!moreMenu.classList.contains('hidden') && !moreMenu.contains(e.target) && e.target !== moreBtn) {
+            moreMenu.classList.add('hidden');
+          }
+        });
+      }
+
+      const btnMenuUnfriend = document.getElementById('btnMenuUnfriendOpp');
+      if (btnMenuUnfriend) {
+        btnMenuUnfriend.addEventListener('click', () => {
+          if (moreMenu) moreMenu.classList.add('hidden');
+          if (!inspectedPlayer || !inspectedPlayer.uid) return;
+          const target = { ...inspectedPlayer };
+          const t = getModT();
+          openSocialConfirm(t.unfriendTitle, t.unfriendDesc(target.name), t.unfriend, async () => {
+            await window.unfriendPlayer(target.uid, target.name);
+          });
+        });
+      }
+
+      const btnMenuBlock = document.getElementById('btnMenuBlockOpp');
+      if (btnMenuBlock) {
+        btnMenuBlock.addEventListener('click', async () => {
+          if (moreMenu) moreMenu.classList.add('hidden');
+          if (!inspectedPlayer || !inspectedPlayer.uid) return;
+          const target = { ...inspectedPlayer };
+          if (window.isUserBlocked(target.uid)) {
+            await window.unblockPlayer(target.uid, target.name);
+            return;
+          }
+          const t = getModT();
+          openSocialConfirm(t.blockTitle, t.blockDesc(target.name), t.block, async () => {
+            await window.blockPlayer(target.uid, target.name, target.photo || null);
+          });
+        });
+      }
+
+      const btnUnblockDock = document.getElementById('btnUnblockOpp');
+      if (btnUnblockDock) {
+        btnUnblockDock.addEventListener('click', async () => {
+          if (btnUnblockDock.disabled || !inspectedPlayer || !inspectedPlayer.uid) return;
+          btnUnblockDock.disabled = true;
+          try {
+            await window.unblockPlayer(inspectedPlayer.uid, inspectedPlayer.name);
+          } finally {
+            btnUnblockDock.disabled = false;
+          }
+        });
+      }
+
+      const btnConfirmCancel = document.getElementById('btnSocialConfirmCancel');
+      const btnConfirmOk = document.getElementById('btnSocialConfirmOk');
+      const confirmModal = document.getElementById('socialConfirmModal');
+      if (btnConfirmCancel && confirmModal) {
+        btnConfirmCancel.addEventListener('click', () => {
+          pendingConfirmAction = null;
+          confirmModal.classList.add('hidden');
+        });
+      }
+      if (confirmModal) {
+        confirmModal.addEventListener('click', (e) => {
+          if (e.target === confirmModal) {
+            pendingConfirmAction = null;
+            confirmModal.classList.add('hidden');
+          }
+        });
+      }
+      if (btnConfirmOk && confirmModal) {
+        btnConfirmOk.addEventListener('click', async () => {
+          if (btnConfirmOk.disabled) return;
+          const fn = pendingConfirmAction;
+          pendingConfirmAction = null;
+          btnConfirmOk.disabled = true;
+          try {
+            if (typeof fn === 'function') await fn();
+          } finally {
+            btnConfirmOk.disabled = false;
+            confirmModal.classList.add('hidden');
+          }
+        });
+      }
+
+      applyModI18n();
+      if (typeof activeSocialUid === 'string' && activeSocialUid) {
+        if (typeof window.attachBlockedUsersListener === 'function') window.attachBlockedUsersListener(activeSocialUid);
+        if (typeof window.attachDmInboxListener === 'function') window.attachDmInboxListener(activeSocialUid);
+      }
+    })();
   </script>
 </body>
 </html>
